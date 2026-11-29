@@ -1,12 +1,12 @@
 # Reject.list - Surge RULE-SET (ad-block keyword / wildcard / logical / URL-REGEX / IP rules)
-# Generated: 2026-11-28 02:57:40 UTC
-# Rules: 982 (DOMAIN-KEYWORD 136, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR/IP-CIDR6 828)
+# Generated: 2026-11-29 01:40:29 UTC
+# Rules: 981 (DOMAIN-KEYWORD 136, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR/IP-CIDR6 827)
 # Upstreams:
-#   - Sukka reject (domainset): 146151 entries [fresh]
+#   - Sukka reject (domainset): 146304 entries [fresh]
 #     https://ruleset.skk.moe/List/domainset/reject.conf
 #   - Sukka reject (non_ip): 373 entries [fresh]
 #     https://ruleset.skk.moe/List/non_ip/reject.conf
-#   - Sukka reject (ip): 764 entries [fresh]
+#   - Sukka reject (ip): 763 entries [fresh]
 #     https://ruleset.skk.moe/List/ip/reject.conf
 #   - AWAvenue-Ads-Rule (秋风): 998 entries [fresh]
 #     https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list
@@ -854,7 +854,6 @@ IP-CIDR,193.200.64.20/32,no-resolve
 IP-CIDR,193.200.64.24/32,no-resolve
 IP-CIDR,193.200.64.30/31,no-resolve
 IP-CIDR,193.200.65.61/32,no-resolve
-IP-CIDR,194.26.232.61/32,no-resolve
 IP-CIDR,194.63.140.103/32,no-resolve
 IP-CIDR,194.63.143.61/32,no-resolve
 IP-CIDR,194.63.143.96/32,no-resolve
