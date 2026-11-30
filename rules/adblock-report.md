@@ -1,52 +1,52 @@
 # Ad-block rules report
 
-Generated: 2026-11-29 01:40:29 UTC
+Generated: 2026-11-30 02:13:39 UTC
 
 ## Upstreams
 
 | Upstream | Layer | Entries | Source | Fetched | URL used |
 |---|---|---|---|---|---|
-| Public Suffix List | aux | 10507 | fresh | 2026-11-29 01:40:29 UTC | https://publicsuffix.org/list/public_suffix_list.dat |
+| Public Suffix List | aux | 10512 | fresh | 2026-11-30 02:13:39 UTC | https://publicsuffix.org/list/public_suffix_list.dat |
 | ddgksf2013 APP启动页去广告 (yfamilys) | module | 830 | fresh | 2026-11-23 01:08:35 UTC | https://yfamilys.com/module/startingad.sgmodule |
 | fmz200 wool_scripts blockAds | module | 1644 | fresh | 2026-11-26 03:09:41 UTC | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module |
 | kelee 广告平台拦截器 (URL Rewrite) | module | 4 | fresh | 2026-10-15 20:51:11 UTC | https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule |
-| Sukka reject (domainset) | core | 146304 | fresh | 2026-11-29 01:40:29 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
+| Sukka reject (domainset) | core | 146490 | fresh | 2026-11-30 02:13:39 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
 | Sukka reject (non_ip) | core | 373 | fresh | 2026-10-23 23:32:24 UTC | https://ruleset.skk.moe/List/non_ip/reject.conf |
 | Sukka reject (ip) | core | 763 | fresh | 2026-11-29 01:40:29 UTC | https://ruleset.skk.moe/List/ip/reject.conf |
 | AWAvenue-Ads-Rule (秋风) | core | 998 | fresh | 2026-11-23 01:08:35 UTC | https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list |
 | 217heidai adblockfilters lite | core | 8480 | fresh | 2026-10-29 00:26:19 UTC | https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurgelite.list |
-| v2fly category-ads-all (MetaCubeX) | core | 909 | fresh | 2026-11-29 01:40:29 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
+| v2fly category-ads-all (MetaCubeX) | core | 909 | fresh | 2026-11-30 02:13:39 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
 | kelee 广告平台拦截器 [Rule] | core | 324 | fresh | 2026-10-31 23:46:04 UTC | https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx |
-| Sukka reject_extra (domainset) | extra | 93898 | fresh | 2026-11-29 01:40:29 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
-| HaGeZi Multi PRO (wildcard domains) | extra | 238591 | fresh | 2026-11-29 01:40:29 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
+| Sukka reject_extra (domainset) | extra | 94070 | fresh | 2026-11-30 02:13:39 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
+| HaGeZi Multi PRO (wildcard domains) | extra | 236018 | fresh | 2026-11-30 02:13:39 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
 
 List upstream breakdown:
 
 | Upstream | DOMAIN | SUFFIX | KEYWORD | WILDCARD | URL-REGEX | AND/OR | IP-CIDR |
 |---|---|---|---|---|---|---|---|
-| Sukka reject (domainset) | 1147 | 145157 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject (domainset) | 1147 | 145343 | 0 | 0 | 0 | 0 | 0 |
 | Sukka reject (non_ip) | 71 | 89 | 144 | 15 | 3 | 0 | 51 |
 | Sukka reject (ip) | 1 | 0 | 0 | 0 | 0 | 0 | 762 |
 | AWAvenue-Ads-Rule (秋风) | 969 | 12 | 4 | 0 | 0 | 0 | 13 |
 | 217heidai adblockfilters lite | 0 | 8480 | 0 | 0 | 0 | 0 | 0 |
 | v2fly category-ads-all (MetaCubeX) | 159 | 750 | 0 | 0 | 0 | 0 | 0 |
 | kelee 广告平台拦截器 [Rule] | 113 | 195 | 12 | 0 | 0 | 3 | 1 |
-| Sukka reject_extra (domainset) | 15 | 93883 | 0 | 0 | 0 | 0 | 0 |
-| HaGeZi Multi PRO (wildcard domains) | 0 | 238591 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject_extra (domainset) | 15 | 94055 | 0 | 0 | 0 | 0 | 0 |
+| HaGeZi Multi PRO (wildcard domains) | 0 | 236018 | 0 | 0 | 0 | 0 | 0 |
 
 - Module host-wide rejects moved into the core DOMAIN-SET: 7 (`adapi.izuiyou.com`, `api.htp.ad-scope.com.cn`, `fc-video.cdn.bcebos.com`, `sdk1xyajs.data.kuiniuca.com`, `stat.peopleapp.com`, `.kingsoft-office-service.com`, `.pglstatp-toutiao.com`)
-- Raw union before filtering: core 154632, extra 281856
+- Raw union before filtering: core 154829, extra 281417
 
 ## Outputs
 
-- `Reject_Domain.list`: 151753 lines
+- `Reject_Domain.list`: 151950 lines
 - `Reject.list`: 981 lines
-- `Reject_Extra_Domain.list`: 223141 lines
+- `Reject_Extra_Domain.list`: 221709 lines
 - `AdBlock.sgmodule`: 1920 lines
 - `AdBlock-iOS-Lite.sgmodule`: 285 lines
 - `MITM-Guard.sgmodule`: 2 lines
 - Reject.list breakdown: DOMAIN-KEYWORD 136, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR 827
-- Extra-layer entries dropped because core already covers them: 53951
+- Extra-layer entries dropped because core already covers them: 54908
 
 ## Removed by category
 
@@ -54,7 +54,7 @@ List upstream breakdown:
 |---|---|
 | AI feature flags (Statsig) | 10 |
 | Crash reporting used by apps you sign in to (Sentry) | 8 |
-| Deep links (keep the app links in SMS / mail working) | 4 |
+| Deep links (keep the app links in SMS / mail working) | 3 |
 | Device fingerprinting for bot / fraud checks (FingerprintJS) | 25 |
 | Google infrastructure | 6 |
 | Noise | 2 |
@@ -62,9 +62,9 @@ List upstream breakdown:
 | Over-broad keywords | 10 |
 | TikTok / ByteDance network config and IM | 41 |
 | AI group (rules/AI_Domain.list) | 92 |
-| must-not-block: Banks (whole tree) | 42 |
-| must-not-block: Payments (whole tree) | 42 |
-| public suffix / bare eTLD | 95 |
+| must-not-block: Banks (whole tree) | 43 |
+| must-not-block: Payments (whole tree) | 43 |
+| public suffix / bare eTLD | 97 |
 
 ### adblock-exclude.txt
 
@@ -72,7 +72,7 @@ List upstream breakdown:
 
 **Crash reporting used by apps you sign in to (Sentry)** (8): `.sentry-cdn.com [core]`, `.sentry-cdn.com [extra]`, `.sentry.io [core]`, `.sentry.io [extra]`, `disney.my.sentry.io [core]`, `o33249.ingest.sentry.io [core]`, `o33249.ingest.us.sentry.io [core]`, `o4504926511693824.ingest.sentry.io [core]`
 
-**Deep links (keep the app links in SMS / mail working)** (4): `.branch.io [extra]`, `.dtminwrj.page.link [extra]`, `.impressions.onelink.me [extra]`, `.thisisclicksecured.page.link [extra]`
+**Deep links (keep the app links in SMS / mail working)** (3): `.branch.io [extra]`, `.dtminwrj.page.link [extra]`, `.impressions.onelink.me [extra]`
 
 **Device fingerprinting for bot / fraud checks (FingerprintJS)** (25): `.analytics.dashboard.fingerprint.com [core]`, `.api.fpjs.com [extra]`, `.c.fingerprint.com [core]`, `.fingerprintjs.com [extra]`, `.fpapi.io [core]`, `.fpapi.io [extra]`, `.fpc.fingerprint.com [core]`, `.fpcdn.io [core]`, `.fpcdn.io [extra]`, `.fpjs.io [core]`, `.fpjs.io [extra]`, `.fpjscdn.net [core]`, `.fpjscdn.net [extra]`, `.fpnpmcdn.net [core]`, `.fpnpmcdn.net [extra]`, `.fptls.com [core]`, `.fptls.com [extra]`, `.fptls2.com [core]`, `.fptls2.com [extra]`, `.fptls3.com [core]`, `.fptls3.com [extra]`, `.fptls4.com [core]`, `.fptls4.com [extra]`, `.openfpcdn.io [core]`, `.openfpcdn.io [extra]`
 
@@ -92,16 +92,16 @@ List upstream breakdown:
 
 ### must-not-block guard
 
-**must-not-block: Banks (whole tree)** (42): `.adv.ccb.com [core]`, `.adv.ccb.com [extra]`, `.analytics.chase.com [core]`, `.analytics.chase.com [extra]`, `.app.uob.com.sg [extra]`, `.biometrics-dm.chase.com [extra]`, `.cdntm.ciiom.hsbc.com [extra]`, `.cdntm.expat.hsbc.com [extra]`, `.cdntm.hsbc.com.hk [extra]`, `.cdntm.us.hsbc.com [extra]`, `.content22.citibank.com [extra]`, `.content22.online.citibank.com [extra]`, `.experimentation.chase.com [extra]`, `.fraudandcyberawareness.safeguard.hsbc.com [core]`, `.imageadv.ccb.com [extra]`, `.images.cmbinsight.hsbc.com [core]`, `.insight.business.hsbc.com [core]`, `.insight.business.hsbc.com [extra]`, `.insight.gbm.hsbc.com [core]`, `.jf365.boc.cn [extra]`, `.log.cmbchina.com [core]`, `.log.cmbchina.com [extra]`, `.measure.chase.com [core]`, `.measure.chase.com [extra]`, `.metric-sz.ccd.cmbchina.com [extra]`, `.metrics.chase.com [core]`, `.metrics.citibank.com [core]`, `.metrics1.citibank.com [core]`, `.midas.chase.com [core]`, `.midas.chase.com [extra]`, `.omtr.uob.com.sg [core]`, `.pafms.ocbc.com [extra]`, `.page-format.chase.com [extra]`, `.poirot.chase.com [extra]`, `.servicing.business.hsbc.com [core]`, `.tagmanager1.citibank.com [core]`, `.target.chase.com [core]`, `.tms.data.hsbc.com [core]`, `.uafms.ocbc.com [extra]`, `.vendorweb.citibank.com [extra]`, `.webtrack-brickstreetconnect-mkt-prd.hsbc.com.hk [extra]`, `adv.ccb.com [core]`
+**must-not-block: Banks (whole tree)** (43): `.adv.ccb.com [core]`, `.adv.ccb.com [extra]`, `.analytics.chase.com [core]`, `.analytics.chase.com [extra]`, `.app.uob.com.sg [extra]`, `.biometrics-dm.chase.com [extra]`, `.cdntm.ciiom.hsbc.com [extra]`, `.cdntm.expat.hsbc.com [extra]`, `.cdntm.hsbc.com.hk [extra]`, `.cdntm.us.hsbc.com [extra]`, `.content22.citibank.com [extra]`, `.content22.online.citibank.com [extra]`, `.experimentation.chase.com [extra]`, `.fraudandcyberawareness.safeguard.hsbc.com [core]`, `.imageadv.ccb.com [extra]`, `.images.cmbinsight.hsbc.com [core]`, `.insight.business.hsbc.com [core]`, `.insight.business.hsbc.com [extra]`, `.insight.gbm.hsbc.com [core]`, `.insight.gbm.hsbc.com [extra]`, `.jf365.boc.cn [extra]`, `.log.cmbchina.com [core]`, `.log.cmbchina.com [extra]`, `.measure.chase.com [core]`, `.measure.chase.com [extra]`, `.metric-sz.ccd.cmbchina.com [extra]`, `.metrics.chase.com [core]`, `.metrics.citibank.com [core]`, `.metrics1.citibank.com [core]`, `.midas.chase.com [core]`, `.midas.chase.com [extra]`, `.omtr.uob.com.sg [core]`, `.pafms.ocbc.com [extra]`, `.page-format.chase.com [extra]`, `.poirot.chase.com [extra]`, `.servicing.business.hsbc.com [core]`, `.servicing.business.hsbc.com [extra]`, `.tagmanager1.citibank.com [core]`, `.target.chase.com [core]`, `.tms.data.hsbc.com [core]`, `.uafms.ocbc.com [extra]`, `.webtrack-brickstreetconnect-mkt-prd.hsbc.com.hk [extra]`, `adv.ccb.com [core]`
 
-**must-not-block: Payments (whole tree)** (42): `.ablink.info.wise.com [extra]`, `.ads.95516.com [core]`, `.ads.95516.com [extra]`, `.amdc-thirdparty.alipay.com [core]`, `.amdc.alipay.com [core]`, `.analytics.95516.com [core]`, `.analytics.95516.com [extra]`, `.business.visa.com [core]`, `.client-analytics.braintreegateway.com [core]`, `.client-analytics.braintreegateway.com [extra]`, `.collect.alipay.com [core]`, `.collect.alipay.com [extra]`, `.data.account.paypal.com [core]`, `.data.fastlane-email.paypal.com [core]`, `.data.messaging.paypal.com [core]`, `.data.news.paypal.com [core]`, `.data.newsletter.paypal.com [core]`, `.data.zettleby.paypal.com [core]`, `.errors.stripe.com [extra]`, `.gtm.wise.com [core]`, `.gtm.wise.com [extra]`, `.i.paypal.com [core]`, `.images.globalempcomm.visa.com [core]`, `.loggw-ex.alipay.com [core]`, `.loggw-ex.alipay.com [extra]`, `.loggw-exsdk.alipay.com [core]`, `.loggw-exsdk.alipay.com [extra]`, `.loggw.alipay.com [core]`, `.loggw.alipay.com [extra]`, `.metrics.mastercard.com [core]`, `.openmonitor.alipay-eco.com [core]`, `.openmonitor.alipay-eco.com [extra]`, `.openmonitor.alipay.com [core]`, `.openmonitor.alipay.com [extra]`, `.sgtm.adyen.com [extra]`, `.sst.wise.com [extra]`, `.stats.paypal.com [core]`, `.thm.visa.com [extra]`, `.thm12.visa.com [extra]`, `.tracking.cpa.qa.web.visa.com [core]`, `.tracking.cpa.qa.web.visa.com [extra]`, `ads.95516.com [core]`
+**must-not-block: Payments (whole tree)** (43): `.ablink.info.wise.com [extra]`, `.ads.95516.com [core]`, `.ads.95516.com [extra]`, `.amdc-thirdparty.alipay.com [core]`, `.amdc.alipay.com [core]`, `.analytics.95516.com [core]`, `.analytics.95516.com [extra]`, `.business.visa.com [core]`, `.client-analytics.braintreegateway.com [core]`, `.client-analytics.braintreegateway.com [extra]`, `.collect.alipay.com [core]`, `.collect.alipay.com [extra]`, `.data.account.paypal.com [core]`, `.data.fastlane-email.paypal.com [core]`, `.data.messaging.paypal.com [core]`, `.data.news.paypal.com [core]`, `.data.newsletter.paypal.com [core]`, `.data.zettleby.paypal.com [core]`, `.errors.stripe.com [extra]`, `.gtm.wise.com [core]`, `.gtm.wise.com [extra]`, `.i.paypal.com [core]`, `.images.globalempcomm.visa.com [core]`, `.loggw-ex.alipay.com [core]`, `.loggw-ex.alipay.com [extra]`, `.loggw-exsdk.alipay.com [core]`, `.loggw-exsdk.alipay.com [extra]`, `.loggw.alipay.com [core]`, `.loggw.alipay.com [extra]`, `.metrics.mastercard.com [core]`, `.openmonitor.alipay-eco.com [core]`, `.openmonitor.alipay-eco.com [extra]`, `.openmonitor.alipay.com [core]`, `.openmonitor.alipay.com [extra]`, `.sgtm.adyen.com [extra]`, `.sst.wise.com [extra]`, `.stats.paypal.com [core]`, `.thm.visa.com [extra]`, `.thm12.visa.com [extra]`, `.tracking.cpa.qa.web.visa.com [core]`, `.tracking.cpa.qa.web.visa.com [extra]`, `.ynuf.alipay.com [extra]`, `ads.95516.com [core]`
 
 Exclude rules with no current match (kept for future upstream changes): `DOMAIN-SUFFIX,featureassets.org`, `DOMAIN-SUFFIX,prodregistryv2.org`, `DOMAIN-SUFFIX,oaistatsig.com`, `DOMAIN-KEYWORD,sentry`, `DOMAIN-SUFFIX,app.link`, `DOMAIN-SUFFIX,test-app.link`, `DOMAIN-SUFFIX,bnc.lt`, `DOMAIN-SUFFIX,adj.st`, `DOMAIN-SUFFIX,go.link`, `DOMAIN-KEYWORD,fenxi`, `DOMAIN-KEYWORD,advert`
 
 ### Public suffix / eTLD entries
 
 - core: 39: `.16-b.it`, `.32-b.it`, `.3utilities.com`, `.64-b.it`, `.cfolks.pl`, `.cprapid.com`, `.dkonto.pl`, `.dnsking.ch`, `.dnsup.net`, `.dynserv.org`, `.forumz.info`, `.freeddns.us`, `.hicam.net`, `.ingress-alpha.ewp.live`, `.ingress-baronn.ewp.live`, `.ingress-bonde.ewp.live`, `.ingress-comporellon.ewp.live`, `.ingress-daribow.ewp.live`, `.ingress-earth.ewp.live`, `.ingress-erytho.ewp.live`, `.ingress-florina.ewp.live`, `.ingress-haven.ewp.live`, `.myiphost.com`, `.mypi.co`, `.now-dns.net`, `.now-dns.org`, `.ntdll.top`, `.ownip.net`, `.plesk.page`, `.servebbs.net`, `.soundcast.me`, `.square.site`, `.tcp4.me`, `.try-snowplow.com`, `.vpndns.net`, `.webadorsite.com`, `.webhop.net`, `.yolasite.com`, `.you2.pl`
-- extra: 56: `.3utilities.com`, `.abrdns.com`, `.at-band-camp.net`, `.bumbleshrimp.com`, `.cc.cd`, `.cf-ipfs.com`, `.dfirma.pl`, `.dyndns-work.com`, `.dynuddns.net`, `.fastvps-server.com`, `.for-some.biz`, `.for-the.biz`, `.from-ak.com`, `.from-al.com`, `.from-az.net`, `.from-co.net`, `.from-ga.com`, `.from-hi.com`, `.from-me.org`, `.from-mn.com`, `.from-mo.com`, `.from-nd.com`, `.from-nv.com`, `.from-ok.com`, `.from-or.com`, `.from-sd.com`, `.from-wv.com`, `.groks-the.info`, `.ipfs.inbrowser.link`, `.is-a-chef.net`, `.is-a-conservative.com`, `.is-a-democrat.com`, `.is-a-designer.com`, `.is-a-financialadvisor.com`, `.is-a-knight.org`, `.is-a-socialist.com`, `.is-a-soxfan.org`, `.is-a-therapist.com`, `.is-an-anarchist.com`, `.is-found.org`, `.is-slick.com`, `.is-very-good.org`, `.ju.mp`, `.live-website.com`, `.myjino.ru`, `.nflfan.org`, `.on-fleek.app`, `.onthewifi.com`, `.pisz.pl`, `.redirectme.net`, `.ru.com`, `.saves-the-whales.com`, `.sells-it.net`, `.servebbs.org`, `.servesarcasm.com`, `.webhop.me`
+- extra: 58: `.3utilities.com`, `.abrdns.com`, `.at-band-camp.net`, `.bumbleshrimp.com`, `.cc.cd`, `.cf-ipfs.com`, `.dfirma.pl`, `.dkonto.pl`, `.dyndns-work.com`, `.dynuddns.net`, `.fastvps-server.com`, `.for-some.biz`, `.for-the.biz`, `.from-ak.com`, `.from-al.com`, `.from-az.net`, `.from-co.net`, `.from-ga.com`, `.from-hi.com`, `.from-me.org`, `.from-mn.com`, `.from-mo.com`, `.from-nd.com`, `.from-nv.com`, `.from-ok.com`, `.from-or.com`, `.from-sd.com`, `.from-wv.com`, `.groks-the.info`, `.ipfs.inbrowser.link`, `.is-a-chef.net`, `.is-a-conservative.com`, `.is-a-democrat.com`, `.is-a-designer.com`, `.is-a-financialadvisor.com`, `.is-a-knight.org`, `.is-a-socialist.com`, `.is-a-soxfan.org`, `.is-a-therapist.com`, `.is-an-anarchist.com`, `.is-found.org`, `.is-slick.com`, `.is-very-good.org`, `.ju.mp`, `.kworker.eth.limo`, `.live-website.com`, `.myjino.ru`, `.nflfan.org`, `.on-fleek.app`, `.onthewifi.com`, `.pisz.pl`, `.redirectme.net`, `.ru.com`, `.saves-the-whales.com`, `.sells-it.net`, `.servebbs.org`, `.servesarcasm.com`, `.webhop.me`
 
 ## Manual includes
 
@@ -120,7 +120,7 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 - core: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 385
 - core: IP-CIDR covered by broader CIDR: 1
 - extra: DOMAIN covered by DOMAIN-SUFFIX: 2
-- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 4541
+- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 4574
 
 ## Modules
 
