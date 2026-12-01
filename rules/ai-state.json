@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-25 03:31:24 UTC",
+  "generated": "2026-12-01 09:22:21 UTC",
   "output": {
-    "AI_Domain.list": 380,
+    "AI_Domain.list": 381,
     "AI.list": 39
   },
   "upstreams": {
@@ -12,9 +12,9 @@
       "source": "fresh"
     },
     "VPSDance": {
-      "count": 327,
-      "sha256": "aeb1dc131a4b48a7f93d73d3170942cff9892de81369f502215e97d6164548a3",
-      "fetched_at": "2026-11-25 03:31:24 UTC",
+      "count": 329,
+      "sha256": "2cb5ce9d87029d1ee227c6b48f5099051a231260acecd92fe4d22622dc50a43f",
+      "fetched_at": "2026-12-01 09:22:21 UTC",
       "source": "fresh"
     },
     "dler-io": {
@@ -25,8 +25,8 @@
     },
     "v2fly category-ai-!cn (MetaCubeX)": {
       "count": 219,
-      "sha256": "70ed02500c4bf64deeb6fc045ed9d238967358caf932de105abce721962d8f10",
-      "fetched_at": "2026-11-25 03:31:24 UTC",
+      "sha256": "2f37285c6824c19bee9848d4467e7995bc75f50e8fdc6c84651e3fd4e7f367e2",
+      "fetched_at": "2026-12-01 09:22:21 UTC",
       "source": "fresh"
     }
   }

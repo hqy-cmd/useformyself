@@ -1,10 +1,10 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-11-25 03:31:24 UTC
-# Entries: 380 (270 suffix '.x', 110 exact)
+# Generated: 2026-12-01 09:22:21 UTC
+# Entries: 381 (271 suffix '.x', 110 exact)
 # Upstreams:
 #   - QuixoticHeart: 259 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
-#   - VPSDance: 327 entries [fresh]
+#   - VPSDance: 329 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
@@ -284,6 +284,7 @@ openai.qualtrics.com
 .runwayml.com
 .sora.com
 .sourcegraph.com
+.spacexsi.com
 .spicywriter.com
 .api.statsig.com
 js.stripe.com
