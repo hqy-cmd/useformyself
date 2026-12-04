@@ -1,6 +1,6 @@
 # Ad-block rules report
 
-Generated: 2026-12-03 20:44:27 UTC
+Generated: 2026-12-04 10:26:26 UTC
 
 ## Upstreams
 
@@ -10,43 +10,43 @@ Generated: 2026-12-03 20:44:27 UTC
 | ddgksf2013 APP启动页去广告 (yfamilys) | module | 830 | fresh | 2026-12-01 09:35:59 UTC | https://yfamilys.com/module/startingad.sgmodule |
 | fmz200 wool_scripts blockAds | module | 1644 | fresh | 2026-11-26 03:09:41 UTC | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module |
 | kelee 广告平台拦截器 (URL Rewrite) | module | 4 | fresh | 2026-10-15 20:51:11 UTC | https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule |
-| Sukka reject (domainset) | core | 149068 | fresh | 2026-12-03 20:44:27 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
+| Sukka reject (domainset) | core | 149078 | fresh | 2026-12-04 10:26:26 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
 | Sukka reject (non_ip) | core | 372 | fresh | 2026-12-01 09:35:59 UTC | https://ruleset.skk.moe/List/non_ip/reject.conf |
 | Sukka reject (ip) | core | 764 | fresh | 2026-12-01 09:35:59 UTC | https://ruleset.skk.moe/List/ip/reject.conf |
 | AWAvenue-Ads-Rule (秋风) | core | 997 | fresh | 2026-12-02 16:26:42 UTC | https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list |
 | 217heidai adblockfilters lite | core | 8480 | fresh | 2026-10-29 00:26:19 UTC | https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurgelite.list |
-| v2fly category-ads-all (MetaCubeX) | core | 909 | fresh | 2026-12-03 20:44:27 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
+| v2fly category-ads-all (MetaCubeX) | core | 909 | fresh | 2026-12-04 10:26:26 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
 | kelee 广告平台拦截器 [Rule] | core | 324 | fresh | 2026-10-31 23:46:04 UTC | https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx |
-| Sukka reject_extra (domainset) | extra | 95434 | fresh | 2026-12-03 20:44:27 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
-| HaGeZi Multi PRO (wildcard domains) | extra | 224076 | fresh | 2026-12-03 20:44:27 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
+| Sukka reject_extra (domainset) | extra | 95591 | fresh | 2026-12-04 10:26:26 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
+| HaGeZi Multi PRO (wildcard domains) | extra | 230105 | fresh | 2026-12-04 10:26:26 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
 
 List upstream breakdown:
 
 | Upstream | DOMAIN | SUFFIX | KEYWORD | WILDCARD | URL-REGEX | AND/OR | IP-CIDR |
 |---|---|---|---|---|---|---|---|
-| Sukka reject (domainset) | 1147 | 147921 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject (domainset) | 1147 | 147931 | 0 | 0 | 0 | 0 | 0 |
 | Sukka reject (non_ip) | 71 | 88 | 144 | 15 | 3 | 0 | 51 |
 | Sukka reject (ip) | 1 | 0 | 0 | 0 | 0 | 0 | 763 |
 | AWAvenue-Ads-Rule (秋风) | 968 | 12 | 4 | 0 | 0 | 0 | 13 |
 | 217heidai adblockfilters lite | 0 | 8480 | 0 | 0 | 0 | 0 | 0 |
 | v2fly category-ads-all (MetaCubeX) | 159 | 750 | 0 | 0 | 0 | 0 | 0 |
 | kelee 广告平台拦截器 [Rule] | 113 | 195 | 12 | 0 | 0 | 3 | 1 |
-| Sukka reject_extra (domainset) | 15 | 95419 | 0 | 0 | 0 | 0 | 0 |
-| HaGeZi Multi PRO (wildcard domains) | 0 | 224076 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject_extra (domainset) | 15 | 95576 | 0 | 0 | 0 | 0 | 0 |
+| HaGeZi Multi PRO (wildcard domains) | 0 | 230105 | 0 | 0 | 0 | 0 | 0 |
 
 - Module host-wide rejects moved into the core DOMAIN-SET: 7 (`adapi.izuiyou.com`, `api.htp.ad-scope.com.cn`, `fc-video.cdn.bcebos.com`, `sdk1xyajs.data.kuiniuca.com`, `stat.peopleapp.com`, `.kingsoft-office-service.com`, `.pglstatp-toutiao.com`)
-- Raw union before filtering: core 157460, extra 270403
+- Raw union before filtering: core 157480, extra 276361
 
 ## Outputs
 
-- `Reject_Domain.list`: 154582 lines
+- `Reject_Domain.list`: 154602 lines
 - `Reject.list`: 982 lines
-- `Reject_Extra_Domain.list`: 214203 lines
+- `Reject_Extra_Domain.list`: 220094 lines
 - `AdBlock.sgmodule`: 1920 lines
 - `AdBlock-iOS-Lite.sgmodule`: 285 lines
 - `MITM-Guard.sgmodule`: 2 lines
 - Reject.list breakdown: DOMAIN-KEYWORD 136, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR 828
-- Extra-layer entries dropped because core already covers them: 52895
+- Extra-layer entries dropped because core already covers them: 52973
 
 ## Removed by category
 
@@ -63,7 +63,7 @@ List upstream breakdown:
 | AI group (rules/AI_Domain.list) | 97 |
 | must-not-block: Banks (whole tree) | 41 |
 | must-not-block: Payments (whole tree) | 43 |
-| public suffix / bare eTLD | 104 |
+| public suffix / bare eTLD | 105 |
 
 ### adblock-exclude.txt
 
@@ -98,7 +98,7 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 ### Public suffix / eTLD entries
 
 - core: 39: `.16-b.it`, `.32-b.it`, `.3utilities.com`, `.64-b.it`, `.cfolks.pl`, `.cprapid.com`, `.dkonto.pl`, `.dnsking.ch`, `.dnsup.net`, `.dynserv.org`, `.forumz.info`, `.freeddns.us`, `.hicam.net`, `.ingress-alpha.ewp.live`, `.ingress-baronn.ewp.live`, `.ingress-bonde.ewp.live`, `.ingress-comporellon.ewp.live`, `.ingress-daribow.ewp.live`, `.ingress-earth.ewp.live`, `.ingress-erytho.ewp.live`, `.ingress-florina.ewp.live`, `.ingress-haven.ewp.live`, `.myiphost.com`, `.mypi.co`, `.now-dns.net`, `.now-dns.org`, `.ntdll.top`, `.ownip.net`, `.plesk.page`, `.servebbs.net`, `.soundcast.me`, `.square.site`, `.tcp4.me`, `.try-snowplow.com`, `.vpndns.net`, `.webadorsite.com`, `.webhop.net`, `.yolasite.com`, `.you2.pl`
-- extra: 65: `.3utilities.com`, `.abrdns.com`, `.at-band-camp.net`, `.bumbleshrimp.com`, `.cc.cd`, `.cf-ipfs.com`, `.dfirma.pl`, `.dkonto.pl`, `.dyndns-work.com`, `.dynuddns.net`, `.ec.cc`, `.eu.cc`, `.fastvps-server.com`, `.for-some.biz`, `.for-the.biz`, `.from-ak.com`, `.from-al.com`, `.from-az.net`, `.from-co.net`, `.from-ga.com`, `.from-hi.com`, `.from-me.org`, `.from-mn.com`, `.from-mo.com`, `.from-nd.com`, `.from-nv.com`, `.from-ok.com`, `.from-or.com`, `.from-sd.com`, `.from-wv.com`, `.groks-the.info`, `.gu.cc`, `.ipfs.inbrowser.link`, `.is-a-chef.net`, `.is-a-conservative.com`, `.is-a-democrat.com`, `.is-a-designer.com`, `.is-a-financialadvisor.com`, `.is-a-knight.org`, `.is-a-socialist.com`, `.is-a-soxfan.org`, `.is-a-therapist.com`, `.is-an-anarchist.com`, `.is-found.org`, `.is-slick.com`, `.is-very-good.org`, `.ju.mp`, `.kworker.eth.limo`, `.live-website.com`, `.myjino.ru`, `.mysynology.net`, `.nflfan.org`, `.on-fleek.app`, `.onthewifi.com`, `.p01--umami-service--2n67h6mhh522.code.run`, `.pisz.pl`, `.redirectme.net`, `.ru.com`, `.sa.com`, `.saves-the-whales.com`, ... and 5 more
+- extra: 66: `.3utilities.com`, `.abrdns.com`, `.at-band-camp.net`, `.bumbleshrimp.com`, `.cc.cd`, `.cf-ipfs.com`, `.dfirma.pl`, `.dkonto.pl`, `.dyndns-work.com`, `.dynuddns.net`, `.ec.cc`, `.eu.cc`, `.fastvps-server.com`, `.for-some.biz`, `.for-the.biz`, `.from-ak.com`, `.from-al.com`, `.from-az.net`, `.from-co.net`, `.from-ga.com`, `.from-hi.com`, `.from-me.org`, `.from-mn.com`, `.from-mo.com`, `.from-nd.com`, `.from-nv.com`, `.from-ok.com`, `.from-or.com`, `.from-sd.com`, `.from-wv.com`, `.groks-the.info`, `.gu.cc`, `.ipfs.inbrowser.link`, `.is-a-chef.net`, `.is-a-conservative.com`, `.is-a-democrat.com`, `.is-a-designer.com`, `.is-a-financialadvisor.com`, `.is-a-knight.org`, `.is-a-socialist.com`, `.is-a-soxfan.org`, `.is-a-therapist.com`, `.is-an-anarchist.com`, `.is-found.org`, `.is-slick.com`, `.is-very-good.org`, `.ju.mp`, `.kworker.eth.limo`, `.kworker.eth.link`, `.live-website.com`, `.myjino.ru`, `.mysynology.net`, `.nflfan.org`, `.on-fleek.app`, `.onthewifi.com`, `.p01--umami-service--2n67h6mhh522.code.run`, `.pisz.pl`, `.redirectme.net`, `.ru.com`, `.sa.com`, ... and 6 more
 
 ## Manual includes
 
@@ -117,7 +117,7 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 - core: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 384
 - core: IP-CIDR covered by broader CIDR: 1
 - extra: DOMAIN covered by DOMAIN-SUFFIX: 2
-- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3071
+- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3059
 
 ## Modules
 
