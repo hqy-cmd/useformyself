@@ -1,14 +1,14 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-12-05 02:25:00 UTC
-# Entries: 383 (274 suffix '.x', 109 exact)
+# Generated: 2026-12-06 01:40:05 UTC
+# Entries: 385 (276 suffix '.x', 109 exact)
 # Upstreams:
-#   - QuixoticHeart: 264 entries [fresh]
+#   - QuixoticHeart: 268 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
-#   - VPSDance: 330 entries [fresh]
+#   - VPSDance: 332 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 223 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 227 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
@@ -274,7 +274,7 @@ assets.msn.com
 .oaiusercontent.com
 .ollama.com
 .openai.com
-cdn.openaimerge.com
+.openaimerge.com
 .perplexity.com
 .phind.com
 .poe.com
@@ -283,6 +283,7 @@ openai.qualtrics.com
 .replit.com
 .runway.com
 .runwayml.com
+.searchgpt.com
 .sora.com
 .sourcegraph.com
 .spacexsi.com
@@ -344,6 +345,7 @@ cdn.growthbook.io
 o207216.ingest.sentry.io
 o33249.ingest.sentry.io
 o1158394.ingest.us.sentry.io
+o207216.ingest.us.sentry.io
 o33249.ingest.us.sentry.io
 .synthesia.io
 .coderabbit.gallery.vsassets.io
