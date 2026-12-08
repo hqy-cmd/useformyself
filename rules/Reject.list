@@ -1,12 +1,12 @@
 # Reject.list - Surge RULE-SET (ad-block keyword / wildcard / logical / URL-REGEX / IP rules)
-# Generated: 2026-12-07 02:05:05 UTC
-# Rules: 982 (DOMAIN-KEYWORD 136, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR/IP-CIDR6 828)
+# Generated: 2026-12-08 06:54:20 UTC
+# Rules: 985 (DOMAIN-KEYWORD 136, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR/IP-CIDR6 831)
 # Upstreams:
-#   - Sukka reject (domainset): 149576 entries [fresh]
+#   - Sukka reject (domainset): 150999 entries [fresh]
 #     https://ruleset.skk.moe/List/domainset/reject.conf
 #   - Sukka reject (non_ip): 370 entries [fresh]
 #     https://ruleset.skk.moe/List/non_ip/reject.conf
-#   - Sukka reject (ip): 764 entries [fresh]
+#   - Sukka reject (ip): 767 entries [fresh]
 #     https://ruleset.skk.moe/List/ip/reject.conf
 #   - AWAvenue-Ads-Rule (秋风): 997 entries [fresh]
 #     https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list
@@ -17,7 +17,7 @@
 #   - kelee 广告平台拦截器 [Rule]: 324 entries [fresh]
 #     https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx
 #   - module host-wide rejects (ddgksf2013 / fmz200 / kelee): 7 entries
-# Protected / excluded entries removed this run: 297 (see rules/adblock-report.md)
+# Protected / excluded entries removed this run: 295 (see rules/adblock-report.md)
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
 DOMAIN-KEYWORD,-ad-sign.byteimg.com
 DOMAIN-KEYWORD,-ad.a.yximgs.com
@@ -495,6 +495,7 @@ IP-CIDR,103.169.90.205/32,no-resolve
 IP-CIDR,103.174.102.240/32,no-resolve
 IP-CIDR,103.179.189.35/32,no-resolve
 IP-CIDR,103.224.182.210/32,no-resolve
+IP-CIDR,103.224.182.220/32,no-resolve
 IP-CIDR,103.224.182.251/32,no-resolve
 IP-CIDR,103.224.222.208/32,no-resolve
 IP-CIDR,103.233.216.77/32,no-resolve
@@ -707,6 +708,7 @@ IP-CIDR,164.132.74.156/32,no-resolve
 IP-CIDR,165.227.168.212/32,no-resolve
 IP-CIDR,165.231.4.90/32,no-resolve
 IP-CIDR,165.231.251.197/32,no-resolve
+IP-CIDR,167.99.154.23/32,no-resolve
 IP-CIDR,167.99.249.47/32,no-resolve
 IP-CIDR,167.235.163.216/32,no-resolve
 IP-CIDR,168.90.205.46/32,no-resolve
@@ -908,6 +910,7 @@ IP-CIDR,205.209.138.102/32,no-resolve
 IP-CIDR,206.54.181.250/32,no-resolve
 IP-CIDR,206.119.178.163/32,no-resolve
 IP-CIDR,207.148.44.179/32,no-resolve
+IP-CIDR,207.154.244.157/32,no-resolve
 IP-CIDR,208.88.225.116/31,no-resolve
 IP-CIDR,208.88.225.119/32,no-resolve
 IP-CIDR,208.91.189.203/32,no-resolve
