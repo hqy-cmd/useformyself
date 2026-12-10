@@ -4,10 +4,10 @@
 #!homepage=https://github.com/hqy-cmd/useformyself/tree/main/modules/adblock
 # Install URL: https://raw.githubusercontent.com/hqy-cmd/useformyself/main/modules/adblock/AdBlock.sgmodule
 #!category=AdBlock
-# Generated: 2026-12-09 05:05:50 UTC by scripts/update_adblock_rules.py - do not edit by hand.
+# Generated: 2026-12-10 09:02:30 UTC by scripts/update_adblock_rules.py - do not edit by hand.
 # Domain rejects are NOT in this module (module [Rule] lines run before profile rules);
 # use rules/Reject_Domain.list + rules/Reject.list in the profile. Needs MITM enabled.
-# Sections: Body Rewrite 65, Map Local 1082, Script 279, URL Rewrite 488; body-buffering entries 341; MITM hosts 997
+# Sections: Body Rewrite 65, Map Local 1081, Script 279, URL Rewrite 488; body-buffering entries 341; MITM hosts 997
 # Upstreams:
 #   - ddgksf2013 APP启动页去广告 (yfamilys) [fresh] https://yfamilys.com/module/startingad.sgmodule
 #   - fmz200 wool_scripts blockAds [fresh] https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module
@@ -1709,8 +1709,6 @@ https://api.juxingclub.com/storage/business/rootName/app/homePage\?(?:[^#?&]+&)*
 ^https?:\/\/social\.blued\.cn\/users\/no_auth\/benefit data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 彩云天气  [fmz200-blockads]
 ^https?:\/\/api\.caiyunapp\.com\/v1\/activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-# > 彩云天气  [fmz200-blockads]
-^https?:\/\/wrapper\.cyapi\.cn\/v1\/activity\? data-type=file data="https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json" status-code=200 header="Content-Type:application/json"
 # > 菜鸟裹裹  [fmz200-blockads]
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn data-type=text data="{}" status-code=200 header="Content-Type:application/json"
