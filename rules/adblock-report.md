@@ -1,52 +1,52 @@
 # Ad-block rules report
 
-Generated: 2026-12-11 10:38:08 UTC
+Generated: 2026-12-12 10:44:45 UTC
 
 ## Upstreams
 
 | Upstream | Layer | Entries | Source | Fetched | URL used |
 |---|---|---|---|---|---|
-| Public Suffix List | aux | 10575 | fresh | 2026-12-10 09:02:30 UTC | https://publicsuffix.org/list/public_suffix_list.dat |
+| Public Suffix List | aux | 10600 | fresh | 2026-12-12 10:44:45 UTC | https://publicsuffix.org/list/public_suffix_list.dat |
 | ddgksf2013 APP启动页去广告 (yfamilys) | module | 830 | fresh | 2026-12-01 09:35:59 UTC | https://yfamilys.com/module/startingad.sgmodule |
 | fmz200 wool_scripts blockAds | module | 1643 | fresh | 2026-12-10 09:02:30 UTC | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module |
 | kelee 广告平台拦截器 (URL Rewrite) | module | 4 | fresh | 2026-10-15 20:51:11 UTC | https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule |
-| Sukka reject (domainset) | core | 148502 | fresh | 2026-12-11 10:38:08 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
+| Sukka reject (domainset) | core | 148589 | fresh | 2026-12-12 10:44:45 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
 | Sukka reject (non_ip) | core | 377 | fresh | 2026-12-09 05:05:50 UTC | https://ruleset.skk.moe/List/non_ip/reject.conf |
 | Sukka reject (ip) | core | 767 | fresh | 2026-12-08 06:54:20 UTC | https://ruleset.skk.moe/List/ip/reject.conf |
 | AWAvenue-Ads-Rule (秋风) | core | 997 | fresh | 2026-12-02 16:26:42 UTC | https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list |
 | 217heidai adblockfilters lite | core | 8480 | fresh | 2026-10-29 00:26:19 UTC | https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurgelite.list |
-| v2fly category-ads-all (MetaCubeX) | core | 917 | fresh | 2026-12-11 10:38:08 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
+| v2fly category-ads-all (MetaCubeX) | core | 917 | fresh | 2026-12-12 10:44:45 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
 | kelee 广告平台拦截器 [Rule] | core | 324 | fresh | 2026-10-31 23:46:04 UTC | https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx |
-| Sukka reject_extra (domainset) | extra | 364044 | fresh | 2026-12-11 10:38:08 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
-| HaGeZi Multi PRO (wildcard domains) | extra | 234969 | fresh | 2026-12-11 10:38:08 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
+| Sukka reject_extra (domainset) | extra | 364341 | fresh | 2026-12-12 10:44:45 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
+| HaGeZi Multi PRO (wildcard domains) | extra | 233604 | fresh | 2026-12-12 10:44:45 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
 
 List upstream breakdown:
 
 | Upstream | DOMAIN | SUFFIX | KEYWORD | WILDCARD | URL-REGEX | AND/OR | IP-CIDR |
 |---|---|---|---|---|---|---|---|
-| Sukka reject (domainset) | 1146 | 147356 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject (domainset) | 1146 | 147443 | 0 | 0 | 0 | 0 | 0 |
 | Sukka reject (non_ip) | 70 | 87 | 151 | 15 | 3 | 0 | 51 |
 | Sukka reject (ip) | 1 | 0 | 0 | 0 | 0 | 0 | 766 |
 | AWAvenue-Ads-Rule (秋风) | 968 | 12 | 4 | 0 | 0 | 0 | 13 |
 | 217heidai adblockfilters lite | 0 | 8480 | 0 | 0 | 0 | 0 | 0 |
 | v2fly category-ads-all (MetaCubeX) | 161 | 756 | 0 | 0 | 0 | 0 | 0 |
 | kelee 广告平台拦截器 [Rule] | 113 | 195 | 12 | 0 | 0 | 3 | 1 |
-| Sukka reject_extra (domainset) | 15 | 364029 | 0 | 0 | 0 | 0 | 0 |
-| HaGeZi Multi PRO (wildcard domains) | 0 | 234969 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject_extra (domainset) | 15 | 364326 | 0 | 0 | 0 | 0 | 0 |
+| HaGeZi Multi PRO (wildcard domains) | 0 | 233604 | 0 | 0 | 0 | 0 | 0 |
 
 - Module host-wide rejects moved into the core DOMAIN-SET: 7 (`adapi.izuiyou.com`, `api.htp.ad-scope.com.cn`, `fc-video.cdn.bcebos.com`, `sdk1xyajs.data.kuiniuca.com`, `stat.peopleapp.com`, `.kingsoft-office-service.com`, `.pglstatp-toutiao.com`)
-- Raw union before filtering: core 156484, extra 544060
+- Raw union before filtering: core 156576, extra 543202
 
 ## Outputs
 
-- `Reject_Domain.list`: 153595 lines
+- `Reject_Domain.list`: 153687 lines
 - `Reject.list`: 992 lines
-- `Reject_Extra_Domain.list`: 486707 lines
+- `Reject_Extra_Domain.list`: 486760 lines
 - `AdBlock.sgmodule`: 1919 lines
 - `AdBlock-iOS-Lite.sgmodule`: 285 lines
 - `MITM-Guard.sgmodule`: 2 lines
 - Reject.list breakdown: DOMAIN-KEYWORD 143, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR 831
-- Extra-layer entries dropped because core already covers them: 53972
+- Extra-layer entries dropped because core already covers them: 53078
 
 ## Removed by category
 
@@ -59,11 +59,11 @@ List upstream breakdown:
 | Google infrastructure | 6 |
 | Over-broad URL-REGEX | 3 |
 | Over-broad keywords | 10 |
-| TikTok / ByteDance network config and IM | 41 |
+| TikTok / ByteDance network config and IM | 43 |
 | AI group (rules/AI_Domain.list) | 111 |
 | must-not-block: Banks (whole tree) | 40 |
 | must-not-block: Payments (whole tree) | 43 |
-| public suffix / bare eTLD | 103 |
+| public suffix / bare eTLD | 102 |
 
 ### adblock-exclude.txt
 
@@ -81,7 +81,7 @@ List upstream breakdown:
 
 **Over-broad keywords** (10): `DOMAIN-KEYWORD,-fin.meituan.com [core]`, `DOMAIN-KEYWORD,.bitiba. [core]`, `DOMAIN-KEYWORD,.footlocker. [core]`, `DOMAIN-KEYWORD,.stenaline. [core]`, `DOMAIN-KEYWORD,.zoohit. [core]`, `DOMAIN-KEYWORD,.zooplus. [core]`, `DOMAIN-KEYWORD,dolce-gusto. [core]`, `DOMAIN-KEYWORD,marketing.net [core]`, `DOMAIN-KEYWORD,seniorliving. [core]`, `DOMAIN-KEYWORD,this_rule_set_is_made_by_sukkaw [core]`
 
-**TikTok / ByteDance network config and IM** (41): `.imapi-sg.isnssdk.com [core]`, `.isnssdk.com [extra]`, `.tnc-boot.tiktokv.com [extra]`, `.tnc0-normal-alisg.tiktokv.com [extra]`, `.tnc0-normal-my.tiktokv.com [extra]`, `.tnc0-normal-sg1.tiktokv.com [extra]`, `.tnc0-normal-useast1a.tiktokv.com [extra]`, `.tnc100-alisg.tiktokv.com [extra]`, `.tnc100-my.tiktokv.com [extra]`, `.tnc100-useast1a.tiktokv.com [extra]`, `.tnc100-useast2a.tiktokv.com [extra]`, `.tnc16-alisg.byteoversea.com [extra]`, `.tnc16-alisg.isnssdk.com [core]`, `.tnc16-normal-useast5.tiktokv.us [extra]`, `.tnc16-normal-useast8.tiktokv.us [extra]`, `.tnc16-normal-useast8.us.tiktokv.com [extra]`, `.tnc16-normal-zr-alisg.tiktokv.com [extra]`, `.tnc16-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc16-platform-alisg.tiktokv.com [extra]`, `.tnc16-platform-my.tiktokv.com [extra]`, `.tnc16-platform-useast1a.tiktokv.com [extra]`, `.tnc16-platform-useast2a.tiktokv.com [extra]`, `.tnc16-platform-useast5.us.tiktokv.com [extra]`, `.tnc16-useast1a.byteoversea.com [extra]`, `.tnc16-useast1a.isnssdk.com [core]`, `.tnc19-normal-useast5.tiktokv.us [extra]`, `.tnc19-normal-useast8.tiktokv.us [extra]`, `.tnc3-aliec2.snssdk.com [core]`, `.tnc3-aliec2.snssdk.com [extra]`, `.tnc3-alisc1.snssdk.com [core]`, `.tnc3-alisc1.snssdk.com [extra]`, `.tnc3-bjlgy.snssdk.com [core]`, `.tnc3-bjlgy.snssdk.com [extra]`, `.tnc31-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc31-platform-alisg.tiktokv.com [extra]`, `.tnc31-platform-useast1a.tiktokv.com [extra]`, `.tnc31-platform-useast2a.tiktokv.com [extra]`, `.tnc58-platform-ycru.tiktokv.com [extra]`, `tnc3-aliec2.snssdk.com [core]`, `tnc3-alisc1.snssdk.com [core]`, `tnc3-bjlgy.snssdk.com [core]`
+**TikTok / ByteDance network config and IM** (43): `.imapi-sg.isnssdk.com [core]`, `.imapi-sg.isnssdk.com [extra]`, `.tnc-boot.tiktokv.com [extra]`, `.tnc0-normal-alisg.tiktokv.com [extra]`, `.tnc0-normal-my.tiktokv.com [extra]`, `.tnc0-normal-sg1.tiktokv.com [extra]`, `.tnc0-normal-useast1a.tiktokv.com [extra]`, `.tnc100-alisg.tiktokv.com [extra]`, `.tnc100-my.tiktokv.com [extra]`, `.tnc100-useast1a.tiktokv.com [extra]`, `.tnc100-useast2a.tiktokv.com [extra]`, `.tnc16-alisg.byteoversea.com [extra]`, `.tnc16-alisg.isnssdk.com [core]`, `.tnc16-alisg.isnssdk.com [extra]`, `.tnc16-normal-useast5.tiktokv.us [extra]`, `.tnc16-normal-useast8.tiktokv.us [extra]`, `.tnc16-normal-useast8.us.tiktokv.com [extra]`, `.tnc16-normal-zr-alisg.tiktokv.com [extra]`, `.tnc16-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc16-platform-alisg.tiktokv.com [extra]`, `.tnc16-platform-my.tiktokv.com [extra]`, `.tnc16-platform-useast1a.tiktokv.com [extra]`, `.tnc16-platform-useast2a.tiktokv.com [extra]`, `.tnc16-platform-useast5.us.tiktokv.com [extra]`, `.tnc16-useast1a.byteoversea.com [extra]`, `.tnc16-useast1a.isnssdk.com [core]`, `.tnc16-useast1a.isnssdk.com [extra]`, `.tnc19-normal-useast5.tiktokv.us [extra]`, `.tnc19-normal-useast8.tiktokv.us [extra]`, `.tnc3-aliec2.snssdk.com [core]`, `.tnc3-aliec2.snssdk.com [extra]`, `.tnc3-alisc1.snssdk.com [core]`, `.tnc3-alisc1.snssdk.com [extra]`, `.tnc3-bjlgy.snssdk.com [core]`, `.tnc3-bjlgy.snssdk.com [extra]`, `.tnc31-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc31-platform-alisg.tiktokv.com [extra]`, `.tnc31-platform-useast1a.tiktokv.com [extra]`, `.tnc31-platform-useast2a.tiktokv.com [extra]`, `.tnc58-platform-ycru.tiktokv.com [extra]`, `tnc3-aliec2.snssdk.com [core]`, `tnc3-alisc1.snssdk.com [core]`, `tnc3-bjlgy.snssdk.com [core]`
 
 ### AI group
 
@@ -98,7 +98,7 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 ### Public suffix / eTLD entries
 
 - core: 39: `.16-b.it`, `.32-b.it`, `.3utilities.com`, `.64-b.it`, `.cfolks.pl`, `.cprapid.com`, `.dkonto.pl`, `.dnsking.ch`, `.dnsup.net`, `.dynserv.org`, `.forumz.info`, `.freeddns.us`, `.hicam.net`, `.ingress-alpha.ewp.live`, `.ingress-baronn.ewp.live`, `.ingress-bonde.ewp.live`, `.ingress-comporellon.ewp.live`, `.ingress-daribow.ewp.live`, `.ingress-earth.ewp.live`, `.ingress-erytho.ewp.live`, `.ingress-florina.ewp.live`, `.ingress-haven.ewp.live`, `.myiphost.com`, `.mypi.co`, `.now-dns.net`, `.now-dns.org`, `.ntdll.top`, `.ownip.net`, `.plesk.page`, `.servebbs.net`, `.soundcast.me`, `.square.site`, `.tcp4.me`, `.try-snowplow.com`, `.vpndns.net`, `.webadorsite.com`, `.webhop.net`, `.yolasite.com`, `.you2.pl`
-- extra: 64: `.3utilities.com`, `.abrdns.com`, `.at-band-camp.net`, `.bumbleshrimp.com`, `.cc.cd`, `.cf-ipfs.com`, `.dfirma.pl`, `.dkonto.pl`, `.dyndns-work.com`, `.dynuddns.net`, `.ec.cc`, `.eu.cc`, `.fastvps-server.com`, `.for-some.biz`, `.for-the.biz`, `.from-ak.com`, `.from-al.com`, `.from-az.net`, `.from-co.net`, `.from-ga.com`, `.from-hi.com`, `.from-me.org`, `.from-mn.com`, `.from-mo.com`, `.from-nd.com`, `.from-nv.com`, `.from-ok.com`, `.from-or.com`, `.from-sd.com`, `.from-wv.com`, `.groks-the.info`, `.gu.cc`, `.ipfs.inbrowser.link`, `.is-a-chef.net`, `.is-a-conservative.com`, `.is-a-democrat.com`, `.is-a-designer.com`, `.is-a-financialadvisor.com`, `.is-a-knight.org`, `.is-a-socialist.com`, `.is-a-soxfan.org`, `.is-a-therapist.com`, `.is-an-anarchist.com`, `.is-found.org`, `.is-slick.com`, `.is-very-good.org`, `.ju.mp`, `.live-website.com`, `.myjino.ru`, `.mysynology.net`, `.nflfan.org`, `.on-fleek.app`, `.onthewifi.com`, `.p01--umami-service--2n67h6mhh522.code.run`, `.pisz.pl`, `.redirectme.net`, `.ru.com`, `.sa.com`, `.saves-the-whales.com`, `.sells-it.net`, ... and 4 more
+- extra: 63: `.3utilities.com`, `.abrdns.com`, `.at-band-camp.net`, `.bumbleshrimp.com`, `.cc.cd`, `.cf-ipfs.com`, `.dfirma.pl`, `.dkonto.pl`, `.dyndns-work.com`, `.dynuddns.net`, `.ec.cc`, `.eu.cc`, `.fastvps-server.com`, `.for-some.biz`, `.for-the.biz`, `.from-ak.com`, `.from-al.com`, `.from-az.net`, `.from-co.net`, `.from-ga.com`, `.from-hi.com`, `.from-me.org`, `.from-mn.com`, `.from-mo.com`, `.from-nd.com`, `.from-nv.com`, `.from-ok.com`, `.from-or.com`, `.from-sd.com`, `.from-wv.com`, `.groks-the.info`, `.gu.cc`, `.ipfs.inbrowser.link`, `.is-a-chef.net`, `.is-a-conservative.com`, `.is-a-democrat.com`, `.is-a-designer.com`, `.is-a-financialadvisor.com`, `.is-a-knight.org`, `.is-a-socialist.com`, `.is-a-soxfan.org`, `.is-a-therapist.com`, `.is-an-anarchist.com`, `.is-found.org`, `.is-slick.com`, `.is-very-good.org`, `.ju.mp`, `.live-website.com`, `.myjino.ru`, `.nflfan.org`, `.on-fleek.app`, `.onthewifi.com`, `.p01--umami-service--2n67h6mhh522.code.run`, `.pisz.pl`, `.redirectme.net`, `.ru.com`, `.sa.com`, `.saves-the-whales.com`, `.sells-it.net`, `.servebbs.org`, ... and 3 more
 
 ## Manual includes
 
@@ -117,7 +117,7 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 - core: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 384
 - core: IP-CIDR covered by broader CIDR: 1
 - extra: DOMAIN covered by DOMAIN-SUFFIX: 2
-- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3135
+- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3117
 
 ## Modules
 
