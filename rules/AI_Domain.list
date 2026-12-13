@@ -1,14 +1,14 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-12-06 01:40:05 UTC
-# Entries: 385 (276 suffix '.x', 109 exact)
+# Generated: 2026-12-13 08:33:17 UTC
+# Entries: 392 (277 suffix '.x', 115 exact)
 # Upstreams:
-#   - QuixoticHeart: 268 entries [fresh]
+#   - QuixoticHeart: 278 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
 #   - VPSDance: 332 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 227 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 237 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
@@ -168,8 +168,13 @@ origin-tracker.githubusercontent.com
 .antigravity.google.com
 apis.google.com
 .bard.google.com
+aicode.clients.google.com
+alkalicore-pa.clients.google.com
+alkalimakersuite-pa.clients.google.com
 appsgenaiserver-pa.clients.google.com
 geminiweb-pa.clients.google.com
+webchannel-alkalimakersuite-pa.clients.google.com
+aicode.clients6.google.com
 alkalicore-pa.clients6.google.com
 alkalimakersuite-pa.clients6.google.com
 appsgenaiserver-pa.clients6.google.com
@@ -279,6 +284,7 @@ assets.msn.com
 .phind.com
 .poe.com
 openai.qualtrics.com
+.qwen.com
 .replicate.com
 .replit.com
 .runway.com
@@ -323,6 +329,7 @@ images.workoscdn.com
 .interface.feedback
 .antigravity-unleash.goog
 .opal.goog
+antigravity.static.usercontent.goog
 .antigravity.google
 .deepmind.google
 .flow.google

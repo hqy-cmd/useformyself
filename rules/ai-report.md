@@ -1,21 +1,21 @@
 # AI rules report
 
-Generated: 2026-12-06 01:40:05 UTC
+Generated: 2026-12-13 08:33:17 UTC
 
 ## Upstreams
 
 | Upstream | Entries | DOMAIN | SUFFIX | KEYWORD | IP-CIDR | IP-ASN | Source |
 |---|---|---|---|---|---|---|---|
-| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 268 | 55 | 203 | 10 | 0 | 0 | fresh |
+| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 278 | 61 | 207 | 10 | 0 | 0 | fresh |
 | [VPSDance](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list) | 332 | 58 | 260 | 5 | 6 | 3 | fresh |
 | [dler-io](https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list) | 193 | 71 | 99 | 0 | 23 | 0 | fresh |
-| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 227 | 39 | 188 | 0 | 0 | 0 | fresh |
+| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 237 | 45 | 192 | 0 | 0 | 0 | fresh |
 
-Raw union before exclusions: 514
+Raw union before exclusions: 523
 
 ## Output
 
-- `AI_Domain.list`: 385 (276 suffix, 109 exact)
+- `AI_Domain.list`: 392 (277 suffix, 115 exact)
 - `AI.list`: 40 (DOMAIN-KEYWORD 9, IP-CIDR/IP-CIDR6 29, IP-ASN 2)
 
 ## Dropped rule types (unsupported in DOMAIN-SET / not wanted)
@@ -33,7 +33,7 @@ Raw union before exclusions: 514
 | Shared third-party services (broad suffixes) | 5 |
 | Apple group conflicts | 3 |
 | ByteDance / TikTok infrastructure | 7 |
-| Chinese companies' overseas AI sites | 21 |
+| Chinese companies' overseas AI sites | 23 |
 | Noise / not AI | 7 |
 
 ### ASN: generic VPS hosting
@@ -66,9 +66,9 @@ Removed: `DOMAIN-SUFFIX,byteoversea.com`, `DOMAIN-SUFFIX,abtestvm-sg.bytedance.c
 
 ### Chinese companies' overseas AI sites
 
-Removed: `DOMAIN-SUFFIX,kimi.ai`, `DOMAIN-SUFFIX,moonshot.ai`, `DOMAIN-SUFFIX,minimax.io`, `DOMAIN-SUFFIX,qoder.com`, `DOMAIN-SUFFIX,coze.com`, `DOMAIN-SUFFIX,cici.com`, `DOMAIN-SUFFIX,ciciai.com`, `DOMAIN-SUFFIX,ciciaicdn.com`, `DOMAIN-SUFFIX,dola.com`, `DOMAIN-SUFFIX,marscode.com`, `DOMAIN-SUFFIX,trae.ai`, `DOMAIN-SUFFIX,traeapi.us`, `DOMAIN,trae-api-sg.mchost.guru`, `DOMAIN,trae-api-us.mchost.guru`, `DOMAIN-SUFFIX,trae-api-sg.mchost.guru`, `DOMAIN-SUFFIX,lovart.ai`, `DOMAIN-SUFFIX,tripo3d.ai`, `DOMAIN-SUFFIX,youmind.ai`, `DOMAIN-SUFFIX,youmind.com`, `DOMAIN-SUFFIX,youmind.site`, `DOMAIN-SUFFIX,tapnow.ai`
+Removed: `DOMAIN-SUFFIX,kimi.ai`, `DOMAIN-SUFFIX,moonshot.ai`, `DOMAIN-SUFFIX,minimax.io`, `DOMAIN-SUFFIX,qoder.com`, `DOMAIN-SUFFIX,qwen.ai`, `DOMAIN-SUFFIX,qwenlm.ai`, `DOMAIN-SUFFIX,coze.com`, `DOMAIN-SUFFIX,cici.com`, `DOMAIN-SUFFIX,ciciai.com`, `DOMAIN-SUFFIX,ciciaicdn.com`, `DOMAIN-SUFFIX,dola.com`, `DOMAIN-SUFFIX,marscode.com`, `DOMAIN-SUFFIX,trae.ai`, `DOMAIN-SUFFIX,traeapi.us`, `DOMAIN,trae-api-sg.mchost.guru`, `DOMAIN,trae-api-us.mchost.guru`, `DOMAIN-SUFFIX,trae-api-sg.mchost.guru`, `DOMAIN-SUFFIX,lovart.ai`, `DOMAIN-SUFFIX,tripo3d.ai`, `DOMAIN-SUFFIX,youmind.ai`, `DOMAIN-SUFFIX,youmind.com`, `DOMAIN-SUFFIX,youmind.site`, `DOMAIN-SUFFIX,tapnow.ai`
 
-Exclude rules with no current match (kept for future upstream changes): `DOMAIN-SUFFIX,kimi.com`, `DOMAIN-SUFFIX,hailuoai.video`, `DOMAIN-SUFFIX,hailuo.ai`, `DOMAIN-SUFFIX,qwen.ai`, `DOMAIN-SUFFIX,qwenlm.ai`, `DOMAIN-SUFFIX,klingai.com`, `DOMAIN-SUFFIX,z.ai`, `DOMAIN-SUFFIX,deepseek.com`
+Exclude rules with no current match (kept for future upstream changes): `DOMAIN-SUFFIX,kimi.com`, `DOMAIN-SUFFIX,hailuoai.video`, `DOMAIN-SUFFIX,hailuo.ai`, `DOMAIN-SUFFIX,klingai.com`, `DOMAIN-SUFFIX,z.ai`, `DOMAIN-SUFFIX,deepseek.com`
 
 ### Noise / not AI
 
