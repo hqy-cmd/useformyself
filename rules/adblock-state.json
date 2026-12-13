@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-12 10:44:45 UTC",
+  "generated": "2026-12-13 08:53:46 UTC",
   "output": {
-    "Reject_Domain.list": 153687,
-    "Reject.list": 992,
-    "Reject_Extra_Domain.list": 486760,
-    "AdBlock.sgmodule": 1919,
-    "AdBlock-iOS-Lite.sgmodule": 285,
+    "Reject_Domain.list": 153703,
+    "Reject.list": 991,
+    "Reject_Extra_Domain.list": 486683,
+    "AdBlock.sgmodule": 1935,
+    "AdBlock-iOS-Lite.sgmodule": 335,
     "MITM-Guard.sgmodule": 2
   },
   "upstreams": {
     "public-suffix-list": {
       "name": "Public Suffix List",
-      "count": 10600,
-      "sha256": "28bc4c1b9e8b3e8e3f0951466adacd547237fcb70151f1a04bc8e585f43b606c",
-      "fetched_at": "2026-12-12 10:44:45 UTC",
+      "count": 10601,
+      "sha256": "d4013c3b181b0b51b7e31f310043a3115677328f538bdce5ebddde4e6374215b",
+      "fetched_at": "2026-12-13 08:53:46 UTC",
       "url": "https://publicsuffix.org/list/public_suffix_list.dat",
       "source": "fresh"
     },
@@ -27,9 +27,9 @@
     },
     "fmz200-blockads": {
       "name": "fmz200 wool_scripts blockAds",
-      "count": 1643,
-      "sha256": "3ada09eb969ed79f77c471bb753130360e6a2f95bf6fb79150c7207a09de5aae",
-      "fetched_at": "2026-12-10 09:02:30 UTC",
+      "count": 1679,
+      "sha256": "6394acd117a8d0cd6f6ee2e6b3dfd38f255a25ccaf70e81c519c40d0fde83b3d",
+      "fetched_at": "2026-12-13 08:53:46 UTC",
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module",
       "source": "fresh"
     },
@@ -43,9 +43,9 @@
     },
     "sukka-reject": {
       "name": "Sukka reject (domainset)",
-      "count": 148589,
-      "sha256": "73d87c4364888d71a5e80546391e53d21a236a30fa8577da3c6876fb9bb93113",
-      "fetched_at": "2026-12-12 10:44:45 UTC",
+      "count": 148599,
+      "sha256": "c7186b6bd8c3b8da2208d50d06ce279d3b427e23a60851e564dfc82cfe33d481",
+      "fetched_at": "2026-12-13 08:53:46 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject.conf",
       "source": "fresh"
     },
@@ -59,9 +59,9 @@
     },
     "sukka-reject-ip": {
       "name": "Sukka reject (ip)",
-      "count": 767,
-      "sha256": "fa74e5726d8dbafd48dc1ba4d49f73a62535b5c2611ef527439d6e9460bbc40d",
-      "fetched_at": "2026-12-08 06:54:20 UTC",
+      "count": 766,
+      "sha256": "79496d681172d8937eff176781c26ef24ae86111ba33b3789f11982e2a086622",
+      "fetched_at": "2026-12-13 08:53:46 UTC",
       "url": "https://ruleset.skk.moe/List/ip/reject.conf",
       "source": "fresh"
     },
@@ -84,8 +84,8 @@
     "v2fly-ads-all": {
       "name": "v2fly category-ads-all (MetaCubeX)",
       "count": 917,
-      "sha256": "884ef759da7f71a3e8c273f0fbfab85178884409795ac00480d32987ab41e8fd",
-      "fetched_at": "2026-12-12 10:44:45 UTC",
+      "sha256": "aa547495c8861b7b83f64d4273eee47a031e97aacd5989168907ea04cad3bc38",
+      "fetched_at": "2026-12-13 08:53:46 UTC",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
       "source": "fresh"
     },
@@ -99,17 +99,17 @@
     },
     "sukka-reject-extra": {
       "name": "Sukka reject_extra (domainset)",
-      "count": 364341,
-      "sha256": "d38442321e72f4146c7a1ed888b15fd3970f36636f8c3e7c1aa103da879415e6",
-      "fetched_at": "2026-12-12 10:44:45 UTC",
+      "count": 364237,
+      "sha256": "db530c8f31e3755be910679cc65926f57cb19168e52ae461ea3ffa5b396f7e5f",
+      "fetched_at": "2026-12-13 08:53:46 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject_extra.conf",
       "source": "fresh"
     },
     "hagezi-pro": {
       "name": "HaGeZi Multi PRO (wildcard domains)",
-      "count": 233604,
-      "sha256": "fff5be10e3a924160cbcec5af2c7716404e339ece613975519e525841750ca82",
-      "fetched_at": "2026-12-12 10:44:45 UTC",
+      "count": 233709,
+      "sha256": "83612317524caefe5158232ee4ea46979560e0c8e71068b17ee9033d0c2184e0",
+      "fetched_at": "2026-12-13 08:53:46 UTC",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt",
       "source": "fresh"
     }

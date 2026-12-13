@@ -4,15 +4,15 @@
 #!homepage=https://github.com/hqy-cmd/useformyself/tree/main/modules/adblock
 # Install URL: https://raw.githubusercontent.com/hqy-cmd/useformyself/main/modules/adblock/AdBlock-iOS-Lite.sgmodule
 #!category=AdBlock
-# Generated: 2026-12-12 10:44:45 UTC by scripts/update_adblock_rules.py - do not edit by hand.
+# Generated: 2026-12-13 08:53:46 UTC by scripts/update_adblock_rules.py - do not edit by hand.
 # Domain rejects are NOT in this module (module [Rule] lines run before profile rules);
 # use rules/Reject_Domain.list + rules/Reject.list in the profile. Needs MITM enabled.
-# Sections: Body Rewrite 10, Map Local 166, Script 30, URL Rewrite 73; body-buffering entries 40; MITM hosts 100
+# Sections: Body Rewrite 10, Map Local 207, Script 30, URL Rewrite 82; body-buffering entries 40; MITM hosts 100
 # Upstreams:
 #   - ddgksf2013 APP启动页去广告 (yfamilys) [fresh] https://yfamilys.com/module/startingad.sgmodule
 #   - fmz200 wool_scripts blockAds [fresh] https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module
 #   - kelee 广告平台拦截器 (URL Rewrite) [fresh] https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule
-# Apps: 高德地图, 小红书, 微博, 知乎, 网易云音乐, 喜马拉雅, 微信公众号 / 小程序, 拼多多广告链, 菜鸟, 美团 / 大众点评, 饿了么, 京东 (non-payment hosts), 百度地图 / 百度网盘, 爱奇艺, 优酷
+# Apps: 高德地图, 小红书, 微博, 知乎, 网易云音乐, 喜马拉雅, 微信公众号 / 小程序, 拼多多广告链, 菜鸟, 美团 / 大众点评, 饿了么, 京东 (non-payment hosts), 百度地图 / 百度网盘, 爱奇艺, 优酷, 芒果TV, 腾讯视频 / 腾讯新闻, 什么值得买, 彩云天气, 酷安, 携程 / 去哪儿, 滴滴
 
 [URL Rewrite]
 # > amap.com  [ddgksf2013-startingad]
@@ -93,10 +93,25 @@
 ^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash - reject
 # > 七猫小说  [fmz200-blockads]
 ^https?:\/\/dsp\-x\.jd\.com\/adx\/sdk - reject
+# > 去哪儿  [fmz200-blockads]
+^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd - reject
+# > 腾讯体育  [fmz200-blockads]
+^https?:\/\/news\.ssp\.qq\.com\/app - reject
+^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) - reject
+^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) - reject
 # > 网易邮箱  [fmz200-blockads]
 ^https?:\/\/p\.c\.music\.126.net\/.*?jpg$ - reject
 ^https?:\/\/iadmusicmat\.music.126.net\/.*?jpg$ - reject
 ^https?:\/\/p\d\.music\.126\.net\/\w+==\/\d+\.jpg$ - reject
+# > 微博去广告&净化  [fmz200-blockads]
+^https?:\/\/sdkapp\.uve\.weibo\.com\/interface\/sdk\/(get-lbs-cell-info\.php|sdkconfig\.php) - reject
+# > 微博去广告&净化  [fmz200-blockads]
+^https:\/\/api\.weibo\.cn\/2\/logservice\/service\? - reject
+# > 小桔科技  [fmz200-blockads]
+^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) - reject
+^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget - reject
+# > 携程  [fmz200-blockads]
+^https?:\/\/ma-adx\.ctrip\.com\/_ma\.gif - reject
 # > 知乎  [fmz200-blockads]
 ^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card - reject
 ^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config - reject
@@ -110,6 +125,10 @@
 ^https:\/\/t-dsp\.pinduoduo\.com\/dspcb\/i\/mrk_ - reject
 
 [Map Local]
+# > smzdm.com  [ddgksf2013-startingad]
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul data-type=text data=" " status-code=200
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul data-type=text data=" " status-code=200
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/wiki_related_modul data-type=text data=" " status-code=200
 # > baidu.com  [ddgksf2013-startingad]
 ^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list data-type=text data=" " status-code=200
 ^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad data-type=text data=" " status-code=200
@@ -118,6 +137,9 @@
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ data-type=text data=" " status-code=200
 # > youku.com  [ddgksf2013-startingad]
 ^https?:\/\/iyes\.youku\.com\/uts/v\d\/start data-type=text data=" " status-code=200
+# > xiaojukeji.com  [ddgksf2013-startingad]
+https?://res\.xiaojukeji\.com\/resapi\/activity\/mget data-type=text data=" " status-code=200
+https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) data-type=text data=" " status-code=200
 # > elemecdn.com  [ddgksf2013-startingad]
 ^https?:\/\/elemecdn.com\/.+\/sitemap data-type=text data=" " status-code=200
 ^https?:\/\/fuss10.elemecdn.com\/.+\/w\/640\/h\/\d{3,4} data-type=text data=" " status-code=200
@@ -130,6 +152,8 @@
 ^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/aladdin\/(new)?na\/m\/getLoadingPicture data-type=text data=" " status-code=200
 ^https?:\/\/lop-proxy\.jd\.com\/queryAppHomePageMarketingRecommendRuleConfigInfo data-type=text data=" " status-code=200
 ^https?:\/\/api\.smart\.jd\.com\/c\/service\/getLoadingLinks data-type=text data=" " status-code=200
+# > coolapk.com  [ddgksf2013-startingad]
+^https?:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > meituan.com  [ddgksf2013-startingad]
 ^https?:\/\/peisongapi\.meituan\.com\/client\/getInitiateImage data-type=text data=" " status-code=200
 # > meituan.net  [ddgksf2013-startingad]
@@ -144,9 +168,16 @@
 ^http:\/\/s3plus\.meituan\.net\/.*\/brandcpt-vedio\/.*\?(?:[^#?&]+&)*time data-type=text data=" " status-code=200
 # > pinduoduo.com  [ddgksf2013-startingad]
 ^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash data-type=text data=" " status-code=200
+# > qunar.com  [ddgksf2013-startingad]
+https://homefront.qunar.com/front/splash/ad data-type=text data=" " status-code=200
+^https?:\/\/client\.qunar\.com\/pitcher-proxy\?(?:[^#?&]+&)*qrt=p_splashAd data-type=text data=" " status-code=200
 # > qq.com  [ddgksf2013-startingad]
+^https?:\/\/r\.inews\.qq\.com\/(adsBlacklist|getFullScreenPic|getQQNewsRemoteConfig) data-type=text data=" " status-code=200
+^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) data-type=text data=" " status-code=200
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info data-type=text data=" " status-code=200
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword data-type=text data=" " status-code=200
+# > ctrip.com  [ddgksf2013-startingad]
+^https:\/\/ma-adx\.ctrip\.com\/_ma\.gif data-type=text data=" " status-code=200
 # > amap.com  [ddgksf2013-startingad]
 ^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen data-type=text data=" " status-code=200
 ^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -160,6 +191,8 @@
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow\.cn data-type=text data=" " status-code=200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn data-type=text data=" " status-code=200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.app\.home\.v\d+\.bottom\.area data-type=text data=" " status-code=200
+# > cyapi.cn  [ddgksf2013-startingad]
+^https?:\/\/ad\.cyapi\.cn\/v\d data-type=text data=" " status-code=200
 # > 163.com  [ddgksf2013-startingad]
 ^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/content\/activity\/music\/jar\/template\/list data-type=text data=" " status-code=200
 ^https?:\/\/interface(\d)?\.music\.163\.com\/e?api\/sp\/flow\/popup\/query data-type=text data=" " status-code=200
@@ -220,8 +253,8 @@
 ^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-# > 百度  [fmz200-blockads]
-^https?:\/\/[\s\S]*\.baidu\.com/.*?ad[xs]\.php data-type=tiny-gif status-code=200
+# > 彩云天气  [fmz200-blockads]
+^https?:\/\/api\.caiyunapp\.com\/v1\/activity data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 菜鸟裹裹  [fmz200-blockads]
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword\.get\.cn data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -254,6 +287,11 @@
 # > lofter  [fmz200-blockads]
 ^https?:\/\/images\.pinduoduo\.com\/marketing\_api data-type=text data=" " status-code=200
 ^https?:\/\/t-dsp\.pinduoduo\.com data-type=text data=" " status-code=200
+# > 芒果TV  [fmz200-blockads]
+^https?:\/\/damang\.api\.mgtv\.com\/station\/album\/red\/dot\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/hb-boom\.api\.mgtv\.com\/release\/pullReleaseInfo data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mobile\.api\.mgtv\.com\/v2\/mobile\/checkUpdate\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/mobileso\.bz\.mgtv\.com\/spotlight\/search\/v1\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 美团 & 美团外卖  [fmz200-blockads]
 ^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg data-type=tiny-gif status-code=200
 ^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp data-type=tiny-gif status-code=200
@@ -263,6 +301,11 @@
 ^https?:\/\/cdb\.meituan\.com\/marketing\/source\/getPageSlotList data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 拼多多  [fmz200-blockads]
 ^https?:\/\/api\.pinduoduo\.com\/api\/aquarius\/hungary\/global\/homepage\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 去哪儿  [fmz200-blockads]
+^https?:\/\/qde\.qunar\.com\/preload data-type=text data=" " status-code=200
+^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 什么值得买  [fmz200-blockads]
+^https?:\/\/haojia\.m\.smzdm\.com\/detail_modul\/other_modul\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 网易邮箱  [fmz200-blockads]
 ^https?:\/\/p[^4](c)?\.music\.126\.net\/\w+==\/10995\d{13}\.jpg$ data-type=tiny-gif status-code=200
 # > 网易邮箱  [fmz200-blockads]
@@ -272,6 +315,23 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https?:\/\/interface\d?\.music\.163\.com\/eapi\/(resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/interface\d?\.music\.163.com\/w?e?api\/(search\/(chart|default|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/interface\d?\.music\.163.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 微博去广告&净化  [fmz200-blockads]
+^https?:\/\/api\.weibo\.c(n|om)\/\d\/(cardlist\?v_f=\d|ad\/weibointl\?) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php\?a=hot_search_users data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php\?a=get_searching_info data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/weibointl\.api\.weibo\.c(n|om)\/portal\.php\?a=treehole&auth= data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m?api\.weibo\.c(n|om)\/\d/push\/daily data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/m?api\.weibo\.c(n|om)\/2\/!\/huati\/(discovery_home_bottom_getdotinfo|mobile_discovery_searchchange)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 微博去广告&净化  [fmz200-blockads]
+^https?:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/bootpreload\.uve\.weibo\.com\/v\d\/ad\/preload data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/card\.weibo\.com\/article\/m\/aj\/(reward|uvead)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/weibo\.com\/ttarticle\/x\/m\/aj\/(reward|uvead)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 微博去广告&净化  [fmz200-blockads]
+^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/huati\/discovery_home_bottom_channels data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/chaohua\/discovery\/home_bottom\/switch data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m?api\.weibo\.c(n|om)\/2\/!\/was\/finder\/searchbarchange\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/m?api\.weibo\.c(n|om)\/2\/push\/info\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 微信公众号  [fmz200-blockads]
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 喜马拉雅  [fmz200-blockads]
@@ -297,10 +357,20 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/guide\/user_banner data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/www\.(xiaohongshu|rnote)\.com\/api\/sns\/(v\d+\/ads\/resource|v\d+\/hey\/\w+\/hey_gallery) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/ci\.(xiaohongshu|rnote)\.com\/system_config\/watermark data-type=tiny-gif status-code=200
+# > 小芒  [fmz200-blockads]
+^https:\/\/mgesq\.api\.mgtv\.com\/v2\/goods\/guess_you_like data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+https://mgesq.api.mgtv.com/v2/user/center/icon data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/mgesq\.api\.mgtv\.com\/search\/goods\/rank data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/mgesq\.api\.mgtv\.com\/user\/center\/config data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 小象超市  [fmz200-blockads]
 ^https?:\/\/portal-portm\.meituan\.com\/horn_ios\/mergeRequest data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/bubble\/operate\/info data-type=text data="{"code": 0}" header="Content-Type:application/json"
+# > 携程  [fmz200-blockads]
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/[0-9]{5}\/json\/getTimeZoneServerIpList\?__gw_os=IOS data-type=text data=" " status-code=200
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/json\/tripAds data-type=text data=" " status-code=200
+# > 优酷  [fmz200-blockads]
+^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.(pisp\.scripts\.get|xspace\.play\.position\.preload\.query|xspace\.poplayer\.position\.query) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # > 知乎  [fmz200-blockads]
 ^https:\/\/api\.zhihu\.com\/commercial_api\/(?:answer\/\d+\/bottom-v2|article\/\d+\/bottom-v2|banners_v3\/app_topstory_banner|launch_v2|real_time_launch_v2) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/settings data-type=text data="{}" status-code=200 header="Content-Type:application/json"
@@ -316,6 +386,8 @@ https?:\/\/(ipv4|interface\d?)\.music\.163.com\/e?api\/ad data-type=text data="{
 ^https:\/\/api\.zhihu\.com\/ad-style-service\/request data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/appcloud2\.zhihu\.com\/v3\/resource\?group_name=mp data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 ^https:\/\/api\.zhihu\.com\/distribute\/rhea\/qa_ad_card\/h5\/recommendation\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# > 智行APP  [fmz200-blockads]
+^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/scjson\/tripAds data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
 # > weibo.cn  [ddgksf2013-startingad]
@@ -373,4 +445,4 @@ ab-xiaohongshu-com-5 = type=http-response, pattern=^https?:\/\/edith\.(xiaohongs
 ab-xiaohongshu-com-6 = type=http-response, pattern=^https:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v1\/interaction\/comment\/video\/download\?, script-path=https://github.com/fmz200/wool_scripts/raw/main/Scripts/xiaohongshu/xiaohongshu.js, requires-body=true, timeout=60
 
 [MITM]
-hostname = %INSERT% -buy.itunes.apple.com, -*-buy.itunes.apple.com, -p*-buy.itunes.apple.com, -appleid.apple.com, -idmsa.apple.com, -gsa.apple.com, -apple-pay-gateway.apple.com, -*.apple-pay-gateway.apple.com, -*bank*, -abchina.com, -*.abchina.com, -abchina.com.cn, -*.abchina.com.cn, -95599.cn, -*.95599.cn, -icbc.com.cn, -*.icbc.com.cn, -icbc.com, -*.icbc.com, -ccb.com, -*.ccb.com, -ccb.cn, -*.ccb.cn, -boc.cn, -*.boc.cn, -bankofchina.com, -*.bankofchina.com, -bankcomm.com, -*.bankcomm.com, -bankcomm.cn, -*.bankcomm.cn, -cmbchina.com, -*.cmbchina.com, -cmbimg.com, -*.cmbimg.com, -psbc.com, -*.psbc.com, -citicbank.com, -*.citicbank.com, -cebbank.com, -*.cebbank.com, -cib.com.cn, -*.cib.com.cn, -spdb.com.cn, -*.spdb.com.cn, -spdbccc.com.cn, -*.spdbccc.com.cn, -cmbc.com.cn, -*.cmbc.com.cn, -hxb.com.cn, -*.hxb.com.cn, -cgbchina.com.cn, -*.cgbchina.com.cn, -95508.com, -*.95508.com, -pingan.com, -*.pingan.com, -pingan.com.cn, -*.pingan.com.cn, -jk.cn, -*.jk.cn, -bosc.cn, -*.bosc.cn, -webank.com, -*.webank.com, -mybank.cn, -*.mybank.cn, -js96008.com, -*.js96008.com, -hsbc.com, -*.hsbc.com, -hsbc.com.hk, -*.hsbc.com.hk, -hsbc.com.cn, -*.hsbc.com.cn, -hsbcfts.com.cn, -*.hsbcfts.com.cn, -citibank.com, -*.citibank.com, -chase.com, -*.chase.com, -dbs.com, -*.dbs.com, -dbs.com.sg, -*.dbs.com.sg, -ocbc.com, -*.ocbc.com, -uob.com.sg, -*.uob.com.sg, -alipay.com, -*.alipay.com, -alipay.cn, -*.alipay.cn, -alipayobjects.com, -*.alipayobjects.com, -antgroup.com, -*.antgroup.com, -95516.com, -*.95516.com, -unionpay.com, -*.unionpay.com, -unionpaysecure.com, -*.unionpaysecure.com, -chinapay.com, -*.chinapay.com, -tenpay.com, -*.tenpay.com, -pay.weixin.qq.com, -wx.tenpay.com, -wechatpay.com.hk, -*.wechatpay.com.hk, -jdpay.com, -*.jdpay.com, -pay.jd.com, -api.m.jd.com, -acs.m.taobao.com, -guide-acs.m.taobao.com, -*.pay.meituan.com, -npay.meituan.com, -bestpay.com.cn, -*.bestpay.com.cn, -95598pay.com, -*.95598pay.com, -ysepay.com, -*.ysepay.com, -lakala.com, -*.lakala.com, -helipay.com, -*.helipay.com, -paypal.com, -*.paypal.com, -paypalobjects.com, -*.paypalobjects.com, -stripe.com, -*.stripe.com, -stripe.network, -*.stripe.network, -braintreegateway.com, -*.braintreegateway.com, -adyen.com, -*.adyen.com, -wise.com, -*.wise.com, -visa.com, -*.visa.com, -mastercard.com, -*.mastercard.com, *.api.weibo.*, *.cainiao.com, *.dianping.com, *.iqiyi.com, *.music.126.net, *.uve.weibo.com, *.xiaohongshu.com, *.xima*.*, *.xmcdn.*, afd.baidu.com, ai.amap.com, amap-aos-info-nogw.amap.com, api*.tuisong.baidu.com, api.pinduoduo.com, api.smart.jd.com, api.weibo.*, api.weibo.cn, api.yangkeduo.com, api.zhihu.com, appcloud2.zhihu.com, appwk.baidu.com, awp-assets.meituan.net, b2baifanfan.baidu.com, baichuan.baidu.com, bdsp-x.jd.com, cdb.meituan.com, center.amap.com, ci.rnote.com, ci.xiaohongshu.com, cn-acs.m.cainiao.com, cover.baidu.com, cube.elemecdn.com, ddplus.meituan.net, dsp-x.jd.com, edith.rnote.com, edith.xiaohongshu.com, elemecdn.com, fcvbjbcebos.baidu.com, flowplus.meituan.net, fuss10.elemecdn.com, images.pinduoduo.com, img.meituan.net, interface*.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, ipv4.music.163.com, iyes.youku.com, jdread-api.jd.com, link.zhihu.com, lop-proxy.jd.com, m*.amap.com, m.360buyimg.com, m.baidu.com, m.ximalaya.com, m5-zb.amap.com, m5.amap.com, mall.meituan.com, mapi.weibo.com, mbd.baidu.com, mime.baidu.com, mobads.baidu.com, mobile.ximalaya.com, mobile.yangkeduo.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, mp.weixin.qq.com, ms.jr.jd.com, mwsa.ximalaya.com, newclient.map.baidu.com, nr-op.elemecdn.com, optimus-ads.amap.com, p*.meituan.net, p.meituan.com, pan.baidu.com, peisongapi.meituan.com, portal-portm.meituan.com, r6.mo.baidu.com, res.mi.baidu.com, rms.meituan.com, s3plus.meituan.net, sa*.tuisong.baidu.com, search.ximalaya.com, searchwsa.ximalaya.com, so.rnote.com, so.xiaohongshu.com, sofire.baidu.com, t-dsp.pinduoduo.com, tiebac.baidu.com, update.pan.baidu.com, video-dsp.pddpic.com, waimai-guide.ele.me, web-render.zhihu.com, wmapi.meituan.com, www.baidu.com, www.meituan.com, www.rnote.com, www.xiaohongshu.com, www.zhihu.com, zhuanlan.zhihu.com
+hostname = %INSERT% -buy.itunes.apple.com, -*-buy.itunes.apple.com, -p*-buy.itunes.apple.com, -appleid.apple.com, -idmsa.apple.com, -gsa.apple.com, -apple-pay-gateway.apple.com, -*.apple-pay-gateway.apple.com, -*bank*, -abchina.com, -*.abchina.com, -abchina.com.cn, -*.abchina.com.cn, -95599.cn, -*.95599.cn, -icbc.com.cn, -*.icbc.com.cn, -icbc.com, -*.icbc.com, -ccb.com, -*.ccb.com, -ccb.cn, -*.ccb.cn, -boc.cn, -*.boc.cn, -bankofchina.com, -*.bankofchina.com, -bankcomm.com, -*.bankcomm.com, -bankcomm.cn, -*.bankcomm.cn, -cmbchina.com, -*.cmbchina.com, -cmbimg.com, -*.cmbimg.com, -psbc.com, -*.psbc.com, -citicbank.com, -*.citicbank.com, -cebbank.com, -*.cebbank.com, -cib.com.cn, -*.cib.com.cn, -spdb.com.cn, -*.spdb.com.cn, -spdbccc.com.cn, -*.spdbccc.com.cn, -cmbc.com.cn, -*.cmbc.com.cn, -hxb.com.cn, -*.hxb.com.cn, -cgbchina.com.cn, -*.cgbchina.com.cn, -95508.com, -*.95508.com, -pingan.com, -*.pingan.com, -pingan.com.cn, -*.pingan.com.cn, -jk.cn, -*.jk.cn, -bosc.cn, -*.bosc.cn, -webank.com, -*.webank.com, -mybank.cn, -*.mybank.cn, -js96008.com, -*.js96008.com, -hsbc.com, -*.hsbc.com, -hsbc.com.hk, -*.hsbc.com.hk, -hsbc.com.cn, -*.hsbc.com.cn, -hsbcfts.com.cn, -*.hsbcfts.com.cn, -citibank.com, -*.citibank.com, -chase.com, -*.chase.com, -dbs.com, -*.dbs.com, -dbs.com.sg, -*.dbs.com.sg, -ocbc.com, -*.ocbc.com, -uob.com.sg, -*.uob.com.sg, -alipay.com, -*.alipay.com, -alipay.cn, -*.alipay.cn, -alipayobjects.com, -*.alipayobjects.com, -antgroup.com, -*.antgroup.com, -95516.com, -*.95516.com, -unionpay.com, -*.unionpay.com, -unionpaysecure.com, -*.unionpaysecure.com, -chinapay.com, -*.chinapay.com, -tenpay.com, -*.tenpay.com, -pay.weixin.qq.com, -wx.tenpay.com, -wechatpay.com.hk, -*.wechatpay.com.hk, -jdpay.com, -*.jdpay.com, -pay.jd.com, -api.m.jd.com, -acs.m.taobao.com, -guide-acs.m.taobao.com, -*.pay.meituan.com, -npay.meituan.com, -bestpay.com.cn, -*.bestpay.com.cn, -95598pay.com, -*.95598pay.com, -ysepay.com, -*.ysepay.com, -lakala.com, -*.lakala.com, -helipay.com, -*.helipay.com, -paypal.com, -*.paypal.com, -paypalobjects.com, -*.paypalobjects.com, -stripe.com, -*.stripe.com, -stripe.network, -*.stripe.network, -braintreegateway.com, -*.braintreegateway.com, -adyen.com, -*.adyen.com, -wise.com, -*.wise.com, -visa.com, -*.visa.com, -mastercard.com, -*.mastercard.com, *.api.weibo.*, *.cainiao.com, *.dianping.com, *.iqiyi.com, *.mgtv.com, *.music.126.net, *.uve.weibo.com, *.weibo.cn, *.weibo.com, *.xiaohongshu.com, *.xima*.*, *.xmcdn.*, acs.youku.com, ad.cyapi.cn, ai.amap.com, amap-aos-info-nogw.amap.com, api.caiyunapp.com, api.coolapk.com, api.pinduoduo.com, api.smart.jd.com, api.weibo.*, api.weibo.cn, api.yangkeduo.com, api.zhihu.com, appcloud2.zhihu.com, awp-assets.meituan.net, bdsp-x.jd.com, cdb.meituan.com, center.amap.com, ci.rnote.com, ci.xiaohongshu.com, client.qunar.com, cn-acs.m.cainiao.com, cube.elemecdn.com, ddplus.meituan.net, dsp-x.jd.com, edith.rnote.com, edith.xiaohongshu.com, elemecdn.com, flowplus.meituan.net, fuss10.elemecdn.com, haojia.m.smzdm.com, homefront.qunar.com, images.pinduoduo.com, img.meituan.net, interface*.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, ipv4.music.163.com, iyes.youku.com, jdread-api.jd.com, link.zhihu.com, lop-proxy.jd.com, m*.amap.com, m.360buyimg.com, m.ctrip.com, m.ximalaya.com, m5-zb.amap.com, m5.amap.com, ma-adx.ctrip.com, mall.meituan.com, mapi.weibo.com, mgesq.api.mgtv.com, mobile.ximalaya.com, mobile.yangkeduo.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, mp.weixin.qq.com, ms.jr.jd.com, mwsa.ximalaya.com, news.ssp.qq.com, nr-op.elemecdn.com, optimus-ads.amap.com, p*.meituan.net, p.meituan.com, pan.baidu.com, peisongapi.meituan.com, portal-portm.meituan.com, qde.qunar.com, r.inews.qq.com, res.xiaojukeji.com, rms.meituan.com, s3plus.meituan.net, search.ximalaya.com, searchwsa.ximalaya.com, so.rnote.com, so.xiaohongshu.com, t-dsp.pinduoduo.com, update.pan.baidu.com, video-dsp.pddpic.com, waimai-guide.ele.me, web-render.zhihu.com, weibo.com, wmapi.meituan.com, www.meituan.com, www.rnote.com, www.xiaohongshu.com, www.zhihu.com, zhuanlan.zhihu.com
