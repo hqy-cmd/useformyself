@@ -1,0 +1,7 @@
+#!name=Block iOS OTA
+#!desc=订阅 GitHub 上的 LA DNS 公开规则，包含 iOS 更新和遥测域名。每小时检查一次更新。
+#!system=ios
+#!version=2.0
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/hqy-cmd/useformyself/main/rules/LA-DNS.list,REJECT,pre-matching,update-interval=3600

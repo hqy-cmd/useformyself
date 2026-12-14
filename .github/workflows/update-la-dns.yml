@@ -1,0 +1,85 @@
+name: Publish LA DNS rules
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-la-dns
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'hqy-cmd/useformyself'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Validate public domains and update the Surge list
+        env:
+          SOURCE: ${{ secrets.LA_DNS_PUBLISH_SOURCE }}
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          http = urllib.request.build_opener(NoRedirect())
+          src = os.environ["SOURCE"]
+          if urllib.parse.urlsplit(src).scheme != "https":
+              raise SystemExit("Configure the HTTPS source secret.")
+          try:
+              with http.open(src, timeout=20) as res:
+                  if res.status != 200 or res.headers.get_content_type() != "application/json":
+                      raise ValueError()
+                  snapshot = json.loads(res.read(600001))
+          except Exception:
+              raise SystemExit("Failed to fetch a valid snapshot. Keeping the previous list.") from None
+
+          if not isinstance(snapshot, dict) or snapshot.get("schema") != 1:
+              raise SystemExit("Unrecognized snapshot format.")
+          domains = snapshot.get("domains")
+          if not isinstance(domains, list) or len(domains) > 2000:
+              raise SystemExit("Invalid domain list.")
+          label = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+          for name in domains:
+              if not isinstance(name, str) or len(name) > 253 or "." not in name:
+                  raise SystemExit("Invalid domain.")
+              if not all(label.fullmatch(x) for x in name.split(".")) or name.split(".")[-1].isdigit():
+                  raise SystemExit("Invalid domain syntax.")
+          if len(set(domains)) != len(domains):
+              raise SystemExit("Duplicate domain.")
+          output = "# LA DNS | Surge RULE-SET | generated from public, enabled domains\n"
+          output += "".join("DOMAIN-SUFFIX," + d + "\n" for d in sorted(domains))
+          raw = output.encode("ascii")
+          url = "https://api.github.com/repos/hqy-cmd/useformyself/contents/rules/LA-DNS.list"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json", "Content-Type": "application/json",
+                     "User-Agent": "la-dns-publisher"}
+          body = {"message": "Update LA DNS public rules", "branch": "main",
+                  "content": base64.b64encode(raw).decode("ascii")}
+          try:
+              with http.open(urllib.request.Request(url + "?ref=main", headers=headers), timeout=20) as res:
+                  prev = json.load(res)
+              if base64.b64decode(prev["content"]) == raw:
+                  print(f"Already current ({len(domains)} domains).")
+                  raise SystemExit(0)
+              body["sha"] = prev["sha"]
+          except urllib.error.HTTPError as exc:
+              if exc.code != 404:
+                  raise
+          req = urllib.request.Request(url, headers=headers, method="PUT", data=json.dumps(body).encode())
+          with http.open(req, timeout=20) as res:
+              print(f"Published {len(domains)} domains. HTTP {res.status}")
