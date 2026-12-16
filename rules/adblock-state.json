@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-15 15:07:52 UTC",
+  "generated": "2026-12-16 09:20:53 UTC",
   "output": {
-    "Reject_Domain.list": 156338,
+    "Reject_Domain.list": 156426,
     "Reject.list": 991,
-    "Reject_Extra_Domain.list": 485682,
+    "Reject_Extra_Domain.list": 485064,
     "AdBlock.sgmodule": 1935,
     "AdBlock-iOS-Lite.sgmodule": 335,
     "MITM-Guard.sgmodule": 2
@@ -43,9 +43,9 @@
     },
     "sukka-reject": {
       "name": "Sukka reject (domainset)",
-      "count": 151234,
-      "sha256": "410c14321a7fdd074ad4f8908ebd3252dc3a611b66b660b7b9dd45b5ec8ba319",
-      "fetched_at": "2026-12-15 15:07:52 UTC",
+      "count": 151335,
+      "sha256": "778cedf20d33e46a479d4a296fc3687e0d53f17f8d85a0df36a93bd4dc1f9597",
+      "fetched_at": "2026-12-16 09:20:53 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject.conf",
       "source": "fresh"
     },
@@ -83,9 +83,9 @@
     },
     "v2fly-ads-all": {
       "name": "v2fly category-ads-all (MetaCubeX)",
-      "count": 917,
-      "sha256": "79a28a00d38c915e92e09c16f70abc146095831215bff8aa57af7123bbde5a5c",
-      "fetched_at": "2026-12-15 15:07:52 UTC",
+      "count": 916,
+      "sha256": "3e14498d6474f3527f585c95bc7ff5f726f24a36babb1fe2ef31ddf3c67fa9ad",
+      "fetched_at": "2026-12-16 09:20:53 UTC",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
       "source": "fresh"
     },
@@ -99,17 +99,17 @@
     },
     "sukka-reject-extra": {
       "name": "Sukka reject_extra (domainset)",
-      "count": 363579,
-      "sha256": "847695b78a7c012ea56e71db70f3af2cbfca57ac464f1aed1daf3fe96f661d60",
-      "fetched_at": "2026-12-15 15:07:52 UTC",
+      "count": 364049,
+      "sha256": "9c281af23c56892e71b661446f8f4228d80213002494de0fbc27d72661125f65",
+      "fetched_at": "2026-12-16 09:20:53 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject_extra.conf",
       "source": "fresh"
     },
     "hagezi-pro": {
       "name": "HaGeZi Multi PRO (wildcard domains)",
-      "count": 238408,
-      "sha256": "2e3fc72bf231278091b80db51c78fd998aff472a1d5fe6591b230e6148f7537b",
-      "fetched_at": "2026-12-15 15:07:52 UTC",
+      "count": 237068,
+      "sha256": "e45bf8b959bb39d70af26216f4f39ee80556f24ad9478a387b3a41275632f855",
+      "fetched_at": "2026-12-16 09:20:53 UTC",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt",
       "source": "fresh"
     }
