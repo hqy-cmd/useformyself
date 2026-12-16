@@ -1,21 +1,21 @@
 # AI rules report
 
-Generated: 2026-12-13 08:33:17 UTC
+Generated: 2026-12-16 09:11:24 UTC
 
 ## Upstreams
 
 | Upstream | Entries | DOMAIN | SUFFIX | KEYWORD | IP-CIDR | IP-ASN | Source |
 |---|---|---|---|---|---|---|---|
-| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 278 | 61 | 207 | 10 | 0 | 0 | fresh |
-| [VPSDance](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list) | 332 | 58 | 260 | 5 | 6 | 3 | fresh |
+| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 279 | 61 | 208 | 10 | 0 | 0 | fresh |
+| [VPSDance](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list) | 339 | 64 | 261 | 5 | 6 | 3 | fresh |
 | [dler-io](https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list) | 193 | 71 | 99 | 0 | 23 | 0 | fresh |
-| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 237 | 45 | 192 | 0 | 0 | 0 | fresh |
+| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 239 | 45 | 194 | 0 | 0 | 0 | fresh |
 
-Raw union before exclusions: 523
+Raw union before exclusions: 524
 
 ## Output
 
-- `AI_Domain.list`: 392 (277 suffix, 115 exact)
+- `AI_Domain.list`: 393 (278 suffix, 115 exact)
 - `AI.list`: 40 (DOMAIN-KEYWORD 9, IP-CIDR/IP-CIDR6 29, IP-ASN 2)
 
 ## Dropped rule types (unsupported in DOMAIN-SET / not wanted)

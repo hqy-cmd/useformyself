@@ -1,14 +1,14 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-12-13 08:33:17 UTC
-# Entries: 392 (277 suffix '.x', 115 exact)
+# Generated: 2026-12-16 09:11:24 UTC
+# Entries: 393 (278 suffix '.x', 115 exact)
 # Upstreams:
-#   - QuixoticHeart: 278 entries [fresh]
+#   - QuixoticHeart: 279 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
-#   - VPSDance: 332 entries [fresh]
+#   - VPSDance: 339 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 237 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 239 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
@@ -65,6 +65,7 @@ accounts.spacex.ai
 .syntx.ai
 .together.ai
 .typesafe.ai
+.undetectable.ai
 .vibes.ai
 .x.ai
 .claude.app
