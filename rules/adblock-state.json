@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-17 01:37:38 UTC",
+  "generated": "2026-12-17 23:54:08 UTC",
   "output": {
-    "Reject_Domain.list": 156662,
+    "Reject_Domain.list": 156828,
     "Reject.list": 991,
-    "Reject_Extra_Domain.list": 485002,
+    "Reject_Extra_Domain.list": 485343,
     "AdBlock.sgmodule": 1935,
     "AdBlock-iOS-Lite.sgmodule": 335,
     "MITM-Guard.sgmodule": 2
@@ -11,9 +11,9 @@
   "upstreams": {
     "public-suffix-list": {
       "name": "Public Suffix List",
-      "count": 10603,
-      "sha256": "12af601f296550410c767d4c24cb17e07185576d2aee8c6df8c46b8ff1303758",
-      "fetched_at": "2026-12-17 01:37:38 UTC",
+      "count": 10602,
+      "sha256": "8381fcca6b8704cb38e6c226af39684fd2e0b44ed6ffc82d59de4713c08b2b58",
+      "fetched_at": "2026-12-17 23:54:08 UTC",
       "url": "https://publicsuffix.org/list/public_suffix_list.dat",
       "source": "fresh"
     },
@@ -43,25 +43,25 @@
     },
     "sukka-reject": {
       "name": "Sukka reject (domainset)",
-      "count": 151571,
-      "sha256": "46dffe7aade5395341382f6acd898724a2dc290af9ee99782cd68fbda9872a4d",
-      "fetched_at": "2026-12-17 01:37:38 UTC",
+      "count": 151743,
+      "sha256": "795f6a5fd7111857709a276c00d8cb98b6f5669cb7966a8554d8f7d0829c35a0",
+      "fetched_at": "2026-12-17 23:54:08 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject.conf",
       "source": "fresh"
     },
     "sukka-reject-non-ip": {
       "name": "Sukka reject (non_ip)",
-      "count": 377,
-      "sha256": "8db07ba36be0826fdde4a829f5910b9a6381265e2dec0bfdadb35fc6fba0754e",
-      "fetched_at": "2026-12-09 05:05:50 UTC",
+      "count": 376,
+      "sha256": "e35d7d685c4bdf41d92fbe798fa5c61b4658b69438dc69f689c716b94951c1b5",
+      "fetched_at": "2026-12-17 23:54:08 UTC",
       "url": "https://ruleset.skk.moe/List/non_ip/reject.conf",
       "source": "fresh"
     },
     "sukka-reject-ip": {
       "name": "Sukka reject (ip)",
-      "count": 766,
-      "sha256": "79496d681172d8937eff176781c26ef24ae86111ba33b3789f11982e2a086622",
-      "fetched_at": "2026-12-13 08:53:46 UTC",
+      "count": 765,
+      "sha256": "313124d1ead6dafadad17238c406416bdd83745518c11d65c73dafd880099a5a",
+      "fetched_at": "2026-12-17 23:54:08 UTC",
       "url": "https://ruleset.skk.moe/List/ip/reject.conf",
       "source": "fresh"
     },
@@ -84,8 +84,8 @@
     "v2fly-ads-all": {
       "name": "v2fly category-ads-all (MetaCubeX)",
       "count": 916,
-      "sha256": "472cf234fc302bb8886ac561e07fcb7d966835990b4ab628a69ef22ad325c437",
-      "fetched_at": "2026-12-17 01:37:38 UTC",
+      "sha256": "573b0d2ef28220ea60d65dac8c60ce81190bc6e38d745d00ad2b8ffec500e49d",
+      "fetched_at": "2026-12-17 23:54:08 UTC",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
       "source": "fresh"
     },
@@ -99,17 +99,17 @@
     },
     "sukka-reject-extra": {
       "name": "Sukka reject_extra (domainset)",
-      "count": 364097,
-      "sha256": "9ecaf1d324243533342e5343b72b51305d4966179b4106b8c5f7b04f88919aa1",
-      "fetched_at": "2026-12-17 01:37:38 UTC",
+      "count": 364659,
+      "sha256": "4f7a9d38feff72d75f3f35565db72f10bdd77cefd0b0cddf5126b002f2830a72",
+      "fetched_at": "2026-12-17 23:54:08 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject_extra.conf",
       "source": "fresh"
     },
     "hagezi-pro": {
       "name": "HaGeZi Multi PRO (wildcard domains)",
-      "count": 236814,
-      "sha256": "4a58ac6e785cee1fdba4c080e57c34206d035604dec1e37552a5c5992c9cdd55",
-      "fetched_at": "2026-12-17 01:37:38 UTC",
+      "count": 236646,
+      "sha256": "6b73455a9f0d9f37a81f7558bd9ec069212d6a5468068b37fcce04720ec3768b",
+      "fetched_at": "2026-12-17 23:54:08 UTC",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt",
       "source": "fresh"
     }
