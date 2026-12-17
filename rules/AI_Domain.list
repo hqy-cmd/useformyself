@@ -1,6 +1,6 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-12-16 09:11:24 UTC
-# Entries: 393 (278 suffix '.x', 115 exact)
+# Generated: 2026-12-17 01:24:32 UTC
+# Entries: 395 (280 suffix '.x', 115 exact)
 # Upstreams:
 #   - QuixoticHeart: 279 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
@@ -8,7 +8,7 @@
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 239 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 241 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
@@ -63,6 +63,7 @@ accounts.spacex.ai
 .stability.ai
 .suno.ai
 .syntx.ai
+.tabbit.ai
 .together.ai
 .typesafe.ai
 .undetectable.ai
@@ -396,6 +397,7 @@ openaicomproductionae4b.blob.core.windows.net
 .lcicollections.org
 .modelcontextprotocol.org
 .openai.org
+.openaifoundation.org
 .sillylittleguy.org
 .chorus.sh
 .cursor.sh

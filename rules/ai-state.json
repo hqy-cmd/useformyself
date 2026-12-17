@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-16 09:11:24 UTC",
+  "generated": "2026-12-17 01:24:32 UTC",
   "output": {
-    "AI_Domain.list": 393,
+    "AI_Domain.list": 395,
     "AI.list": 40
   },
   "upstreams": {
@@ -24,9 +24,9 @@
       "source": "fresh"
     },
     "v2fly category-ai-!cn (MetaCubeX)": {
-      "count": 239,
-      "sha256": "eec4015786a0e4db9e7a58d5b3f69e5db026f87584e4078d6fcd67923c4865df",
-      "fetched_at": "2026-12-16 09:11:24 UTC",
+      "count": 241,
+      "sha256": "8968df2e4088652de331354541b8c757305e825c25b48ccaa867b46aea65092f",
+      "fetched_at": "2026-12-17 01:24:32 UTC",
       "source": "fresh"
     }
   }
