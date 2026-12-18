@@ -1,8 +1,8 @@
 # Reject.list - Surge RULE-SET (ad-block keyword / wildcard / logical / URL-REGEX / IP rules)
-# Generated: 2026-12-17 23:54:08 UTC
+# Generated: 2026-12-18 23:54:50 UTC
 # Rules: 991 (DOMAIN-KEYWORD 143, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR/IP-CIDR6 830)
 # Upstreams:
-#   - Sukka reject (domainset): 151743 entries [fresh]
+#   - Sukka reject (domainset): 151899 entries [fresh]
 #     https://ruleset.skk.moe/List/domainset/reject.conf
 #   - Sukka reject (non_ip): 376 entries [fresh]
 #     https://ruleset.skk.moe/List/non_ip/reject.conf
