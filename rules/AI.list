@@ -1,14 +1,14 @@
 # AI.list - Surge RULE-SET (merged AI keyword / IP / ASN rules)
-# Generated: 2026-12-18 23:40:11 UTC
+# Generated: 2026-12-20 23:28:55 UTC
 # Rules: 40 (DOMAIN-KEYWORD 9, IP-CIDR/IP-CIDR6 29, IP-ASN 2)
 # Upstreams:
-#   - QuixoticHeart: 280 entries [fresh]
+#   - QuixoticHeart: 288 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
 #   - VPSDance: 340 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 241 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 249 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules

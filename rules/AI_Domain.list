@@ -1,14 +1,14 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-12-18 23:40:11 UTC
-# Entries: 394 (280 suffix '.x', 114 exact)
+# Generated: 2026-12-20 23:28:55 UTC
+# Entries: 396 (282 suffix '.x', 114 exact)
 # Upstreams:
-#   - QuixoticHeart: 280 entries [fresh]
+#   - QuixoticHeart: 288 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
 #   - VPSDance: 340 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 241 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 249 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
@@ -71,6 +71,7 @@ accounts.spacex.ai
 .x.ai
 .claude.app
 .gamma.app
+.lovable.app
 .replit.app
 .udify.app
 .v0.app
@@ -257,6 +258,7 @@ oauth.account.jetbrains.com
 .langchain.com
 odc.officeapps.live.com
 .llama.com
+.lovableproject.com
 .magnific.com
 .manuscdn.com
 .ai.meta.com
