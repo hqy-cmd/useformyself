@@ -1,6 +1,6 @@
 # Ad-block rules report
 
-Generated: 2026-12-19 23:34:19 UTC
+Generated: 2026-12-20 23:52:16 UTC
 
 ## Upstreams
 
@@ -8,45 +8,45 @@ Generated: 2026-12-19 23:34:19 UTC
 |---|---|---|---|---|---|
 | Public Suffix List | aux | 10611 | fresh | 2026-12-19 23:34:19 UTC | https://publicsuffix.org/list/public_suffix_list.dat |
 | ddgksf2013 APP启动页去广告 (yfamilys) | module | 830 | fresh | 2026-12-01 09:35:59 UTC | https://yfamilys.com/module/startingad.sgmodule |
-| fmz200 wool_scripts blockAds | module | 1679 | fresh | 2026-12-18 23:54:50 UTC | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module |
+| fmz200 wool_scripts blockAds | module | 1679 | fresh | 2026-12-20 23:52:16 UTC | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module |
 | kelee 广告平台拦截器 (URL Rewrite) | module | 4 | fresh | 2026-10-15 20:51:11 UTC | https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule |
-| Sukka reject (domainset) | core | 151992 | fresh | 2026-12-19 23:34:19 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
+| Sukka reject (domainset) | core | 152188 | fresh | 2026-12-20 23:52:16 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
 | Sukka reject (non_ip) | core | 376 | fresh | 2026-12-17 23:54:08 UTC | https://ruleset.skk.moe/List/non_ip/reject.conf |
 | Sukka reject (ip) | core | 765 | fresh | 2026-12-17 23:54:08 UTC | https://ruleset.skk.moe/List/ip/reject.conf |
 | AWAvenue-Ads-Rule (秋风) | core | 997 | fresh | 2026-12-02 16:26:42 UTC | https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list |
 | 217heidai adblockfilters lite | core | 8480 | fresh | 2026-10-29 00:26:19 UTC | https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurgelite.list |
-| v2fly category-ads-all (MetaCubeX) | core | 916 | fresh | 2026-12-19 23:34:19 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
+| v2fly category-ads-all (MetaCubeX) | core | 916 | fresh | 2026-12-20 23:52:16 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
 | kelee 广告平台拦截器 [Rule] | core | 324 | fresh | 2026-10-31 23:46:04 UTC | https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx |
-| Sukka reject_extra (domainset) | extra | 364695 | fresh | 2026-12-19 23:34:19 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
-| HaGeZi Multi PRO (wildcard domains) | extra | 236490 | fresh | 2026-12-19 23:34:19 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
+| Sukka reject_extra (domainset) | extra | 364427 | fresh | 2026-12-20 23:52:16 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
+| HaGeZi Multi PRO (wildcard domains) | extra | 237105 | fresh | 2026-12-20 23:52:16 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
 
 List upstream breakdown:
 
 | Upstream | DOMAIN | SUFFIX | KEYWORD | WILDCARD | URL-REGEX | AND/OR | IP-CIDR |
 |---|---|---|---|---|---|---|---|
-| Sukka reject (domainset) | 1144 | 150848 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject (domainset) | 1144 | 151044 | 0 | 0 | 0 | 0 | 0 |
 | Sukka reject (non_ip) | 69 | 87 | 151 | 15 | 3 | 0 | 51 |
 | Sukka reject (ip) | 0 | 0 | 0 | 0 | 0 | 0 | 765 |
 | AWAvenue-Ads-Rule (秋风) | 968 | 12 | 4 | 0 | 0 | 0 | 13 |
 | 217heidai adblockfilters lite | 0 | 8480 | 0 | 0 | 0 | 0 | 0 |
 | v2fly category-ads-all (MetaCubeX) | 161 | 755 | 0 | 0 | 0 | 0 | 0 |
 | kelee 广告平台拦截器 [Rule] | 113 | 195 | 12 | 0 | 0 | 3 | 1 |
-| Sukka reject_extra (domainset) | 14 | 364681 | 0 | 0 | 0 | 0 | 0 |
-| HaGeZi Multi PRO (wildcard domains) | 0 | 236490 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject_extra (domainset) | 14 | 364413 | 0 | 0 | 0 | 0 | 0 |
+| HaGeZi Multi PRO (wildcard domains) | 0 | 237105 | 0 | 0 | 0 | 0 | 0 |
 
 - Module host-wide rejects moved into the core DOMAIN-SET: 7 (`adapi.izuiyou.com`, `api.htp.ad-scope.com.cn`, `fc-video.cdn.bcebos.com`, `sdk1xyajs.data.kuiniuca.com`, `stat.peopleapp.com`, `.kingsoft-office-service.com`, `.pglstatp-toutiao.com`)
-- Raw union before filtering: core 159952, extra 546017
+- Raw union before filtering: core 160140, extra 546136
 
 ## Outputs
 
-- `Reject_Domain.list`: 157066 lines
+- `Reject_Domain.list`: 157254 lines
 - `Reject.list`: 991 lines
-- `Reject_Extra_Domain.list`: 485759 lines
+- `Reject_Extra_Domain.list`: 485199 lines
 - `AdBlock.sgmodule`: 1935 lines
 - `AdBlock-iOS-Lite.sgmodule`: 335 lines
 - `MITM-Guard.sgmodule`: 2 lines
 - Reject.list breakdown: DOMAIN-KEYWORD 143, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR 830
-- Extra-layer entries dropped because core already covers them: 56867
+- Extra-layer entries dropped because core already covers them: 56864
 
 ## Removed by category
 
@@ -60,7 +60,7 @@ List upstream breakdown:
 | Over-broad URL-REGEX | 3 |
 | Over-broad keywords | 10 |
 | TikTok / ByteDance network config and IM | 43 |
-| AI group (rules/AI_Domain.list) | 104 |
+| AI group (rules/AI_Domain.list) | 792 |
 | must-not-block: Banks (whole tree) | 40 |
 | must-not-block: Payments (whole tree) | 43 |
 | public suffix / bare eTLD | 100 |
@@ -85,7 +85,7 @@ List upstream breakdown:
 
 ### AI group
 
-**AI group (rules/AI_Domain.list)** (104): `.ads.openai.com [extra]`, `.advertising.civitai.com [extra]`, `.analytics.zed.dev [extra]`, `.browser-intake-datadoghq.com [core]`, `.browser-intake-datadoghq.com [extra]`, `.browser-intake-us5-datadoghq.com [extra]`, `.bzr.openai.com [core]`, `.bzr.openai.com [extra]`, `.bzrcdn.openai.com [core]`, `.bzrcdn.openai.com [extra]`, `.cdn.segment.synthesia.io [extra]`, `.cdn.usefathom.com [extra]`, `.client-telemetry.us-east-1.amazonaws.com [extra]`, `.cloudflareinsights.com [core]`, `.cloudflareinsights.com [extra]`, `.collector.replit.com [extra]`, `.copilot-telemetry-service.githubusercontent.com [extra]`, `.copilot-telemetry.githubusercontent.com [core]`, `.copilot-telemetry.githubusercontent.com [extra]`, `.crash-demo.mistral.ai [extra]`, `.data.microsoft.com [core]`, `.dd.huggingface.co [core]`, `.default.exp-tas.com [extra]`, `.editable-static-website--laboratorium13.replit.app [extra]`, `.events.api.gamma.app [core]`, `.events.api.gamma.app [extra]`, `.events.character.ai [core]`, `.events.character.ai [extra]`, `.faro.civitai.com [extra]`, `.gemini.talkai.info [extra]`, `.global-user-tracker.replit.app [extra]`, `.gnar.grammarly.com [core]`, `.gnar.grammarly.com [extra]`, `.goto.suno.com [core]`, `.goto.suno.com [extra]`, `.gtm.you.com [extra]`, `.i.replit.com [core]`, `.i.replit.com [extra]`, `.in.appcenter.ms [extra]`, `.k.coderabbit.ai [extra]`, `.logs.us5.datadoghq.com [extra]`, `.m-chromadrone.prod.suno.com [core]`, `.m-chromadrone.prod.suno.com [extra]`, `.m-stratovibe.prod.suno.com [core]`, `.m-stratovibe.prod.suno.com [extra]`, `.m-zephyrtone.prod.suno.com [extra]`, `.metrics-prod.suno.com [core]`, `.metrics-prod.suno.com [extra]`, `.metrics.anthropic.com [extra]`, `.metrics.cursor.sh [extra]`, `.metrics.manus.im [extra]`, `.openai.qualtrics.com [extra]`, `.otel.cline.bot [extra]`, `.otel.otter.ai [extra]`, `.ph.comfy.org [extra]`, `.processingcenter-exodus.ai.studio [extra]`, `.prod.us-east-1.telemetry-v2.kiro.dev [extra]`, `.proxima.midjourney.com [core]`, `.proxima.midjourney.com [extra]`, `.r.openai.com [extra]`, ... and 44 more
+**AI group (rules/AI_Domain.list)** (792): `.accordion-cowork-poznan.lovable.app [extra]`, `.accurate-layout-angaz.lovable.app [extra]`, `.actidapualj.lovable.app [extra]`, `.ads.openai.com [extra]`, `.advertising.civitai.com [extra]`, `.agatish.lovable.app [extra]`, `.ahenfatepol.lovable.app [extra]`, `.akwazieluns.lovable.app [extra]`, `.amazi-magazi.lovable.app [extra]`, `.analytics.zed.dev [extra]`, `.apimar-polski.lovable.app [extra]`, `.art-gardens.lovable.app [extra]`, `.asdpolishj.lovable.app [extra]`, `.asignaciondeproductosyservicios.lovable.app [extra]`, `.aurevix-clarity.lovable.app [extra]`, `.avelis-calm.lovable.app [extra]`, `.avenari.lovable.app [extra]`, `.avendo.lovable.app [extra]`, `.axel-produkcja.lovable.app [extra]`, `.badlabpolario.lovable.app [extra]`, `.baqydyo.lovable.app [extra]`, `.basertip.lovable.app [extra]`, `.baspegreun.lovable.app [extra]`, `.bavursathew.lovable.app [extra]`, `.bednahjgtrz.lovable.app [extra]`, `.belufao.lovable.app [extra]`, `.bemowo-techcomp.lovable.app [extra]`, `.beridoada.lovable.app [extra]`, `.bertfawe.lovable.app [extra]`, `.bgotuip.lovable.app [extra]`, `.bgqweda.lovable.app [extra]`, `.bieqos.lovable.app [extra]`, `.bilansforte-pixelcheck.lovable.app [extra]`, `.bireadofa.lovable.app [extra]`, `.bitreno.lovable.app [extra]`, `.biuroduoksigowo.lovable.app [extra]`, `.biznes-brackets.lovable.app [extra]`, `.blik-basket-bazaar.lovable.app [extra]`, `.bnopolihast.lovable.app [extra]`, `.bogdanpytel.lovable.app [extra]`, `.boireatew.lovable.app [extra]`, `.boiroto.lovable.app [extra]`, `.bolunare.lovable.app [extra]`, `.bond-and-layout.lovable.app [extra]`, `.bond-space-rythm.lovable.app [extra]`, `.boritfdiap.lovable.app [extra]`, `.bousyka.lovable.app [extra]`, `.bpolskavawe.lovable.app [extra]`, `.brdatrenasz.lovable.app [extra]`, `.bridge-invest.lovable.app [extra]`, `.brighterlighting.lovable.app [extra]`, `.bristica.lovable.app [extra]`, `.brj-truebuilds.lovable.app [extra]`, `.browser-intake-datadoghq.com [core]`, `.browser-intake-datadoghq.com [extra]`, `.browser-intake-us5-datadoghq.com [extra]`, `.btsbiuro-jarocin.lovable.app [extra]`, `.buddagyhj.lovable.app [extra]`, `.bumulia.lovable.app [extra]`, `.bunikom.lovable.app [extra]`, ... and 732 more
 
 ### must-not-block guard
 
@@ -117,7 +117,7 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 - core: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 383
 - core: IP-CIDR covered by broader CIDR: 1
 - extra: DOMAIN covered by DOMAIN-SUFFIX: 2
-- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3151
+- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3145
 
 ## Modules
 
