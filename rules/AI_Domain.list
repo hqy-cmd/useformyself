@@ -1,17 +1,18 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-12-20 23:28:55 UTC
-# Entries: 396 (282 suffix '.x', 114 exact)
+# Generated: 2026-12-22 02:06:29 UTC
+# Entries: 432 (295 suffix '.x', 137 exact)
 # Upstreams:
-#   - QuixoticHeart: 288 entries [fresh]
+#   - QuixoticHeart: 289 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
-#   - VPSDance: 340 entries [fresh]
+#   - VPSDance: 410 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 249 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 250 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
+.302.ai
 .arena.ai
 .artificialanalysis.ai
 .bfl.ai
@@ -34,11 +35,15 @@
 .genspark.ai
 .grazie.ai
 .h2o.ai
+images.higgs.ai
+.higgsfield.ai
 .ideogram.ai
 .inflection.ai
 .jasper.ai
 .jetbrains.ai
 .kilo.ai
+.kling.ai
+.krea.ai
 .leonardo.ai
 .lmarena.ai
 .lmstudio.ai
@@ -48,6 +53,7 @@
 .mozilla.ai
 .muse.ai
 .novita.ai
+.oiioii.ai
 .openart.ai
 .openclaw.ai
 .opencode.ai
@@ -55,10 +61,12 @@
 .otter.ai
 .perplexity.ai
 .pi.ai
+.pixverse.ai
 .plannotator.ai
 .pplx.ai
 .recraft.ai
 .sider.ai
+.skyreels.ai
 accounts.spacex.ai
 .stability.ai
 .suno.ai
@@ -75,6 +83,7 @@ accounts.spacex.ai
 .replit.app
 .udify.app
 .v0.app
+.oiioii.art
 .pika.art
 q-developer-integration.us-east-1.api.aws
 .cline.bot
@@ -82,6 +91,7 @@ q-developer-integration.us-east-1.api.aws
 api.jetbrains.cloud
 .livekit.cloud
 .anthropic.com.cn
+static-oiioii-sg.hogiai.cn
 .clipdrop.co
 .hf.co
 .huggingface.co
@@ -90,6 +100,7 @@ api.jetbrains.cloud
 .firefly.adobe.com
 .agentclientprotocol.com
 .ai.com
+.aihubmix.com
 aws-toolkit-language-servers.amazonaws.com
 .q.eu-central-1.amazonaws.com
 idetoolkits-hostedfiles.amazonaws.com
@@ -115,12 +126,24 @@ openai-api.arkoselabs.com
 .augmentcode.com
 anthropic.auth0.com
 .ai.azure.com
+production-copilot-host.webpubsub.azure.com
+production-copilot-host-austriaeast.webpubsub.azure.com
+production-copilot-host-centralus.webpubsub.azure.com
+production-copilot-host-centralus-02.webpubsub.azure.com
+production-copilot-host-eastasia.webpubsub.azure.com
 production-copilot-host-westus.webpubsub.azure.com
-.edgeservices.bing.com
+production-copilot-host-westus3.webpubsub.azure.com
+edgeservices.bing.com
 sydney.bing.com
 browser-intake-datadoghq.com
 rum.browser-intake-datadoghq.com
-browser-intake-us5-datadoghq.com
+commerce-api-sg.capcut.com
+.dreamina.capcut.com
+edit-api-sg.capcut.com
+frontier-sg.capcut.com
+v16-cc.capcut.com
+sf16-web-login-neutral.capcutstatic.com
+sf16-web-tos-buz.capcutstatic.com
 .chat.com
 .chatbotclaude.com
 .chatgpt.com
@@ -133,8 +156,7 @@ browser-intake-us5-datadoghq.com
 .claudeusercontent.com
 .ai.cloudflare.com
 apple-relay.cloudflare.com
-.challenges.cloudflare.com
-static.cloudflareinsights.com
+challenges.cloudflare.com
 pplx-res.cloudinary.com
 .codeium.com
 .codeiumdata.com
@@ -253,6 +275,10 @@ fonts.gstatic.com
 maps.gstatic.com
 ssl.gstatic.com
 .heygen.com
+p16-dreamina-sign-sg.ibyteimg.com
+p16-seeyou-sg.ibyteimg.com
+p19-dreamina-sign-sg.ibyteimg.com
+api.inferera.com
 account.jetbrains.com
 oauth.account.jetbrains.com
 .langchain.com
@@ -270,7 +296,6 @@ imagine.meta.com
 .metaaiusercontent.com
 .metaaivm.com
 .copilot.microsoft.com
-self.events.data.microsoft.com
 location.microsoft.com
 .midjourney.com
 .modelcontextprotocol.com
@@ -278,6 +303,8 @@ api.msn.com
 assets.msn.com
 .muthos.com
 .nousresearch.com
+integrate.api.nvidia.com
+build.nvidia.com
 .oaistatic.com
 .oaistatsig.com
 .oaiusercontent.com
@@ -298,18 +325,22 @@ openai.qualtrics.com
 .sourcegraph.com
 .spacexsi.com
 .spicywriter.com
-.api.statsig.com
+api.statsig.com
 js.stripe.com
 .suno.com
 .tabnine.com
 .udio.com
 cdn.usefathom.com
+.vidu.com
+.voyageai.com
+cdn.wanxai.com
 .windsurf.com
 csp.withgoogle.com
 .opal.withgoogle.com
 .stitch.withgoogle.com
 cdn.workos.com
 forwarder.workos.com
+frontend-apps-multi-region.workos.com
 setup.workos.com
 images.workoscdn.com
 .grok.x.com
@@ -350,7 +381,9 @@ antigravity.static.usercontent.goog
 .elevenlabs.io
 anthropic-com.ghost.io
 cdn.growthbook.io
-.bing-shopping.microsoft-falcon.io
+.invideo.io
+.ltx.io
+bing-shopping.microsoft-falcon.io
 .modelcontextprotocol.io
 .notegpt.io
 o207216.ingest.sentry.io
@@ -362,7 +395,6 @@ o33249.ingest.us.sentry.io
 .coderabbit.gallery.vsassets.io
 .repl.it
 .copilot.cloud.microsoft
-in.appcenter.ms
 apple-relay.mask.apple-dns.net
 .openaiapi-site.azureedge.net
 production-openaicom-storage.azureedge.net
@@ -375,11 +407,9 @@ workos.imgix.net
 .grazie.aws.intellij.net
 .llamameta.net
 gateway.bingviz.microsoft.net
-.api.microsoftapp.net
 gateway.bingviz.microsoftapp.net
 .modelcontextprotocol.net
 .novelai.net
-.observeit.net
 .poecdn.net
 .ct.sendgrid.net
 .statsigapi.net
@@ -400,11 +430,17 @@ openaicomproductionae4b.blob.core.windows.net
 .openai.org
 .openaifoundation.org
 .sillylittleguy.org
+.tapnow.plus
 .chorus.sh
 .cursor.sh
+ai-gateway.vercel.sh
 .chatgpt.site
 .claude.site
 .hf.space
 .ai.studio
+.ltx.studio
+.vidu.studio
 .anthropic.team
+.oiioii.tv
+.wan.video
 .together.xyz
