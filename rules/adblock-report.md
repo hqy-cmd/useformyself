@@ -1,52 +1,52 @@
 # Ad-block rules report
 
-Generated: 2026-12-24 00:52:25 UTC
+Generated: 2026-12-25 00:49:16 UTC
 
 ## Upstreams
 
 | Upstream | Layer | Entries | Source | Fetched | URL used |
 |---|---|---|---|---|---|
-| Public Suffix List | aux | 10636 | fresh | 2026-12-24 00:52:25 UTC | https://publicsuffix.org/list/public_suffix_list.dat |
+| Public Suffix List | aux | 10637 | fresh | 2026-12-25 00:49:16 UTC | https://publicsuffix.org/list/public_suffix_list.dat |
 | ddgksf2013 APP启动页去广告 (yfamilys) | module | 830 | fresh | 2026-12-01 09:35:59 UTC | https://yfamilys.com/module/startingad.sgmodule |
 | fmz200 wool_scripts blockAds | module | 1679 | fresh | 2026-12-20 23:52:16 UTC | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module |
 | kelee 广告平台拦截器 (URL Rewrite) | module | 4 | fresh | 2026-10-15 20:51:11 UTC | https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule |
-| Sukka reject (domainset) | core | 152407 | fresh | 2026-12-24 00:52:25 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
+| Sukka reject (domainset) | core | 152261 | fresh | 2026-12-25 00:49:16 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
 | Sukka reject (non_ip) | core | 376 | fresh | 2026-12-17 23:54:08 UTC | https://ruleset.skk.moe/List/non_ip/reject.conf |
 | Sukka reject (ip) | core | 765 | fresh | 2026-12-17 23:54:08 UTC | https://ruleset.skk.moe/List/ip/reject.conf |
 | AWAvenue-Ads-Rule (秋风) | core | 997 | fresh | 2026-12-02 16:26:42 UTC | https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list |
 | 217heidai adblockfilters lite | core | 8480 | fresh | 2026-10-29 00:26:19 UTC | https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurgelite.list |
-| v2fly category-ads-all (MetaCubeX) | core | 916 | fresh | 2026-12-24 00:52:25 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
+| v2fly category-ads-all (MetaCubeX) | core | 916 | fresh | 2026-12-25 00:49:16 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
 | kelee 广告平台拦截器 [Rule] | core | 324 | fresh | 2026-10-31 23:46:04 UTC | https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx |
-| Sukka reject_extra (domainset) | extra | 365082 | fresh | 2026-12-24 00:52:25 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
-| HaGeZi Multi PRO (wildcard domains) | extra | 239974 | fresh | 2026-12-24 00:52:25 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
+| Sukka reject_extra (domainset) | extra | 365571 | fresh | 2026-12-25 00:49:16 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
+| HaGeZi Multi PRO (wildcard domains) | extra | 240950 | fresh | 2026-12-25 00:49:16 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
 
 List upstream breakdown:
 
 | Upstream | DOMAIN | SUFFIX | KEYWORD | WILDCARD | URL-REGEX | AND/OR | IP-CIDR |
 |---|---|---|---|---|---|---|---|
-| Sukka reject (domainset) | 1144 | 151263 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject (domainset) | 1144 | 151117 | 0 | 0 | 0 | 0 | 0 |
 | Sukka reject (non_ip) | 69 | 87 | 151 | 15 | 3 | 0 | 51 |
 | Sukka reject (ip) | 0 | 0 | 0 | 0 | 0 | 0 | 765 |
 | AWAvenue-Ads-Rule (秋风) | 968 | 12 | 4 | 0 | 0 | 0 | 13 |
 | 217heidai adblockfilters lite | 0 | 8480 | 0 | 0 | 0 | 0 | 0 |
 | v2fly category-ads-all (MetaCubeX) | 161 | 755 | 0 | 0 | 0 | 0 | 0 |
 | kelee 广告平台拦截器 [Rule] | 113 | 195 | 12 | 0 | 0 | 3 | 1 |
-| Sukka reject_extra (domainset) | 14 | 365068 | 0 | 0 | 0 | 0 | 0 |
-| HaGeZi Multi PRO (wildcard domains) | 0 | 239974 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject_extra (domainset) | 14 | 365557 | 0 | 0 | 0 | 0 | 0 |
+| HaGeZi Multi PRO (wildcard domains) | 0 | 240950 | 0 | 0 | 0 | 0 | 0 |
 
 - Module host-wide rejects moved into the core DOMAIN-SET: 7 (`adapi.izuiyou.com`, `api.htp.ad-scope.com.cn`, `fc-video.cdn.bcebos.com`, `sdk1xyajs.data.kuiniuca.com`, `stat.peopleapp.com`, `.kingsoft-office-service.com`, `.pglstatp-toutiao.com`)
-- Raw union before filtering: core 160353, extra 549032
+- Raw union before filtering: core 160165, extra 550253
 
 ## Outputs
 
-- `Reject_Domain.list`: 157460 lines
+- `Reject_Domain.list`: 157272 lines
 - `Reject.list`: 991 lines
-- `Reject_Extra_Domain.list`: 487371 lines
+- `Reject_Extra_Domain.list`: 488560 lines
 - `AdBlock.sgmodule`: 1936 lines
 - `AdBlock-iOS-Lite.sgmodule`: 335 lines
 - `MITM-Guard.sgmodule`: 2 lines
 - Reject.list breakdown: DOMAIN-KEYWORD 143, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR 830
-- Extra-layer entries dropped because core already covers them: 57531
+- Extra-layer entries dropped because core already covers them: 57534
 
 ## Removed by category
 
@@ -59,8 +59,8 @@ List upstream breakdown:
 | Google infrastructure | 6 |
 | Over-broad URL-REGEX | 3 |
 | Over-broad keywords | 10 |
-| TikTok / ByteDance network config and IM | 41 |
-| AI group (rules/AI_Domain.list) | 809 |
+| TikTok / ByteDance network config and IM | 43 |
+| AI group (rules/AI_Domain.list) | 807 |
 | must-not-block: Banks (whole tree) | 40 |
 | must-not-block: Payments (whole tree) | 43 |
 | public suffix / bare eTLD | 99 |
@@ -81,11 +81,11 @@ List upstream breakdown:
 
 **Over-broad keywords** (10): `DOMAIN-KEYWORD,-fin.meituan.com [core]`, `DOMAIN-KEYWORD,.bitiba. [core]`, `DOMAIN-KEYWORD,.footlocker. [core]`, `DOMAIN-KEYWORD,.stenaline. [core]`, `DOMAIN-KEYWORD,.zoohit. [core]`, `DOMAIN-KEYWORD,.zooplus. [core]`, `DOMAIN-KEYWORD,dolce-gusto. [core]`, `DOMAIN-KEYWORD,marketing.net [core]`, `DOMAIN-KEYWORD,seniorliving. [core]`, `DOMAIN-KEYWORD,this_rule_set_is_made_by_sukkaw [core]`
 
-**TikTok / ByteDance network config and IM** (41): `.imapi-sg.isnssdk.com [core]`, `.isnssdk.com [extra]`, `.tnc-boot.tiktokv.com [extra]`, `.tnc0-normal-alisg.tiktokv.com [extra]`, `.tnc0-normal-my.tiktokv.com [extra]`, `.tnc0-normal-sg1.tiktokv.com [extra]`, `.tnc0-normal-useast1a.tiktokv.com [extra]`, `.tnc100-alisg.tiktokv.com [extra]`, `.tnc100-my.tiktokv.com [extra]`, `.tnc100-useast1a.tiktokv.com [extra]`, `.tnc100-useast2a.tiktokv.com [extra]`, `.tnc16-alisg.byteoversea.com [extra]`, `.tnc16-alisg.isnssdk.com [core]`, `.tnc16-normal-useast5.tiktokv.us [extra]`, `.tnc16-normal-useast8.tiktokv.us [extra]`, `.tnc16-normal-useast8.us.tiktokv.com [extra]`, `.tnc16-normal-zr-alisg.tiktokv.com [extra]`, `.tnc16-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc16-platform-alisg.tiktokv.com [extra]`, `.tnc16-platform-my.tiktokv.com [extra]`, `.tnc16-platform-useast1a.tiktokv.com [extra]`, `.tnc16-platform-useast2a.tiktokv.com [extra]`, `.tnc16-platform-useast5.us.tiktokv.com [extra]`, `.tnc16-useast1a.byteoversea.com [extra]`, `.tnc16-useast1a.isnssdk.com [core]`, `.tnc19-normal-useast5.tiktokv.us [extra]`, `.tnc19-normal-useast8.tiktokv.us [extra]`, `.tnc3-aliec2.snssdk.com [core]`, `.tnc3-aliec2.snssdk.com [extra]`, `.tnc3-alisc1.snssdk.com [core]`, `.tnc3-alisc1.snssdk.com [extra]`, `.tnc3-bjlgy.snssdk.com [core]`, `.tnc3-bjlgy.snssdk.com [extra]`, `.tnc31-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc31-platform-alisg.tiktokv.com [extra]`, `.tnc31-platform-useast1a.tiktokv.com [extra]`, `.tnc31-platform-useast2a.tiktokv.com [extra]`, `.tnc58-platform-ycru.tiktokv.com [extra]`, `tnc3-aliec2.snssdk.com [core]`, `tnc3-alisc1.snssdk.com [core]`, `tnc3-bjlgy.snssdk.com [core]`
+**TikTok / ByteDance network config and IM** (43): `.imapi-sg.isnssdk.com [core]`, `.imapi-sg.isnssdk.com [extra]`, `.tnc-boot.tiktokv.com [extra]`, `.tnc0-normal-alisg.tiktokv.com [extra]`, `.tnc0-normal-my.tiktokv.com [extra]`, `.tnc0-normal-sg1.tiktokv.com [extra]`, `.tnc0-normal-useast1a.tiktokv.com [extra]`, `.tnc100-alisg.tiktokv.com [extra]`, `.tnc100-my.tiktokv.com [extra]`, `.tnc100-useast1a.tiktokv.com [extra]`, `.tnc100-useast2a.tiktokv.com [extra]`, `.tnc16-alisg.byteoversea.com [extra]`, `.tnc16-alisg.isnssdk.com [core]`, `.tnc16-alisg.isnssdk.com [extra]`, `.tnc16-normal-useast5.tiktokv.us [extra]`, `.tnc16-normal-useast8.tiktokv.us [extra]`, `.tnc16-normal-useast8.us.tiktokv.com [extra]`, `.tnc16-normal-zr-alisg.tiktokv.com [extra]`, `.tnc16-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc16-platform-alisg.tiktokv.com [extra]`, `.tnc16-platform-my.tiktokv.com [extra]`, `.tnc16-platform-useast1a.tiktokv.com [extra]`, `.tnc16-platform-useast2a.tiktokv.com [extra]`, `.tnc16-platform-useast5.us.tiktokv.com [extra]`, `.tnc16-useast1a.byteoversea.com [extra]`, `.tnc16-useast1a.isnssdk.com [core]`, `.tnc16-useast1a.isnssdk.com [extra]`, `.tnc19-normal-useast5.tiktokv.us [extra]`, `.tnc19-normal-useast8.tiktokv.us [extra]`, `.tnc3-aliec2.snssdk.com [core]`, `.tnc3-aliec2.snssdk.com [extra]`, `.tnc3-alisc1.snssdk.com [core]`, `.tnc3-alisc1.snssdk.com [extra]`, `.tnc3-bjlgy.snssdk.com [core]`, `.tnc3-bjlgy.snssdk.com [extra]`, `.tnc31-normal-zr-useast1a.tiktokv.com [extra]`, `.tnc31-platform-alisg.tiktokv.com [extra]`, `.tnc31-platform-useast1a.tiktokv.com [extra]`, `.tnc31-platform-useast2a.tiktokv.com [extra]`, `.tnc58-platform-ycru.tiktokv.com [extra]`, `tnc3-aliec2.snssdk.com [core]`, `tnc3-alisc1.snssdk.com [core]`, `tnc3-bjlgy.snssdk.com [core]`
 
 ### AI group
 
-**AI group (rules/AI_Domain.list)** (809): `.a-da.invideo.io [core]`, `.a-da.invideo.io [extra]`, `.accordion-cowork-poznan.lovable.app [extra]`, `.accurate-layout-angaz.lovable.app [extra]`, `.actidapualj.lovable.app [extra]`, `.ads.openai.com [extra]`, `.advertising.civitai.com [extra]`, `.agatish.lovable.app [extra]`, `.agent-server.sc-api.seaart.ai [core]`, `.agent-server.sc-api.seaart.ai [extra]`, `.ahenfatepol.lovable.app [extra]`, `.akwazieluns.lovable.app [extra]`, `.amazi-magazi.lovable.app [extra]`, `.amplitude.higgsfield.ai [extra]`, `.analytics-api.invideo.io [core]`, `.analytics-api.invideo.io [extra]`, `.analytics-dataplane.invideo.io [core]`, `.analytics-dataplane.invideo.io [extra]`, `.analytics.zed.dev [extra]`, `.apimar-polski.lovable.app [extra]`, `.art-gardens.lovable.app [extra]`, `.asdpolishj.lovable.app [extra]`, `.asignaciondeproductosyservicios.lovable.app [extra]`, `.aurevix-clarity.lovable.app [extra]`, `.avelis-calm.lovable.app [extra]`, `.avenari.lovable.app [extra]`, `.avendo.lovable.app [extra]`, `.axel-produkcja.lovable.app [extra]`, `.badlabpolario.lovable.app [extra]`, `.baqydyo.lovable.app [extra]`, `.basertip.lovable.app [extra]`, `.baspegreun.lovable.app [extra]`, `.bavursathew.lovable.app [extra]`, `.bednahjgtrz.lovable.app [extra]`, `.belufao.lovable.app [extra]`, `.bemowo-techcomp.lovable.app [extra]`, `.beridoada.lovable.app [extra]`, `.bertfawe.lovable.app [extra]`, `.bgotuip.lovable.app [extra]`, `.bgqweda.lovable.app [extra]`, `.bieqos.lovable.app [extra]`, `.bilansforte-pixelcheck.lovable.app [extra]`, `.bireadofa.lovable.app [extra]`, `.bitreno.lovable.app [extra]`, `.biuroduoksigowo.lovable.app [extra]`, `.biznes-brackets.lovable.app [extra]`, `.blik-basket-bazaar.lovable.app [extra]`, `.bnopolihast.lovable.app [extra]`, `.bogdanpytel.lovable.app [extra]`, `.boireatew.lovable.app [extra]`, `.boiroto.lovable.app [extra]`, `.bolunare.lovable.app [extra]`, `.bond-and-layout.lovable.app [extra]`, `.bond-space-rythm.lovable.app [extra]`, `.boritfdiap.lovable.app [extra]`, `.bousyka.lovable.app [extra]`, `.bpolskavawe.lovable.app [extra]`, `.brdatrenasz.lovable.app [extra]`, `.bridge-invest.lovable.app [extra]`, `.brighterlighting.lovable.app [extra]`, ... and 749 more
+**AI group (rules/AI_Domain.list)** (807): `.a-da.invideo.io [core]`, `.a-da.invideo.io [extra]`, `.accordion-cowork-poznan.lovable.app [extra]`, `.accurate-layout-angaz.lovable.app [extra]`, `.actidapualj.lovable.app [extra]`, `.ads.openai.com [extra]`, `.advertising.civitai.com [extra]`, `.agatish.lovable.app [extra]`, `.agent-server.sc-api.seaart.ai [core]`, `.agent-server.sc-api.seaart.ai [extra]`, `.ahenfatepol.lovable.app [extra]`, `.akwazieluns.lovable.app [extra]`, `.amazi-magazi.lovable.app [extra]`, `.amplitude.higgsfield.ai [extra]`, `.analytics-api.invideo.io [core]`, `.analytics-api.invideo.io [extra]`, `.analytics-dataplane.invideo.io [core]`, `.analytics-dataplane.invideo.io [extra]`, `.analytics.zed.dev [extra]`, `.apimar-polski.lovable.app [extra]`, `.art-gardens.lovable.app [extra]`, `.asdpolishj.lovable.app [extra]`, `.asignaciondeproductosyservicios.lovable.app [extra]`, `.aurevix-clarity.lovable.app [extra]`, `.avelis-calm.lovable.app [extra]`, `.avenari.lovable.app [extra]`, `.avendo.lovable.app [extra]`, `.axel-produkcja.lovable.app [extra]`, `.badlabpolario.lovable.app [extra]`, `.baqydyo.lovable.app [extra]`, `.basertip.lovable.app [extra]`, `.baspegreun.lovable.app [extra]`, `.bavursathew.lovable.app [extra]`, `.bednahjgtrz.lovable.app [extra]`, `.belufao.lovable.app [extra]`, `.bemowo-techcomp.lovable.app [extra]`, `.beridoada.lovable.app [extra]`, `.bertfawe.lovable.app [extra]`, `.bgotuip.lovable.app [extra]`, `.bgqweda.lovable.app [extra]`, `.bieqos.lovable.app [extra]`, `.bilansforte-pixelcheck.lovable.app [extra]`, `.bireadofa.lovable.app [extra]`, `.bitreno.lovable.app [extra]`, `.biuroduoksigowo.lovable.app [extra]`, `.biznes-brackets.lovable.app [extra]`, `.blik-basket-bazaar.lovable.app [extra]`, `.bnopolihast.lovable.app [extra]`, `.bogdanpytel.lovable.app [extra]`, `.boireatew.lovable.app [extra]`, `.boiroto.lovable.app [extra]`, `.bolunare.lovable.app [extra]`, `.bond-and-layout.lovable.app [extra]`, `.bond-space-rythm.lovable.app [extra]`, `.boritfdiap.lovable.app [extra]`, `.bousyka.lovable.app [extra]`, `.bpolskavawe.lovable.app [extra]`, `.brdatrenasz.lovable.app [extra]`, `.bridge-invest.lovable.app [extra]`, `.brighterlighting.lovable.app [extra]`, ... and 747 more
 
 ### must-not-block guard
 
@@ -117,7 +117,7 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 - core: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 383
 - core: IP-CIDR covered by broader CIDR: 1
 - extra: DOMAIN covered by DOMAIN-SUFFIX: 2
-- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3193
+- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3222
 
 ## Modules
 
