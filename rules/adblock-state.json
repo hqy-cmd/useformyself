@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-26 00:36:50 UTC",
+  "generated": "2026-12-27 00:06:43 UTC",
   "output": {
-    "Reject_Domain.list": 157303,
+    "Reject_Domain.list": 157472,
     "Reject.list": 991,
-    "Reject_Extra_Domain.list": 483975,
+    "Reject_Extra_Domain.list": 484553,
     "AdBlock.sgmodule": 1936,
     "AdBlock-iOS-Lite.sgmodule": 335,
     "MITM-Guard.sgmodule": 2
@@ -43,9 +43,9 @@
     },
     "sukka-reject": {
       "name": "Sukka reject (domainset)",
-      "count": 152366,
-      "sha256": "8fba618e447a72d94df75f5f13451c11d331c08597c2e46a6de29783a0e47b1a",
-      "fetched_at": "2026-12-26 00:36:50 UTC",
+      "count": 152640,
+      "sha256": "2c59e0f3f9383009cc6d24b2f4c9b728d10b3ce0f307bc646b4cbe5c0e41ae45",
+      "fetched_at": "2026-12-27 00:06:43 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject.conf",
       "source": "fresh"
     },
@@ -67,9 +67,9 @@
     },
     "awavenue": {
       "name": "AWAvenue-Ads-Rule (秋风)",
-      "count": 997,
-      "sha256": "6d280dbbb091b4f91ec2dcd8cc7645e187b9fbe7ef0307aaf927a570e56e363e",
-      "fetched_at": "2026-12-02 16:26:42 UTC",
+      "count": 1013,
+      "sha256": "f80542ccbbdfa126a2cce1a373d78a55c3560fc70819841e00ba90e7e6d1bf86",
+      "fetched_at": "2026-12-27 00:06:43 UTC",
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list",
       "source": "fresh"
     },
@@ -99,17 +99,17 @@
     },
     "sukka-reject-extra": {
       "name": "Sukka reject_extra (domainset)",
-      "count": 360612,
-      "sha256": "b51540fbb1f166d06be79f841d59704245feb65962c55a95ae8e934f7820377a",
-      "fetched_at": "2026-12-26 00:36:50 UTC",
+      "count": 360829,
+      "sha256": "c115bd66d89bfe792b5d7bcd5b3ecfbf5c17817383bc225e33ba1af85c65e402",
+      "fetched_at": "2026-12-27 00:06:43 UTC",
       "url": "https://ruleset.skk.moe/List/domainset/reject_extra.conf",
       "source": "fresh"
     },
     "hagezi-pro": {
       "name": "HaGeZi Multi PRO (wildcard domains)",
-      "count": 241079,
-      "sha256": "c89c6c1d922f528d6ac84ec9e383a81182693b340fa93f51a6fb40e5d65025a9",
-      "fetched_at": "2026-12-26 00:36:50 UTC",
+      "count": 241487,
+      "sha256": "ef92400f47339604e5d868cb450004d4ce949ad3d55f8245bfa49a8f9d7c1e67",
+      "fetched_at": "2026-12-27 00:06:43 UTC",
       "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt",
       "source": "fresh"
     }
