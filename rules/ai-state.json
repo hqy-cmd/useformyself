@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-26 23:38:23 UTC",
+  "generated": "2026-12-29 02:55:51 UTC",
   "output": {
-    "AI_Domain.list": 517,
+    "AI_Domain.list": 519,
     "AI.list": 40
   },
   "upstreams": {
@@ -12,9 +12,9 @@
       "source": "fresh"
     },
     "VPSDance": {
-      "count": 498,
-      "sha256": "1e433ec7aafe3f9bd91cc626c8b56921aaeac4fb59c50b4cfdfaab83ffd9ede3",
-      "fetched_at": "2026-12-26 23:38:23 UTC",
+      "count": 500,
+      "sha256": "ba3df15fa8461b36c213a858d9c62620814fdef64466b98ad4da11883e22d8b1",
+      "fetched_at": "2026-12-29 02:55:51 UTC",
       "source": "fresh"
     },
     "dler-io": {
