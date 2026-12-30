@@ -1,27 +1,27 @@
 # AI rules report
 
-Generated: 2026-12-29 02:55:51 UTC
+Generated: 2026-12-30 01:18:42 UTC
 
 ## Upstreams
 
 | Upstream | Entries | DOMAIN | SUFFIX | KEYWORD | IP-CIDR | IP-ASN | Source |
 |---|---|---|---|---|---|---|---|
-| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 292 | 66 | 216 | 10 | 0 | 0 | fresh |
-| [VPSDance](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list) | 500 | 144 | 343 | 5 | 6 | 2 | fresh |
+| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 294 | 67 | 217 | 10 | 0 | 0 | fresh |
+| [VPSDance](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list) | 504 | 147 | 344 | 5 | 6 | 2 | fresh |
 | [dler-io](https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list) | 193 | 71 | 99 | 0 | 23 | 0 | fresh |
-| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 253 | 54 | 199 | 0 | 0 | 0 | fresh |
+| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 255 | 55 | 200 | 0 | 0 | 0 | fresh |
 
-Raw union before exclusions: 649
+Raw union before exclusions: 652
 
 ## Output
 
-- `AI_Domain.list`: 519 (347 suffix, 172 exact)
+- `AI_Domain.list`: 522 (348 suffix, 174 exact)
 - `AI.list`: 40 (DOMAIN-KEYWORD 9, IP-CIDR/IP-CIDR6 29, IP-ASN 2)
 
 ## Dropped rule types (unsupported in DOMAIN-SET / not wanted)
 
 - **DOMAIN-WILDCARD** (1): `DOMAIN-WILDCARD,scontent-*.xx.fbcdn.net`
-- **PROCESS-NAME** (23): `PROCESS-NAME,Antigravity`, `PROCESS-NAME,Antigravity.exe`, `PROCESS-NAME,Augment`, `PROCESS-NAME,Augment.exe`, `PROCESS-NAME,ChatGPT`, `PROCESS-NAME,ChatGPT.exe`, `PROCESS-NAME,Claude`, `PROCESS-NAME,Claude.exe`, `PROCESS-NAME,Codex`, `PROCESS-NAME,Codex.exe`, `PROCESS-NAME,Cursor`, `PROCESS-NAME,Cursor.exe`, `PROCESS-NAME,Windsurf`, `PROCESS-NAME,Windsurf.exe`, `PROCESS-NAME,antigravity`, `PROCESS-NAME,augment`, `PROCESS-NAME,chatgpt`, `PROCESS-NAME,claude`, `PROCESS-NAME,claude.exe`, `PROCESS-NAME,codex`, `PROCESS-NAME,cowork-svc.exe`, `PROCESS-NAME,cursor`, `PROCESS-NAME,windsurf`
+- **PROCESS-NAME** (25): `PROCESS-NAME,Antigravity`, `PROCESS-NAME,Antigravity.exe`, `PROCESS-NAME,Augment`, `PROCESS-NAME,Augment.exe`, `PROCESS-NAME,ChatGPT`, `PROCESS-NAME,ChatGPT.exe`, `PROCESS-NAME,Claude`, `PROCESS-NAME,Claude.exe`, `PROCESS-NAME,Codex`, `PROCESS-NAME,Codex.exe`, `PROCESS-NAME,Cursor`, `PROCESS-NAME,Cursor.exe`, `PROCESS-NAME,Windsurf`, `PROCESS-NAME,Windsurf.exe`, `PROCESS-NAME,agy`, `PROCESS-NAME,agy.exe`, `PROCESS-NAME,antigravity`, `PROCESS-NAME,augment`, `PROCESS-NAME,chatgpt`, `PROCESS-NAME,claude`, `PROCESS-NAME,claude.exe`, `PROCESS-NAME,codex`, `PROCESS-NAME,cowork-svc.exe`, `PROCESS-NAME,cursor`, `PROCESS-NAME,windsurf`
 
 ## Exclusions by category
 

@@ -1,14 +1,14 @@
 # AI_Domain.list - Surge DOMAIN-SET (merged AI domains)
-# Generated: 2026-12-29 02:55:51 UTC
-# Entries: 519 (347 suffix '.x', 172 exact)
+# Generated: 2026-12-30 01:18:42 UTC
+# Entries: 522 (348 suffix '.x', 174 exact)
 # Upstreams:
-#   - QuixoticHeart: 292 entries [fresh]
+#   - QuixoticHeart: 294 entries [fresh]
 #     https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list
-#   - VPSDance: 500 entries [fresh]
+#   - VPSDance: 504 entries [fresh]
 #     https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list
 #   - dler-io: 193 entries [fresh]
 #     https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list
-#   - v2fly category-ai-!cn (MetaCubeX): 253 entries [fresh]
+#   - v2fly category-ai-!cn (MetaCubeX): 255 entries [fresh]
 #     https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list
 # Exclude rules: 73, include rules: 0
 # Source: https://github.com/hqy-cmd/useformyself/tree/main/rules
@@ -39,6 +39,7 @@
 .g.ai
 .gemma.ai
 .genspark.ai
+.google.ai
 .grazie.ai
 .h2o.ai
 .heygen.ai
@@ -106,6 +107,7 @@ accounts.spacex.ai
 .gamma.app
 .lovable.app
 .replit.app
+antigravity-cli-auto-updater-974169037036.us-central1.run.app
 .topviewai.app
 .udify.app
 .v0.app
@@ -285,6 +287,7 @@ europe-west2-texttospeech.googleapis.com
 fonts.googleapis.com
 .geller-pa.googleapis.com
 .generativelanguage.googleapis.com
+jetski-webchannel.googleapis.com
 jnn-pa.googleapis.com
 jules.googleapis.com
 maps.googleapis.com
