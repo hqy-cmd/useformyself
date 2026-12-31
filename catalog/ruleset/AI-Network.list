@@ -1,0 +1,5 @@
+DOMAIN-WILDCARD,*-aiplatform.googleapis.com
+DOMAIN-WILDCARD,*-aiplatform.mtls.googleapis.com
+DOMAIN-WILDCARD,chatgpt-async-webps-prod-*-*.webpubsub.azure.com
+DOMAIN-WILDCARD,bedrock-runtime.*.amazonaws.com
+DOMAIN-WILDCARD,bedrock-mantle.*.amazonaws.com

@@ -1,0 +1,462 @@
+{
+  "built_at": "2026-12-31T19:07:45Z",
+  "raw_base": "https://raw.githubusercontent.com/hqy-cmd/useformyself/main/catalog/ruleset/",
+  "input_sha256": {
+    "sources/curated.json": "bd55a2ecb45fc5a448662589a8f27d6fd812142ed46161c7955988d81899d0d2",
+    "sources/upstream.json": "e70e2950944132afe872114a906203772565b82bc29c6b3c26d28b367a7802ef",
+    "sources/direct-review.json": "bc0070718492df7c02a73f568d0e5ca5eca1efe0e8ccf3482db80248f237b3c7",
+    "scripts/build_catalog.py": "ae9ba39051ff10364432c85e134b0fc3297318901d2db23a32e1eefe62e92ac4",
+    "scripts/policy.py": "b5c1f99606751e52bb8092a5d5677739a0244f2034a0926dfe5a9d8ab4671404"
+  },
+  "files": [
+    {
+      "file": "Claude-DNS.list",
+      "format": "domain-set",
+      "count": 26,
+      "bytes": 529,
+      "sha256": "0097d0877eb0a5e79151a3e8fad85193f51b65c4713f8d95b6a1e298c31e5caa",
+      "sources": [
+        "sources/curated.json#/Claude-DNS"
+      ],
+      "cleaning": {
+        "input": 26
+      },
+      "references": [
+        "https://code.claude.com/docs/en/network-config",
+        "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws",
+        "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/data/anthropic"
+      ]
+    },
+    {
+      "file": "Claude-Network.list",
+      "format": "rule-set",
+      "count": 9,
+      "bytes": 263,
+      "sha256": "fcfbb92db7a78cf69694d2602a1cd4ae02390baf12666da9f284497d10cdf299",
+      "sources": [
+        "sources/curated.json#/Claude-Network"
+      ],
+      "cleaning": {
+        "input": 9
+      },
+      "references": [
+        "https://platform.claude.com/docs/en/api/ip-addresses",
+        "https://code.claude.com/docs/en/network-config",
+        "https://docs.hcaptcha.com/"
+      ]
+    },
+    {
+      "file": "AI-Domain.list",
+      "format": "domain-set",
+      "count": 181,
+      "bytes": 4080,
+      "sha256": "0166d86a5680a880cb247562c94a67d3a861bbb592fb4874234efb27bd2decd1",
+      "sources": [
+        "sources/curated.json#/AI-Domain"
+      ],
+      "cleaning": {
+        "input": 181
+      },
+      "references": [
+        "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps",
+        "https://antigravity.google/docs/business/networking/",
+        "https://docs.github.com/en/copilot/reference/copilot-allowlist-reference",
+        "https://support.apple.com/en-us/101555",
+        "https://github.com/v2fly/domain-list-community/tree/a54b319844636541ebe75d7b0d35cf390cd631a6/data"
+      ]
+    },
+    {
+      "file": "AI-Network.list",
+      "format": "rule-set",
+      "count": 5,
+      "bytes": 253,
+      "sha256": "af2ec8664ab0e09f44a5e7e953a8f160a6677a00d00b563db2f4a35aa7b08d16",
+      "sources": [
+        "sources/curated.json#/AI-Network"
+      ],
+      "cleaning": {
+        "input": 5
+      },
+      "references": [
+        "https://docs.cloud.google.com/gemini/platform/resources/locations",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html",
+        "https://github.com/v2fly/domain-list-community/blob/a54b319844636541ebe75d7b0d35cf390cd631a6/data/openai"
+      ]
+    },
+    {
+      "file": "AI-Voice.list",
+      "format": "rule-set",
+      "count": 853,
+      "bytes": 30695,
+      "sha256": "5e05e82a741e7ff3cdf7145346dc1aba5b27577451669531ff2c605321142051",
+      "sources": [
+        "https://openai.com/chatgpt-voice.json"
+      ],
+      "cleaning": {
+        "input": 859,
+        "redundant": 6
+      }
+    },
+    {
+      "file": "Academic.list",
+      "format": "domain-set",
+      "count": 409,
+      "bytes": 6938,
+      "sha256": "caea20d0d1db5539a43e3d252968df49dedc90f09530a384fa6c62777efea1f2",
+      "sources": [
+        "sources/curated.json#/CARSI",
+        "sources/curated.json#/ScholarCore",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/category-scholar-!cn.list",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/google-scholar.list"
+      ],
+      "cleaning": {
+        "input": 551,
+        "selection": 52,
+        "invalid": 6,
+        "duplicate": 84
+      },
+      "references": [
+        "https://ds.carsi.edu.cn/resourcelist.html"
+      ]
+    },
+    {
+      "file": "GitHub.list",
+      "format": "domain-set",
+      "count": 34,
+      "bytes": 729,
+      "sha256": "12a48133e7293cf96d721d82db60045a647139bcf921c2f5b726e256ec8fc1fa",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/github.list",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/npmjs.list"
+      ],
+      "cleaning": {
+        "input": 47,
+        "selection": 9,
+        "duplicate": 3,
+        "redundant": 1
+      }
+    },
+    {
+      "file": "iCloud.list",
+      "format": "domain-set",
+      "count": 32,
+      "bytes": 574,
+      "sha256": "904d1982826fb3ec927004c3f4e49649e5a96a73cc70c14431f9296cc5692bec",
+      "sources": [
+        "sources/curated.json#/AppleAccount",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/icloud.list"
+      ],
+      "cleaning": {
+        "input": 76,
+        "selection": 44
+      },
+      "references": [
+        "https://support.apple.com/en-us/101555"
+      ]
+    },
+    {
+      "file": "YouTube.list",
+      "format": "domain-set",
+      "count": 191,
+      "bytes": 2774,
+      "sha256": "910829c382d88e95021d105318461efec893b7a3a57237fd88fe5ff55211e6cc",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/youtube.list"
+      ],
+      "cleaning": {
+        "input": 194,
+        "selection": 2,
+        "invalid": 1
+      }
+    },
+    {
+      "file": "TikTok.list",
+      "format": "domain-set",
+      "count": 34,
+      "bytes": 629,
+      "sha256": "ffb1b76c7c488be4fe3d88da3c2443d3f36d3f030103ffc41b7e78893b50512f",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/tiktok.list"
+      ],
+      "cleaning": {
+        "input": 44,
+        "selection": 10
+      }
+    },
+    {
+      "file": "Telegram.list",
+      "format": "domain-set",
+      "count": 11,
+      "bytes": 134,
+      "sha256": "eeda0c4f2c800d4057c6eaebb69130ffa591460955149a4606ed7f9ff68140e6",
+      "sources": [
+        "sources/curated.json#/Telegram"
+      ],
+      "cleaning": {
+        "input": 11
+      },
+      "references": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/telegram.list"
+      ]
+    },
+    {
+      "file": "Telegram-IP.list",
+      "format": "rule-set",
+      "count": 11,
+      "bytes": 391,
+      "sha256": "b5d92007768b9d64212f57398d98dd12b1ba7f80a1aa4003edb117db5d2f4a25",
+      "sources": [
+        "https://core.telegram.org/resources/cidr.txt"
+      ],
+      "cleaning": {
+        "input": 14,
+        "redundant": 3
+      }
+    },
+    {
+      "file": "Discord.list",
+      "format": "domain-set",
+      "count": 12,
+      "bytes": 224,
+      "sha256": "90ad9681c1e3f0333293ae74115ad4ba94e8fb15beae4c0221b0f3e4aba59688",
+      "sources": [
+        "sources/curated.json#/Discord"
+      ],
+      "cleaning": {
+        "input": 12
+      },
+      "references": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/discord.list"
+      ]
+    },
+    {
+      "file": "Spotify.list",
+      "format": "domain-set",
+      "count": 10,
+      "bytes": 136,
+      "sha256": "308181296a0d5b42b7f8ad4cc43750260215de17b18a63b5a6e38fcc1b3a9416",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/spotify.list"
+      ],
+      "cleaning": {
+        "input": 28,
+        "selection": 18
+      }
+    },
+    {
+      "file": "Bilibili-Intl.list",
+      "format": "domain-set",
+      "count": 10,
+      "bytes": 276,
+      "sha256": "f570d40534ff0ee906eed7a0415e801b796f7588795a252ba017512e367feedf",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/biliintl.list"
+      ],
+      "cleaning": {
+        "input": 11,
+        "selection": 1
+      }
+    },
+    {
+      "file": "Bilibili.list",
+      "format": "domain-set",
+      "count": 36,
+      "bytes": 479,
+      "sha256": "dfb05b6ead4e863246098038fb6f4bbdc3c12229fd256bc565c453e7f273157e",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/bilibili.list"
+      ],
+      "cleaning": {
+        "input": 53,
+        "selection": 15,
+        "priority": 2
+      }
+    },
+    {
+      "file": "PrimeVideo.list",
+      "format": "domain-set",
+      "count": 19,
+      "bytes": 410,
+      "sha256": "ada785ee69d6e64421a57a0995fd426d194365b21f3e93a8d133c4bee3c4c70c",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/primevideo.list"
+      ],
+      "cleaning": {
+        "input": 24,
+        "selection": 5
+      }
+    },
+    {
+      "file": "Amazon.list",
+      "format": "domain-set",
+      "count": 16,
+      "bytes": 214,
+      "sha256": "ae1c580b1e22d305454cde1400a7e192e0614d74d56ca8751cbcee1a76b0eedc",
+      "sources": [
+        "sources/curated.json#/Amazon",
+        "sources/curated.json#/AmazonCN"
+      ],
+      "cleaning": {
+        "input": 16
+      },
+      "references": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/amazon.list"
+      ]
+    },
+    {
+      "file": "ByteDance-CN.list",
+      "format": "domain-set",
+      "count": 49,
+      "bytes": 746,
+      "sha256": "f1b94f3e38e87e89233a9952488265daed143482679072ff6bd0275efbe6bee0",
+      "sources": [
+        "sources/curated.json#/ByteDanceCN"
+      ],
+      "cleaning": {
+        "input": 49
+      },
+      "references": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/bytedance.list"
+      ]
+    },
+    {
+      "file": "Apple-CN.list",
+      "format": "domain-set",
+      "count": 155,
+      "bytes": 3895,
+      "sha256": "bd10d64a149b8d6bddc37cc7c75141724110fedd51ba8eaf2528f0ccf77e5330",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/apple-cn.list"
+      ],
+      "cleaning": {
+        "input": 165,
+        "selection": 7,
+        "priority": 3
+      }
+    },
+    {
+      "file": "Apple.list",
+      "format": "domain-set",
+      "count": 156,
+      "bytes": 2110,
+      "sha256": "c27eec6e2fa76b5cd7d9ea59298e4e741a91044fcede37a48526114547db9a9d",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/apple.list"
+      ],
+      "cleaning": {
+        "input": 1669,
+        "selection": 1510,
+        "invalid": 1,
+        "priority": 2
+      }
+    },
+    {
+      "file": "Google.list",
+      "format": "domain-set",
+      "count": 292,
+      "bytes": 3757,
+      "sha256": "ab6a978b11a1b17427d06c6a8869f0aa945128dfd20a0202fc8957b3b2f0d8d9",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/google.list"
+      ],
+      "cleaning": {
+        "input": 986,
+        "selection": 673,
+        "invalid": 20,
+        "priority": 1
+      }
+    },
+    {
+      "file": "Microsoft.list",
+      "format": "domain-set",
+      "count": 142,
+      "bytes": 2037,
+      "sha256": "fa02cb4e9e6ac1775489970ff1daed7d11b17b56978820ae0490dbde3503cc76",
+      "sources": [
+        "sources/curated.json#/Office",
+        "sources/curated.json#/Bing",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/microsoft.list",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/onedrive.list",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/bing.list"
+      ],
+      "cleaning": {
+        "input": 781,
+        "selection": 605,
+        "invalid": 19,
+        "duplicate": 9,
+        "redundant": 6
+      }
+    },
+    {
+      "file": "Meta.list",
+      "format": "domain-set",
+      "count": 23,
+      "bytes": 272,
+      "sha256": "71854b83e54f73d166340b3d2dea2e0a09d19d13879e0b0fb983a012915db678",
+      "sources": [
+        "sources/curated.json#/Meta",
+        "sources/curated.json#/Facebook",
+        "sources/curated.json#/Instagram",
+        "sources/curated.json#/Threads",
+        "sources/curated.json#/WhatsApp"
+      ],
+      "cleaning": {
+        "input": 23
+      },
+      "references": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/meta.list"
+      ]
+    },
+    {
+      "file": "Media.list",
+      "format": "domain-set",
+      "count": 41,
+      "bytes": 563,
+      "sha256": "ce09fe57c2a0e15b426801c30b68a64286068d18a337d2f548166f64047cd537",
+      "sources": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/netflix.list",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/disney.list",
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/twitch.list"
+      ],
+      "cleaning": {
+        "input": 281,
+        "selection": 240
+      }
+    },
+    {
+      "file": "Cloudflare.list",
+      "format": "domain-set",
+      "count": 7,
+      "bytes": 147,
+      "sha256": "c56d474977dd2b5220fea253c46cbdd8ca7a1c66936f68df37acbcad7795dbb1",
+      "sources": [
+        "sources/curated.json#/Cloudflare"
+      ],
+      "cleaning": {
+        "input": 7
+      },
+      "references": [
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/cloudflare.list"
+      ]
+    },
+    {
+      "file": "China-Direct.list",
+      "format": "domain-set",
+      "count": 107695,
+      "bytes": 1460645,
+      "sha256": "0af7cec780600ff80d062e5f9b1dfb6dfd8421bb1c5a5bf7e734436defbeddce",
+      "sources": [
+        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/28beecf0b0eaa073631230b2cd2c3771adb0bc76/direct.txt"
+      ],
+      "cleaning": {
+        "input": 108606,
+        "review": 451,
+        "selection": 204,
+        "invalid": 57,
+        "duplicate": 13,
+        "priority": 116,
+        "redundant": 70
+      }
+    }
+  ]
+}
