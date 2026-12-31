@@ -1,21 +1,21 @@
 # AI rules report
 
-Generated: 2026-12-30 01:18:42 UTC
+Generated: 2026-12-31 01:00:17 UTC
 
 ## Upstreams
 
 | Upstream | Entries | DOMAIN | SUFFIX | KEYWORD | IP-CIDR | IP-ASN | Source |
 |---|---|---|---|---|---|---|---|
-| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 294 | 67 | 217 | 10 | 0 | 0 | fresh |
-| [VPSDance](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list) | 504 | 147 | 344 | 5 | 6 | 2 | fresh |
+| [QuixoticHeart](https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/surge/ai.list) | 295 | 67 | 218 | 10 | 0 | 0 | fresh |
+| [VPSDance](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/global.list) | 534 | 155 | 366 | 5 | 6 | 2 | fresh |
 | [dler-io](https://raw.githubusercontent.com/dler-io/Rules/main/Surge/Surge%203/Provider/AI%20Suite.list) | 193 | 71 | 99 | 0 | 23 | 0 | fresh |
-| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 255 | 55 | 200 | 0 | 0 | 0 | fresh |
+| [v2fly category-ai-!cn (MetaCubeX)](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list) | 256 | 55 | 201 | 0 | 0 | 0 | fresh |
 
-Raw union before exclusions: 652
+Raw union before exclusions: 682
 
 ## Output
 
-- `AI_Domain.list`: 522 (348 suffix, 174 exact)
+- `AI_Domain.list`: 554 (372 suffix, 182 exact)
 - `AI.list`: 40 (DOMAIN-KEYWORD 9, IP-CIDR/IP-CIDR6 29, IP-ASN 2)
 
 ## Dropped rule types (unsupported in DOMAIN-SET / not wanted)
@@ -32,7 +32,7 @@ Raw union before exclusions: 652
 | Broad infrastructure | 17 |
 | Shared third-party services (broad suffixes) | 0 |
 | Apple group conflicts | 3 |
-| ByteDance / TikTok infrastructure | 7 |
+| ByteDance / TikTok infrastructure | 5 |
 | Chinese companies' overseas AI sites | 24 |
 | Noise / not AI | 7 |
 
@@ -64,7 +64,9 @@ Removed: `DOMAIN-SUFFIX,apps.mzstatic.com`, `DOMAIN-SUFFIX,gateway.icloud.com`, 
 
 ### ByteDance / TikTok infrastructure
 
-Removed: `DOMAIN-SUFFIX,byteoversea.com`, `DOMAIN-SUFFIX,abtestvm-sg.bytedance.com`, `DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com`, `DOMAIN-SUFFIX,sf16-short-sg.bytedapm.com`, `DOMAIN-SUFFIX,lf3-static.bytednsdoc.com`, `DOMAIN-SUFFIX,starling.zijieapi.com`, `DOMAIN-SUFFIX,tron-sg.bytelemon.com`
+Removed: `DOMAIN-SUFFIX,byteoversea.com`, `DOMAIN-SUFFIX,abtestvm-sg.bytedance.com`, `DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com`, `DOMAIN-SUFFIX,sf16-short-sg.bytedapm.com`, `DOMAIN-SUFFIX,tron-sg.bytelemon.com`
+
+Exclude rules with no current match (kept for future upstream changes): `DOMAIN,lf3-static.bytednsdoc.com`, `DOMAIN,starling.zijieapi.com`
 
 ### Chinese companies' overseas AI sites
 
