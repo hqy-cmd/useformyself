@@ -1,6 +1,6 @@
 # Ad-block rules report
 
-Generated: 2026-12-30 01:39:00 UTC
+Generated: 2026-12-31 01:20:17 UTC
 
 ## Upstreams
 
@@ -10,57 +10,57 @@ Generated: 2026-12-30 01:39:00 UTC
 | ddgksf2013 APP启动页去广告 (yfamilys) | module | 830 | fresh | 2026-12-01 09:35:59 UTC | https://yfamilys.com/module/startingad.sgmodule |
 | fmz200 wool_scripts blockAds | module | 1679 | fresh | 2026-12-28 00:18:21 UTC | https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/blockAds.module |
 | kelee 广告平台拦截器 (URL Rewrite) | module | 4 | fresh | 2026-10-15 20:51:11 UTC | https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/%E5%B9%BF%E5%91%8A%E5%B9%B3%E5%8F%B0%E6%8B%A6%E6%88%AA%E5%99%A8.beta.sgmodule |
-| Sukka reject (domainset) | core | 156332 | fresh | 2026-12-30 01:39:00 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
+| Sukka reject (domainset) | core | 156695 | fresh | 2026-12-31 01:20:17 UTC | https://ruleset.skk.moe/List/domainset/reject.conf |
 | Sukka reject (non_ip) | core | 376 | fresh | 2026-12-17 23:54:08 UTC | https://ruleset.skk.moe/List/non_ip/reject.conf |
 | Sukka reject (ip) | core | 765 | fresh | 2026-12-17 23:54:08 UTC | https://ruleset.skk.moe/List/ip/reject.conf |
-| AWAvenue-Ads-Rule (秋风) | core | 1031 | fresh | 2026-12-29 03:14:45 UTC | https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list |
+| AWAvenue-Ads-Rule (秋风) | core | 1042 | fresh | 2026-12-31 01:20:17 UTC | https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list |
 | 217heidai adblockfilters lite | core | 8480 | fresh | 2026-10-29 00:26:19 UTC | https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblocksurgelite.list |
-| v2fly category-ads-all (MetaCubeX) | core | 917 | fresh | 2026-12-30 01:39:00 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
+| v2fly category-ads-all (MetaCubeX) | core | 904 | fresh | 2026-12-31 01:20:17 UTC | https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list |
 | kelee 广告平台拦截器 [Rule] | core | 324 | fresh | 2026-12-26 00:36:50 UTC | https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx |
-| Sukka reject_extra (domainset) | extra | 362191 | fresh | 2026-12-30 01:39:00 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
-| HaGeZi Multi PRO (wildcard domains) | extra | 242067 | fresh | 2026-12-30 01:39:00 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
+| Sukka reject_extra (domainset) | extra | 364553 | fresh | 2026-12-31 01:20:17 UTC | https://ruleset.skk.moe/List/domainset/reject_extra.conf |
+| HaGeZi Multi PRO (wildcard domains) | extra | 242395 | fresh | 2026-12-31 01:20:17 UTC | https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt |
 
 List upstream breakdown:
 
 | Upstream | DOMAIN | SUFFIX | KEYWORD | WILDCARD | URL-REGEX | AND/OR | IP-CIDR |
 |---|---|---|---|---|---|---|---|
-| Sukka reject (domainset) | 1143 | 155189 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject (domainset) | 1143 | 155552 | 0 | 0 | 0 | 0 | 0 |
 | Sukka reject (non_ip) | 69 | 87 | 151 | 15 | 3 | 0 | 51 |
 | Sukka reject (ip) | 0 | 0 | 0 | 0 | 0 | 0 | 765 |
-| AWAvenue-Ads-Rule (秋风) | 1000 | 14 | 4 | 0 | 0 | 0 | 13 |
+| AWAvenue-Ads-Rule (秋风) | 1011 | 14 | 4 | 0 | 0 | 0 | 13 |
 | 217heidai adblockfilters lite | 0 | 8480 | 0 | 0 | 0 | 0 | 0 |
-| v2fly category-ads-all (MetaCubeX) | 162 | 755 | 0 | 0 | 0 | 0 | 0 |
+| v2fly category-ads-all (MetaCubeX) | 163 | 741 | 0 | 0 | 0 | 0 | 0 |
 | kelee 广告平台拦截器 [Rule] | 113 | 195 | 12 | 0 | 0 | 3 | 1 |
-| Sukka reject_extra (domainset) | 14 | 362177 | 0 | 0 | 0 | 0 | 0 |
-| HaGeZi Multi PRO (wildcard domains) | 0 | 242067 | 0 | 0 | 0 | 0 | 0 |
+| Sukka reject_extra (domainset) | 14 | 364539 | 0 | 0 | 0 | 0 | 0 |
+| HaGeZi Multi PRO (wildcard domains) | 0 | 242395 | 0 | 0 | 0 | 0 | 0 |
 
 - Module host-wide rejects moved into the core DOMAIN-SET: 7 (`adapi.izuiyou.com`, `api.htp.ad-scope.com.cn`, `fc-video.cdn.bcebos.com`, `sdk1xyajs.data.kuiniuca.com`, `stat.peopleapp.com`, `.kingsoft-office-service.com`, `.pglstatp-toutiao.com`)
-- Raw union before filtering: core 163308, extra 549000
+- Raw union before filtering: core 163632, extra 551667
 
 ## Outputs
 
-- `Reject_Domain.list`: 160396 lines
-- `Reject.list`: 991 lines
-- `Reject_Extra_Domain.list`: 484502 lines
+- `Reject_Domain.list`: 160706 lines
+- `Reject.list`: 990 lines
+- `Reject_Extra_Domain.list`: 486955 lines
 - `AdBlock.sgmodule`: 1946 lines
 - `AdBlock-iOS-Lite.sgmodule`: 335 lines
 - `MITM-Guard.sgmodule`: 2 lines
-- Reject.list breakdown: DOMAIN-KEYWORD 143, DOMAIN-WILDCARD 14, AND/OR 3, URL-REGEX 1, IP-CIDR 830
-- Extra-layer entries dropped because core already covers them: 60329
+- Reject.list breakdown: DOMAIN-KEYWORD 143, DOMAIN-WILDCARD 14, AND/OR 2, URL-REGEX 1, IP-CIDR 830
+- Extra-layer entries dropped because core already covers them: 60527
 
 ## Removed by category
 
 | Category | Removed |
 |---|---|
 | AI feature flags (Statsig) | 10 |
-| Crash reporting used by apps you sign in to (Sentry) | 11 |
+| Crash reporting used by apps you sign in to (Sentry) | 9 |
 | Deep links (keep the app links in SMS / mail working) | 4 |
 | Device fingerprinting for bot / fraud checks (FingerprintJS) | 25 |
 | Google infrastructure | 6 |
 | Over-broad URL-REGEX | 3 |
 | Over-broad keywords | 10 |
 | TikTok / ByteDance network config and IM | 41 |
-| AI group (rules/AI_Domain.list) | 807 |
+| AI group (rules/AI_Domain.list) | 824 |
 | must-not-block: Banks (whole tree) | 40 |
 | must-not-block: Payments (whole tree) | 49 |
 | public suffix / bare eTLD | 99 |
@@ -69,7 +69,7 @@ List upstream breakdown:
 
 **AI feature flags (Statsig)** (10): `.api.statsigcdn.com [core]`, `.api.statsigcdn.com [extra]`, `.assetsconfigcdn.org [core]`, `.assetsconfigcdn.org [extra]`, `.events.statsigapi.net [core]`, `.featuregates.org [core]`, `.statsig.anthropic.com [core]`, `.statsigapi.net [extra]`, `api.statsig.com [core]`, `statsigapi.net [core]`
 
-**Crash reporting used by apps you sign in to (Sentry)** (11): `.sentry-cdn.com [core]`, `.sentry-cdn.com [extra]`, `.sentry.io [core]`, `.sentry.io [extra]`, `disney.my.sentry.io [core]`, `o207216.ingest.sentry.io [core]`, `o207216.ingest.us.sentry.io [core]`, `o30969.ingest.us.sentry.io [core]`, `o33249.ingest.sentry.io [core]`, `o33249.ingest.us.sentry.io [core]`, `o4504926511693824.ingest.sentry.io [core]`
+**Crash reporting used by apps you sign in to (Sentry)** (9): `.sentry-cdn.com [extra]`, `.sentry.io [extra]`, `disney.my.sentry.io [core]`, `o207216.ingest.sentry.io [core]`, `o207216.ingest.us.sentry.io [core]`, `o30969.ingest.us.sentry.io [core]`, `o33249.ingest.sentry.io [core]`, `o33249.ingest.us.sentry.io [core]`, `o4504926511693824.ingest.sentry.io [core]`
 
 **Deep links (keep the app links in SMS / mail working)** (4): `.branch.io [extra]`, `.dtminwrj.page.link [extra]`, `.impressions.onelink.me [extra]`, `.thisisclicksecured.page.link [extra]`
 
@@ -85,7 +85,7 @@ List upstream breakdown:
 
 ### AI group
 
-**AI group (rules/AI_Domain.list)** (807): `.a-da.invideo.io [core]`, `.a-da.invideo.io [extra]`, `.accordion-cowork-poznan.lovable.app [extra]`, `.accurate-layout-angaz.lovable.app [extra]`, `.actidapualj.lovable.app [extra]`, `.ads.openai.com [extra]`, `.advertising.civitai.com [extra]`, `.agent-server.sc-api.seaart.ai [core]`, `.agent-server.sc-api.seaart.ai [extra]`, `.ahenfatepol.lovable.app [extra]`, `.akwazieluns.lovable.app [extra]`, `.amazi-magazi.lovable.app [extra]`, `.amplitude.higgsfield.ai [extra]`, `.analytics-api.invideo.io [core]`, `.analytics-api.invideo.io [extra]`, `.analytics-dataplane.invideo.io [core]`, `.analytics-dataplane.invideo.io [extra]`, `.analytics.zed.dev [extra]`, `.apimar-polski.lovable.app [extra]`, `.art-gardens.lovable.app [extra]`, `.asdpolishj.lovable.app [extra]`, `.asignaciondeproductosyservicios.lovable.app [extra]`, `.aurevix-clarity.lovable.app [extra]`, `.avelis-calm.lovable.app [extra]`, `.avenari.lovable.app [extra]`, `.avendo.lovable.app [extra]`, `.axel-produkcja.lovable.app [extra]`, `.badlabpolario.lovable.app [extra]`, `.baqydyo.lovable.app [extra]`, `.basertip.lovable.app [extra]`, `.baspegreun.lovable.app [extra]`, `.bavursathew.lovable.app [extra]`, `.bednahjgtrz.lovable.app [extra]`, `.belufao.lovable.app [extra]`, `.bemowo-techcomp.lovable.app [extra]`, `.beridoada.lovable.app [extra]`, `.bertfawe.lovable.app [extra]`, `.bgotuip.lovable.app [extra]`, `.bgqweda.lovable.app [extra]`, `.bieqos.lovable.app [extra]`, `.bilansforte-pixelcheck.lovable.app [extra]`, `.bireadofa.lovable.app [extra]`, `.bitreno.lovable.app [extra]`, `.biuroduoksigowo.lovable.app [extra]`, `.biznes-brackets.lovable.app [extra]`, `.blik-basket-bazaar.lovable.app [extra]`, `.bnopolihast.lovable.app [extra]`, `.bogdanpytel.lovable.app [extra]`, `.boireatew.lovable.app [extra]`, `.boiroto.lovable.app [extra]`, `.bolunare.lovable.app [extra]`, `.bond-and-layout.lovable.app [extra]`, `.bond-space-rythm.lovable.app [extra]`, `.boritfdiap.lovable.app [extra]`, `.bousyka.lovable.app [extra]`, `.bpolskavawe.lovable.app [extra]`, `.brdatrenasz.lovable.app [extra]`, `.bridge-invest.lovable.app [extra]`, `.brighterlighting.lovable.app [extra]`, `.bristica.lovable.app [extra]`, ... and 747 more
+**AI group (rules/AI_Domain.list)** (824): `.a-da.invideo.io [core]`, `.a-da.invideo.io [extra]`, `.a.opus.pro [extra]`, `.accordion-cowork-poznan.lovable.app [extra]`, `.accurate-layout-angaz.lovable.app [extra]`, `.actidapualj.lovable.app [extra]`, `.ads.openai.com [extra]`, `.advertising.civitai.com [extra]`, `.agent-server.sc-api.seaart.ai [core]`, `.agent-server.sc-api.seaart.ai [extra]`, `.ahenfatepol.lovable.app [extra]`, `.akwazieluns.lovable.app [extra]`, `.amazi-magazi.lovable.app [extra]`, `.amplitude.higgsfield.ai [extra]`, `.analytics-api.invideo.io [core]`, `.analytics-api.invideo.io [extra]`, `.analytics-dataplane.invideo.io [core]`, `.analytics-dataplane.invideo.io [extra]`, `.analytics.arcads.ai [extra]`, `.analytics.zed.dev [extra]`, `.apimar-polski.lovable.app [extra]`, `.art-gardens.lovable.app [extra]`, `.asdpolishj.lovable.app [extra]`, `.asignaciondeproductosyservicios.lovable.app [extra]`, `.aurevix-clarity.lovable.app [extra]`, `.avelis-calm.lovable.app [extra]`, `.avenari.lovable.app [extra]`, `.avendo.lovable.app [extra]`, `.axel-produkcja.lovable.app [extra]`, `.badlabpolario.lovable.app [extra]`, `.baqydyo.lovable.app [extra]`, `.basertip.lovable.app [extra]`, `.baspegreun.lovable.app [extra]`, `.bavursathew.lovable.app [extra]`, `.bednahjgtrz.lovable.app [extra]`, `.belufao.lovable.app [extra]`, `.bemowo-techcomp.lovable.app [extra]`, `.beridoada.lovable.app [extra]`, `.bertfawe.lovable.app [extra]`, `.bgotuip.lovable.app [extra]`, `.bgqweda.lovable.app [extra]`, `.bieqos.lovable.app [extra]`, `.bilansforte-pixelcheck.lovable.app [extra]`, `.bireadofa.lovable.app [extra]`, `.bitreno.lovable.app [extra]`, `.biuroduoksigowo.lovable.app [extra]`, `.biznes-brackets.lovable.app [extra]`, `.blik-basket-bazaar.lovable.app [extra]`, `.bnopolihast.lovable.app [extra]`, `.bogdanpytel.lovable.app [extra]`, `.boireatew.lovable.app [extra]`, `.boiroto.lovable.app [extra]`, `.bolunare.lovable.app [extra]`, `.bond-and-layout.lovable.app [extra]`, `.bond-space-rythm.lovable.app [extra]`, `.boritfdiap.lovable.app [extra]`, `.bousyka.lovable.app [extra]`, `.bpolskavawe.lovable.app [extra]`, `.brdatrenasz.lovable.app [extra]`, `.bridge-invest.lovable.app [extra]`, ... and 764 more
 
 ### must-not-block guard
 
@@ -112,12 +112,12 @@ Exclude rules with no current match (kept for future upstream changes): `DOMAIN-
 
 ## Normalisation
 
-- core: DOMAIN covered by DOMAIN-SUFFIX: 1365
+- core: DOMAIN covered by DOMAIN-SUFFIX: 1378
 - core: DOMAIN-KEYWORD covered by shorter keyword: 10
-- core: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 383
+- core: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 382
 - core: IP-CIDR covered by broader CIDR: 1
 - extra: DOMAIN covered by DOMAIN-SUFFIX: 2
-- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3228
+- extra: DOMAIN-SUFFIX covered by broader DOMAIN-SUFFIX: 3232
 
 ## Modules
 
