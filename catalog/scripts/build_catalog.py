@@ -26,7 +26,7 @@ MANIFEST = ROOT / "manifest.json"
 REPORT = ROOT / "REPORT.md"
 RAW = "https://raw.githubusercontent.com/hqy-cmd/useformyself/main/catalog/ruleset/"
 META = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/"
-LOYAL = "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/"
+CN_SUFFIX = ".cn"
 VOICE = "https://openai.com/chatgpt-voice.json"
 TELEGRAM = "https://core.telegram.org/resources/cidr.txt"
 LIMIT = 8 * 1024 * 1024
@@ -122,7 +122,7 @@ def input_specs():
     require(set(curated) == {k for keys, _ in GROUPS.values() for k in keys.split()}, "curation keys")
     for k, spec in specs.items():
         expected = {
-            "direct": ("domain-set", re.escape(LOYAL) + r"[0-9a-f]{40}/direct\.txt"),
+            "direct": ("geosite", re.escape(META) + r"[0-9a-f]{40}/geo/geosite/geolocation-cn\.list"),
             "voice": ("voice", re.escape(VOICE)),
             "telegram": ("cidr", re.escape(TELEGRAM)),
         }.get(k, ("geosite", re.escape(META) + r"[0-9a-f]{40}/geo/geosite/" + re.escape(k) + r"\.list"))
@@ -152,7 +152,7 @@ def read_inputs(specs, offline):
 
 def parents(host):
     labels = host.split(".")
-    for i in range(len(labels) - 1):
+    for i in range(len(labels) - 1 + (labels[-1] == "cn")):
         yield ".".join(labels[i:])
 
 
@@ -237,6 +237,9 @@ def candidates(keys, manual, inputs, omit, counts):
     for k in keys.split():
         raw = inputs[k].splitlines()
         if k == "direct":
+            # The only reviewed TLD. Never accept arbitrary bare suffixes from upstream.
+            counts["input"] += 1
+            yield CN_SUFFIX
             require(omit and min(omit) > 0 and max(omit) <= len(raw), "direct review out of bounds")
         for i, line in enumerate(raw, 1):
             counts["input"] += 1
@@ -245,10 +248,10 @@ def candidates(keys, manual, inputs, omit, counts):
             if k == "direct" and i in omit:
                 counts["review"] += 1
                 continue
-            if k != "direct" and line.startswith("+."):
+            if line.startswith("+."):
                 line = line[1:]
             else:
-                require(not line.startswith("+") and (k == "direct" or not line.startswith(".")),
+                require(not line.startswith(("+", ".")),
                         f"unexpected domain syntax: {k}:{i}")
             try:
                 value = domain(line)
@@ -268,13 +271,13 @@ def compact(values, prior, fallback, counts):
             counts["duplicate"] += 1
         else:
             unique.add(v)
-    # Direct doubles as a DNS map. Do not even leave a parent of an earlier
-    # service in it, since the DNS and routing chains can be different.
+    # Keep prior services out of the DNS map except for the explicit .cn
+    # fallback. Earlier routing rules still win, independent of local DNS.
     protected = {p for v in prior for p in parents(v.lstrip("."))} if fallback else set()
     result = []
     for v in sorted(unique):
         host = v.lstrip(".")
-        if match(host, prior) or (v.startswith(".") and host in protected):
+        if match(host, prior) or (v.startswith(".") and host in protected and v != CN_SUFFIX):
             counts["priority"] += 1
         elif any("." + p in unique and "." + p != v for p in parents(host)):
             counts["redundant"] += 1
@@ -348,6 +351,8 @@ def validate(output, curated):
         else:
             require(lines == sorted(lines), f"{group}: noncanonical order")
             for line in lines:
+                if group == "China-Direct" and line == CN_SUFFIX:
+                    continue
                 require(domain(line) == line, f"{group}: invalid domain: {line}")
             names[group] = set(lines)
             if group in {"Cloudflare", "Apple-CN"}:
@@ -362,10 +367,13 @@ def validate(output, curated):
             if "AI-Network" in names and group != "AI-Network":
                 require(not any(fnmatchcase(host, p) for p in wildcards), f"AI pattern overlap: {value}")
         for value, owner in owners.items():
-            if match(value.lstrip("."), current):
+            covering = match(value.lstrip("."), current)
+            if covering:
+                if group == "China-Direct":
+                    require(covering == CN_SUFFIX and not owner.startswith(("Claude", "AI")),
+                            f"DNS fallback overlaps {owner}: {value}")
                 overlaps[owner, group] += 1
         owners.update(dict.fromkeys(current, group))
-    require(not any(late == "China-Direct" for _, late in overlaps), "DNS fallback overlaps a service")
     require(not any(early.startswith("Claude") and late.startswith("AI") for early, late in overlaps),
             "Claude and AI overlap")
     require(not names["Claude-DNS"] & names["AI-Domain"], "shared core records")
@@ -380,7 +388,9 @@ def validate(output, curated):
         "netcts.cdn-apple.com", ".icloud.com", "sequoia.cdn-apple.com", "sandbox.itunes.apple.com",
     }
     require(apple_baseline <= names["iCloud"], "Apple account/cloud exceptions changed")
-    require(len(names["China-Direct"]) >= 100000, "unexpected direct shrinkage")
+    direct = names["China-Direct"]
+    require(CN_SUFFIX in direct and 3000 <= len(direct) <= 6000
+            and len(output["China-Direct"]) < 100000, "unexpected direct coverage or size")
     # A shortest containing range starts before its children. Testing consecutive
     # pairs in this sorted order is sufficient to detect any overlap.
     networks.sort(key=lambda item: (item[0].version, item[0]))
@@ -533,7 +543,7 @@ def report(doc, overlaps):
         "- iCloud 保留账户、云、Sequoia、Sandbox 全部 8 条基线，逐项检查 2 个后缀与 6 个精确主机。",
         "- IP 按地址族校验整段交集，排除私网、共享地址、回环、链路本地和保留范围。两份官方地址表合并前后地址集合相同。",
         f'- 共 {sum(len(v.split()) for v in SAMPLES.values())} 个域名正反样本，另检验 SG 全集、共享入口、双栈地址及边界。',
-        "- 国内直连表只使用锁定的 direct.txt，去掉单标签、异常项及与前置业务冲突的记录。只发布路由数据，未生成拦截动作。",
+        "- 国内直连表取自锁定的 geolocation-cn.list，另加唯一顶级后缀 `.cn`。前序业务保留路由优先权。若同时用于 Host，`.cn` 也会覆盖这些域名的本地 DNS 查询。",
         "", "构建检查不验证终端解析、加载、实际出口或故障切换。发布后可执行 README 中的 Raw 核验命令。", "",
     ]
     return "\n".join(lines).encode()

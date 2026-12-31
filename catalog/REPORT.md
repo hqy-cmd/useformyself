@@ -1,6 +1,6 @@
 # 构建与静态验收
 
-构建于 2026-12-31T19:07:45Z。共 27 份，110,459 条。其中 23 份 DOMAIN-SET，4 份 RULE-SET。
+构建于 2026-12-31T20:15:51Z。共 27 份，8,650 条。其中 23 份 DOMAIN-SET，4 份 RULE-SET。
 
 表格按推荐调用顺序排列。文件名链接到正文，SHA-256、字节数和来源见 [manifest.json](manifest.json)。
 输入包含手选项。各列依次扣除快照审查、语法或范围限制、产品筛选、重复、优先级冲突和组内合并。
@@ -33,7 +33,7 @@
 | [Meta.list](ruleset/Meta.list) | domain-set | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
 | [Media.list](ruleset/Media.list) | domain-set | 281 | 0 | 0 | 240 | 0 | 0 | 0 | 41 |
 | [Cloudflare.list](ruleset/Cloudflare.list) | domain-set | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
-| [China-Direct.list](ruleset/China-Direct.list) | domain-set | 108606 | 451 | 57 | 204 | 13 | 116 | 70 | 107695 |
+| [China-Direct.list](ruleset/China-Direct.list) | domain-set | 8633 | 411 | 23 | 381 | 0 | 82 | 1850 | 5886 |
 
 ## 首次匹配
 
@@ -47,13 +47,23 @@
 | AI-Domain | Meta | 2 |
 | AI-Domain | Microsoft | 4 |
 | AI-Domain | iCloud | 1 |
+| Academic | China-Direct | 2 |
 | Academic | Google | 76 |
+| Amazon | China-Direct | 2 |
+| Apple | China-Direct | 8 |
 | Apple-CN | Apple | 134 |
+| Bilibili | China-Direct | 10 |
 | Bilibili-Intl | Bilibili | 4 |
+| ByteDance-CN | China-Direct | 10 |
 | Claude-DNS | Google | 1 |
 | Discord | Google | 1 |
+| Google | China-Direct | 4 |
+| Microsoft | China-Direct | 12 |
+| PrimeVideo | China-Direct | 2 |
+| YouTube | China-Direct | 1 |
 | YouTube | Google | 7 |
 | iCloud | Apple | 16 |
+| iCloud | China-Direct | 3 |
 
 ## 已通过的检查
 
@@ -61,7 +71,7 @@
 - Claude 的 26 个域名同时用于路由和 DNS。与 AI 的 181 条无相同条目、父子覆盖或验证主机冲突。
 - iCloud 保留账户、云、Sequoia、Sandbox 全部 8 条基线，逐项检查 2 个后缀与 6 个精确主机。
 - IP 按地址族校验整段交集，排除私网、共享地址、回环、链路本地和保留范围。两份官方地址表合并前后地址集合相同。
-- 共 195 个域名正反样本，另检验 SG 全集、共享入口、双栈地址及边界。
-- 国内直连表只使用锁定的 direct.txt，去掉单标签、异常项及与前置业务冲突的记录。只发布路由数据，未生成拦截动作。
+- 共 212 个域名正反样本，另检验 SG 全集、共享入口、双栈地址及边界。
+- 国内直连表取自锁定的 geolocation-cn.list，另加唯一顶级后缀 `.cn`。前序业务保留路由优先权。若同时用于 Host，`.cn` 也会覆盖这些域名的本地 DNS 查询。
 
 构建检查不验证终端解析、加载、实际出口或故障切换。发布后可执行 README 中的 Raw 核验命令。

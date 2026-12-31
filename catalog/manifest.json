@@ -1,12 +1,12 @@
 {
-  "built_at": "2026-12-31T19:07:45Z",
+  "built_at": "2026-12-31T20:15:51Z",
   "raw_base": "https://raw.githubusercontent.com/hqy-cmd/useformyself/main/catalog/ruleset/",
   "input_sha256": {
     "sources/curated.json": "bd55a2ecb45fc5a448662589a8f27d6fd812142ed46161c7955988d81899d0d2",
-    "sources/upstream.json": "e70e2950944132afe872114a906203772565b82bc29c6b3c26d28b367a7802ef",
-    "sources/direct-review.json": "bc0070718492df7c02a73f568d0e5ca5eca1efe0e8ccf3482db80248f237b3c7",
-    "scripts/build_catalog.py": "ae9ba39051ff10364432c85e134b0fc3297318901d2db23a32e1eefe62e92ac4",
-    "scripts/policy.py": "b5c1f99606751e52bb8092a5d5677739a0244f2034a0926dfe5a9d8ab4671404"
+    "sources/upstream.json": "08b11e0100b963428d7ac738f5b4ca5b010389c0dfbb56dd97d92fe54a0af612",
+    "sources/direct-review.json": "3df92429585122967fd35516cb58500f4ca7bdf5ba0b61301c2b3fe0b5f30db4",
+    "scripts/build_catalog.py": "cac9101ec239e617471ef7880e5d2ccb684717bd3c02ebe857880314f68cad99",
+    "scripts/policy.py": "bfe554ba62f10620cdea5d388d07a600881d3f44e8cd7adb80c25fe9c08ba0b2"
   },
   "files": [
     {
@@ -442,20 +442,19 @@
     {
       "file": "China-Direct.list",
       "format": "domain-set",
-      "count": 107695,
-      "bytes": 1460645,
-      "sha256": "0af7cec780600ff80d062e5f9b1dfb6dfd8421bb1c5a5bf7e734436defbeddce",
+      "count": 5886,
+      "bytes": 82342,
+      "sha256": "82fc948378fa9566dc8f24d17e2ac5b10a120cf203fdf044b72e9c0dbbb63c3c",
       "sources": [
-        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/28beecf0b0eaa073631230b2cd2c3771adb0bc76/direct.txt"
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/geolocation-cn.list"
       ],
       "cleaning": {
-        "input": 108606,
-        "review": 451,
-        "selection": 204,
-        "invalid": 57,
-        "duplicate": 13,
-        "priority": 116,
-        "redundant": 70
+        "input": 8633,
+        "selection": 381,
+        "review": 411,
+        "invalid": 23,
+        "redundant": 1850,
+        "priority": 82
       }
     }
   ]

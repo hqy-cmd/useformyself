@@ -39,7 +39,7 @@ Claude 与 AI 各只有 SG 一个候选。两者应绑定同一个经核验的�
 1. Claude-DNS 复用同一个 URL，覆盖 19 项核心和 22 项历史清单的并集。Claude-Network 补充三个官方入站前缀、Cloudflare 挑战及五个 hCaptcha 主机。其他站点访问同一验证主机时也会命中。
 2. AI-Domain 收录 181 项，不整站接管 Google 搜索、GitHub、X 或 Notion。AI-Network 补充 Vertex、Bedrock、WebPubSub。AI-Voice 来自 [OpenAI](https://openai.com/chatgpt-voice.json)，按 UDP 3478 使用可减少共享地址误分。只按主机无法区别同一站点内的不同路径。
 3. Academic 和 YouTube 先于 Google，GitHub 先于 Microsoft。iCloud 先于 Apple-CN 和 Apple，保留账户、云、Sequoia 和 Sandbox 的八个例外。TikTok 与 ByteDance-CN 分离。Bilibili-Intl 在 Bilibili 前，PrimeVideo 在 Amazon 前。[Telegram 官方网段](https://core.telegram.org/resources/cidr.txt) 和 Telegram 域名应指向同一策略。
-4. Cloudflare 只列精确管理主机。国内直连表最后调用，来源仅为 direct.txt。剔除单标签后它不覆盖整个中国顶级域，国内服务分组和剩余地区路由由调用方指定。域名后缀仍可覆盖同一厂商的其他子域，表内没有任何拦截动作。
+4. Cloudflare 只列精确管理主机。国内直连表使用 geolocation-cn.list 的常用域名和显式 `.cn` 后缀，放在业务规则后、`GEOIP,CN` 前。Google、Amazon 等先行组保留对应的 .cn 路由。若按上例复用该表，`[Host]` 也会把这些域名的本地查询交给 223.5.5.5。路由顺序和 URL 重写不能充当 DNS 排除项。
 
 ## 构建与核验
 
@@ -56,10 +56,10 @@ python3 catalog/scripts/build_catalog.py --check --verify-raw
 
 `--check` 无需网络或缓存，会检查正文、来源摘要、清单、报告、匹配顺序、域名覆盖和地址范围。`--verify-raw` 另外无凭据逐一 GET 清单里的 main 资源，校验 HTTP 200、SHA-256 和本地字节。任何一项失败都会返回非零状态。
 
-更新输入时先审阅增删并更新源锁。国内直连的[人工排除记录](sources/direct-review.json)只保存绑定原始散列的行号，从 1 开始。这次排除 451 行，去重后是 428 个广告、统计或交叉用途候选。更换 direct.txt 必须重新核对行号。产品范围与样本在 [policy.py](scripts/policy.py) 中，网络前缀、限定通配及 SG 数量的变化必须另行审阅。
+更新输入时先审阅增删并更新源锁。国内直连的[人工排除记录](sources/direct-review.json)只保存绑定原始散列的行号，从 1 开始。更换 geolocation-cn.list 时，按域名和匹配类型重新核对广告、统计或交叉用途候选及行号。产品范围与样本在 [policy.py](scripts/policy.py) 中，网络前缀、限定通配及 SG 数量的变化必须另行审阅。
 
 ## 数据来源与修改
 
-域名数据取自 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 与 [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules)，两项目标注 [GPL-3.0](licenses/GPL.txt)。保留其上游 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) 的[许可与署名](licenses/v2fly.txt)。随附许可适用于对应的上游材料。转换时只把 Meta 的 `+.` 转换为后缀，裸主机保持精确，随后筛选产品、剔除无效项、按优先级去重。完整构建代码和修改统计见本目录及报告。
+域名数据取自 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)，项目标注 [GPL-3.0](licenses/GPL.txt)。保留其上游 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) 的[许可与署名](licenses/v2fly.txt)。随附许可适用于对应的上游材料。转换时只把 Meta 的 `+.` 转换为后缀，裸主机保持精确，随后筛选产品、剔除无效项、按优先级去重。完整构建代码和修改统计见本目录及报告。
 
 人工清单依据 [Claude 网络说明](https://code.claude.com/docs/en/network-config)、[Anthropic 地址说明](https://platform.claude.com/docs/en/api/ip-addresses)、[Apple 网络说明](https://support.apple.com/en-us/101555)、[GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)、[Antigravity](https://antigravity.google/docs/business/networking/) 等公开资料和兼容性清单整理。历史兼容条目不代表每个客户端都需要访问这些域名。

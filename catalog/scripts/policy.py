@@ -143,6 +143,11 @@ OMIT = {k: re.compile(v) for k, v in OMIT.items()}
 
 def selected(key, domain):
     host = domain.removeprefix(".")
+    # Keep the domestic core and common media / cloud zones. Other long-tail
+    # zones can still use the downstream GEOIP,CN rule.
+    if key == "direct" and host.rsplit(".", 1)[-1] not in {
+            "cn", "com", "net", "org", "xn--fiqs8s", "fm", "tv", "cloud", "me"}:
+        return False
     if key in ROOTS:
         if key in ("apple", "google", "microsoft") and REGIONAL.fullmatch(host):
             return True
@@ -195,18 +200,21 @@ SAMPLES = {
     "Discord": "discord.gg gateway.discord.gg discord.com cdn.discordapp.com discord.media",
     "Spotify": "open.spotify.com i.scdn.co spotifycdn.com",
     "Bilibili-Intl": "bilibili.tv api.global.bilibili.com app.global.bilibili.com biliintl.com",
-    "Bilibili": "www.bilibili.com api.bilibili.com bilivideo.com hdslb.com b23.tv",
+    "Bilibili": "bilibili.com www.bilibili.com api.bilibili.com bilivideo.com hdslb.com b23.tv",
     "PrimeVideo": "www.primevideo.com amazonvideo.com aiv-cdn.net",
-    "Amazon": "www.amazon.com amazon.co.jp amazon.cn media-amazon.com",
-    "ByteDance-CN": "www.douyin.com feishu.cn jianying.com snssdk.com amemv.com",
+    "Amazon": "www.amazon.com amazon.co.jp amazon.cn www.amazon.cn media-amazon.com",
+    "ByteDance-CN": "douyin.com www.douyin.com feishu.cn jianying.com snssdk.com amemv.com",
     "Apple-CN": "www.apple.com apps.apple.com updates.cdn-apple.com",
     "Apple": "apple.com developer.apple.com testflight.apple.com push.apple.com",
-    "Google": "www.google.com play.google.com accounts.google.com maps.googleapis.com mail.google.com",
+    "Google": "www.google.cn google.cn www.google.com play.google.com accounts.google.com maps.googleapis.com mail.google.com",
     "Microsoft": "www.microsoft.com login.microsoftonline.com office.com onedrive.live.com www.bing.com",
     "Meta": "facebook.com graph.instagram.com threads.net threads.com whatsapp.com messenger.com meta.com",
     "Media": "www.netflix.com nflxvideo.net disneyplus.com twitch.tv hulu.com",
     "Cloudflare": "cloudflare.com www.cloudflare.com dash.cloudflare.com api.cloudflare.com",
-    "China-Direct": "www.baidu.com www.qq.com www.taobao.com jd.com alipay.com",
+    "China-Direct": """
+        baidu.com www.baidu.com qq.com www.qq.com weixin.qq.com taobao.com www.taobao.com
+        jd.com alipay.com 163.com 126.com weibo.com zhihu.com aliyun.com mi.com 12306.cn www.12306.cn
+    """,
     None: """
         x.com app.notion.com notclaude.ai example.workers.dev test.pages.dev test.r2.dev
         customer.cloudflare.com tenant.amazonaws.com tenant.cloudfront.net tenant.run.app

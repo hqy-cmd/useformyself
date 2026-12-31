@@ -21,6 +21,34 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(b.match("sub.example.com", {"example.com"}))
         self.assertEqual(b.match("sub.example.com", {".example.com"}), ".example.com")
 
+    def test_direct_geosite(self):
+        data = {"direct": "\n".join(["+.qq.com", "weixin.qq.com", "login.example.com",
+                                   "+.12306.cn", "+.google.cn", "+.amazon.cn", "+.qq.com",
+                                   "+.cn", "+.com", "+.lan", "10.0.0.1", "a..com", "a.local",
+                                   "+.ai.example.net", "+.example.net", "+.old.example.com"])}
+        counts = Counter()
+        candidates = b.candidates("direct", [], data, {16}, counts)
+        prior = {".google.cn", ".amazon.cn", ".ai.example.net"}
+        lines = b.compact(candidates, prior, True, counts)
+        self.assertEqual(lines, [".cn", ".qq.com", "login.example.com"])
+        self.assertEqual(counts["invalid"], 6)
+        self.assertEqual(counts["review"], 1)
+        self.assertEqual(counts["duplicate"], 1)
+        self.assertEqual(b.match("www.12306.cn", lines), ".cn")
+        self.assertIsNone(b.match("notcn.com", lines))
+
+    def test_direct_scope(self):
+        direct = (b.OUT / "China-Direct.list").read_bytes()
+        entries = set(direct.decode("ascii").splitlines())
+        self.assertLess(len(direct), 100000)
+        self.assertTrue(3000 <= len(entries) <= 6000)
+        self.assertEqual({v for v in entries if v.endswith(".cn")}, {".cn"})
+        for host in ("www.google.cn", "amazon.cn", "www.amazon.cn"):
+            self.assertEqual(b.match(host, entries), ".cn")  # Host is independent of route order.
+        for host in ("claude.ai", "api.anthropic.com", "chatgpt.com", "gemini.google.com",
+                     "api.openai.com", "google.com", "amazon.com", "douyin.com", "bilibili.com"):
+            self.assertIsNone(b.match(host, entries))
+
     def test_prefix_boundaries(self):
         for value in ("0.0.0.0/0", "10.0.0.0/8", "100.0.0.0/8", "100.64.0.0/10",
                       "127.0.0.1/32", "169.254.0.0/16", "172.16.0.0/12",

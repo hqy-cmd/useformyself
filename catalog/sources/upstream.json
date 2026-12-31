@@ -100,9 +100,9 @@
     "format": "geosite"
   },
   "direct": {
-    "url": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/28beecf0b0eaa073631230b2cd2c3771adb0bc76/direct.txt",
-    "sha256": "a5a99b46dfc5444f03c4139fba1bc84bfd5465efb9f3a6cc2699b113195d59fc",
-    "format": "domain-set"
+    "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/59a27ca9d64050847ac56c25456c8594c549e882/geo/geosite/geolocation-cn.list",
+    "sha256": "94a29d6ed84d004604b76811732f3fad2108df39af7a9be68bb08109e85858c9",
+    "format": "geosite"
   },
   "voice": {
     "url": "https://openai.com/chatgpt-voice.json",
