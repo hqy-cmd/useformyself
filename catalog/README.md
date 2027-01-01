@@ -56,7 +56,9 @@ python3 catalog/scripts/build_catalog.py --check --verify-raw
 
 [Update catalog](../.github/workflows/update-catalog.yml) 每天 21:17 UTC（新加坡次日 05:17）运行。向 main 推送构建脚本、来源或本工作流的变更也会触发。可在 Actions 页面手动运行。刷新、离线重建校验和单元测试全部通过后，工作流只提交 `catalog/` 的实际变动。相同输入保留原构建时间。
 
-`--refresh-upstream` 查询 MetaCubeX 的 meta 分支提交 SHA，以该提交下载全部 21 份 geosite，并分别获取 OpenAI 语音和 Telegram 网段。任一 geosite 下载失败时整组保留原版本，另外两源独立回退。回退使用[仓库快照](sources/snapshots/)并校验源锁中的 SHA-256。三组都无法获取、回退散列不符或构建校验失败时停止发布。快照是未经筛选的原始输入，请只订阅 [ruleset](ruleset/) 下的文件。
+`--refresh-upstream` 查询 MetaCubeX 的 meta 分支提交 SHA。若公共 API 限流或网络请求失败，则用 `git ls-remote` 再试。确认提交后以该 SHA 下载全部 21 份 geosite。OpenAI 语音和 Telegram 网段分别获取。
+
+任一 geosite 下载失败时整组保留原版本，另外两源独立回退。回退使用[仓库快照](sources/snapshots/)并校验源锁中的 SHA-256。三组都无法获取、回退散列不符或构建校验失败时停止发布。快照是未经筛选的原始输入，请只订阅 [ruleset](ruleset/) 下的文件。
 
 每份规则都须非空。条数相对上次发布减少超过 30% 时，先审查变更，确认后手动勾选 `allow_shrink` 或在刷新命令加 `--allow-shrink`。该选项只放宽降幅限制。China-Direct 仍须保留 `.cn`，覆盖 3,000 至 15,000 行且不超过 250,000 字节。[人工排除记录](sources/direct-review.json)按上游原始域名行匹配，保留 `+.` 与精确主机的区别，行号变化不影响审查结果。产品范围与样本见 [policy.py](scripts/policy.py)。
 

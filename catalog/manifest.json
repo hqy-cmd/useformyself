@@ -1,11 +1,11 @@
 {
-  "built_at": "2027-01-01T01:04:36Z",
+  "built_at": "2027-01-01T01:11:09Z",
   "raw_base": "https://raw.githubusercontent.com/hqy-cmd/useformyself/main/catalog/ruleset/",
   "input_sha256": {
     "sources/curated.json": "bd55a2ecb45fc5a448662589a8f27d6fd812142ed46161c7955988d81899d0d2",
     "sources/upstream.json": "08b11e0100b963428d7ac738f5b4ca5b010389c0dfbb56dd97d92fe54a0af612",
     "sources/direct-review.json": "9acee3e19b15cf5b1d5f153232e014627e26adc249df13d9ca280257386b53c3",
-    "scripts/build_catalog.py": "0130f921d733be65e7b1f297c85f2199e6b46b57cc69d1b032428cc8c64d6d3b",
+    "scripts/build_catalog.py": "ce86e5ffbbc037d8c53b2f84bb8a9a581031ec9b4c987694b95ab0680673e42f",
     "scripts/policy.py": "bfe554ba62f10620cdea5d388d07a600881d3f44e8cd7adb80c25fe9c08ba0b2"
   },
   "files": [

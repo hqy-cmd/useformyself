@@ -136,6 +136,17 @@ class RefreshTests(unittest.TestCase):
         for key, blob in data.items():
             self.assertEqual(b.digest(blob), specs[key]["sha256"])
 
+    def test_rate_limited_public_api_uses_git(self):
+        with patch.object(b, "fetch", side_effect=RuntimeError("HTTP 403")), redirect_stderr(io.StringIO()), \
+                patch.object(b.subprocess, "check_output") as git:
+            git.return_value = f"{self.revision}\trefs/heads/meta\n".encode()
+            self.assertEqual(b.meta_revision(), self.revision)
+            self.assertIn("ls-remote", git.call_args.args[0])
+            for bad in ("wrong-sha\trefs/heads/meta", f"{self.revision}\trefs/heads/other"):
+                git.return_value = bad.encode()
+                with self.assertRaises(ValueError):
+                    b.meta_revision()
+
     def test_one_failed_geosite_keeps_whole_revision(self):
         def fail_one(url, sha=None):
             if url == b.geosite_url("direct", self.revision):
@@ -157,6 +168,7 @@ class RefreshTests(unittest.TestCase):
 
     def test_outage_cannot_publish_even_with_override(self):
         with patch.object(b, "fetch", side_effect=OSError("offline")), redirect_stderr(io.StringIO()), \
+                patch.object(b.subprocess, "check_output", side_effect=OSError("offline")), \
                 patch.object(b.sys, "argv", ["build", "--refresh-upstream", "--allow-shrink"]), \
                 patch.object(b, "atomic_write") as write, self.assertRaisesRegex(ValueError, "all upstream"):
             b.main()

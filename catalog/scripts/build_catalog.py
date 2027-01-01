@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -115,7 +116,7 @@ def fetch(url, sha=None):
             data.decode("utf-8")
             return data
         except (OSError, HTTPException, ValueError) as e:
-            if attempt == 3:
+            if attempt == 3 or (url == META_REF and getattr(e, "code", None) in (403, 429)):
                 raise RuntimeError(f"GET {url} failed: {e}") from e
             time.sleep(2 ** attempt)
 
@@ -161,14 +162,36 @@ def download(specs):
         return dict(pool.map(read_one, specs))
 
 
+def meta_revision():
+    try:
+        ref = json.loads(fetch(META_REF))["object"]
+        require(ref["type"] == "commit", "unexpected meta ref type")
+        revision = ref["sha"]
+    except (RuntimeError, OSError):
+        # Hosted runners can exhaust the shared public API quota. Query Git
+        # anonymously before falling back to yesterday's complete snapshot.
+        print("Meta API unavailable, trying git ls-remote", file=sys.stderr)
+        try:
+            result = subprocess.check_output(
+                ["git", "-c", "credential.helper=", "-c", "http.https://github.com/.extraheader=",
+                 "-c", "http.followRedirects=false", "ls-remote", "--exit-code", "--refs",
+                 "https://github.com/MetaCubeX/meta-rules-dat.git", "refs/heads/meta"],
+                env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, stderr=subprocess.DEVNULL, timeout=20)
+        except subprocess.SubprocessError:
+            raise RuntimeError("git ls-remote failed") from None
+        revision, branch = result.decode("ascii").split()
+        require(branch == "refs/heads/meta", "unexpected meta branch")
+    require(re.fullmatch("[0-9a-f]{40}", revision), "invalid meta revision")
+    return revision
+
+
 def latest_geosites(specs):
-    ref = json.loads(fetch(META_REF))["object"]
-    require(ref["type"] == "commit" and re.fullmatch("[0-9a-f]{40}", ref["sha"]), "invalid meta ref")
+    revision = meta_revision()
     # Fetch the entire family at one immutable revision or retain the entire old family.
     targets = {}
     for key, spec in specs.items():
         if spec["format"] == "geosite":
-            url = geosite_url(key, ref["sha"])
+            url = geosite_url(key, revision)
             # Already pinned bytes must not change under an unchanged commit.
             targets[key] = spec if spec["url"] == url else {"url": url}
     return {key: (targets[key]["url"], blob) for key, blob in download(targets).items()}
