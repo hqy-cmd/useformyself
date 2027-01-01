@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-31 01:00:17 UTC",
+  "generated": "2027-01-01 01:22:18 UTC",
   "output": {
-    "AI_Domain.list": 554,
+    "AI_Domain.list": 555,
     "AI.list": 40
   },
   "upstreams": {
     "QuixoticHeart": {
-      "count": 295,
-      "sha256": "6aaffac51ad67efe696c8e67fba9f15d8881cbaa337aedfc5327d2626d84d82d",
-      "fetched_at": "2026-12-31 01:00:17 UTC",
+      "count": 296,
+      "sha256": "bea6ef09254ac9d5b1207a52516bee043a6c124ee4cf731a2f9ccc7f569ca8ae",
+      "fetched_at": "2027-01-01 01:22:18 UTC",
       "source": "fresh"
     },
     "VPSDance": {
@@ -24,9 +24,9 @@
       "source": "fresh"
     },
     "v2fly category-ai-!cn (MetaCubeX)": {
-      "count": 256,
-      "sha256": "558b9c56b1099edf8734346dbae2ee9ec83902124d0cd51c29108687be1de27d",
-      "fetched_at": "2026-12-31 01:00:17 UTC",
+      "count": 257,
+      "sha256": "be66b270dec601e9bd2c2a9340156de071f3318e4e5e0d9a012e334a894107dc",
+      "fetched_at": "2027-01-01 01:22:18 UTC",
       "source": "fresh"
     }
   }
