@@ -1,25 +1,25 @@
 {
-  "built_at": "2027-01-01T01:11:09Z",
+  "built_at": "2027-01-01T01:31:56Z",
   "raw_base": "https://raw.githubusercontent.com/hqy-cmd/useformyself/main/catalog/ruleset/",
   "input_sha256": {
-    "sources/curated.json": "bd55a2ecb45fc5a448662589a8f27d6fd812142ed46161c7955988d81899d0d2",
+    "sources/curated.json": "46a3dae8521982c8ce7296b38b3c3a6474f18f7fc71355dbae5cd69ecd0863f3",
     "sources/upstream.json": "08b11e0100b963428d7ac738f5b4ca5b010389c0dfbb56dd97d92fe54a0af612",
     "sources/direct-review.json": "9acee3e19b15cf5b1d5f153232e014627e26adc249df13d9ca280257386b53c3",
-    "scripts/build_catalog.py": "ce86e5ffbbc037d8c53b2f84bb8a9a581031ec9b4c987694b95ab0680673e42f",
+    "scripts/build_catalog.py": "5313acafe381586e627e1a1da03b1c727881b1810693932a2ef20c41cf3a3b68",
     "scripts/policy.py": "bfe554ba62f10620cdea5d388d07a600881d3f44e8cd7adb80c25fe9c08ba0b2"
   },
   "files": [
     {
       "file": "Claude-DNS.list",
       "format": "domain-set",
-      "count": 26,
-      "bytes": 529,
-      "sha256": "0097d0877eb0a5e79151a3e8fad85193f51b65c4713f8d95b6a1e298c31e5caa",
+      "count": 29,
+      "bytes": 589,
+      "sha256": "0fa1fd2b67e6a08005c180e54c493becc8a1e4048d03decb495f292c7d0a24c5",
       "sources": [
         "sources/curated.json#/Claude-DNS"
       ],
       "cleaning": {
-        "input": 26
+        "input": 29
       },
       "references": [
         "https://code.claude.com/docs/en/network-config",

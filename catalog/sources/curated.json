@@ -25,7 +25,10 @@
     "aws-external-anthropic.us-east-2.api.aws",
     "aws-external-anthropic.us-west-2.api.aws",
     "claude.googleapis.com",
-    "servd-anthropic-website.b-cdn.net"
+    "servd-anthropic-website.b-cdn.net",
+    ".sentry.io",
+    ".statsigapi.net",
+    "browser-intake-us5-datadoghq.com"
   ],
   "Claude-Network": [
     "IP-CIDR,160.79.104.0/23,no-resolve",

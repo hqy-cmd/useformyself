@@ -473,7 +473,7 @@ def validate(output, curated):
     for group in ("Claude-DNS", "AI-Domain", "Claude-Network", "AI-Network"):
         require(sorted(manual_entries(GROUPS[group][0], curated)) == sorted(output[group].decode().splitlines()),
                 f"published {group} differs from reviewed input")
-    for group, size in (("Claude-DNS", 26), ("Claude-Network", 9), ("AI-Domain", 181),
+    for group, size in (("Claude-DNS", 29), ("Claude-Network", 9), ("AI-Domain", 181),
                         ("AI-Network", 5)):
         require(len(output[group].splitlines()) == size, f"unexpected size: {group}")
     apple_baseline = {

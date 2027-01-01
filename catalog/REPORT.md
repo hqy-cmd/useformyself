@@ -1,13 +1,13 @@
 # 构建与静态验收
 
-构建于 2027-01-01T01:11:09Z。共 27 份，8,650 条。其中 23 份 DOMAIN-SET，4 份 RULE-SET。
+构建于 2027-01-01T01:31:56Z。共 27 份，8,653 条。其中 23 份 DOMAIN-SET，4 份 RULE-SET。
 
 表格按推荐调用顺序排列。文件名链接到正文，SHA-256、字节数和来源见 [manifest.json](manifest.json)。
 输入包含手选项。各列依次扣除快照审查、语法或范围限制、产品筛选、重复、优先级冲突和组内合并。
 
 | 文件 | 格式 | 输入 | 审查 | 无效或过宽 | 筛选 | 重复 | 优先级 | 合并 | 发布 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Claude-DNS.list](ruleset/Claude-DNS.list) | domain-set | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 26 |
+| [Claude-DNS.list](ruleset/Claude-DNS.list) | domain-set | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 29 |
 | [Claude-Network.list](ruleset/Claude-Network.list) | rule-set | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
 | [AI-Domain.list](ruleset/AI-Domain.list) | domain-set | 181 | 0 | 0 | 0 | 0 | 0 | 0 | 181 |
 | [AI-Network.list](ruleset/AI-Network.list) | rule-set | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
