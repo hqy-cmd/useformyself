@@ -46,17 +46,21 @@ Claude 与 AI 各只有 SG 一个候选。两者应绑定同一个经核验的�
 在仓库根目录使用 Python 3.9 或更新版本，只依赖标准库。
 
 ```sh
-python3 catalog/scripts/build_catalog.py
+python3 catalog/scripts/build_catalog.py --refresh-upstream
 python3 catalog/scripts/build_catalog.py --check
-python3 catalog/scripts/test_catalog.py
+python3 -m unittest discover -s catalog/scripts -p 'test_*.py' -v
+
+# 推送完成后再核验线上文件
 python3 catalog/scripts/build_catalog.py --check --verify-raw
 ```
 
-默认并发下载 23 份锁定输入，校验响应和散列，全部通过静态检查后才写入产物。缓存仅在本地 catalog/.cache 中。上游更新、失效或发生重定向时停止发布。已有匹配缓存可用 `--offline` 重建，设置 `SOURCE_DATE_EPOCH` 为原构建时间的 Unix 秒数可同时复现清单和报告。
+[Update catalog](../.github/workflows/update-catalog.yml) 每天 21:17 UTC（新加坡次日 05:17）运行。向 main 推送构建脚本、来源或本工作流的变更也会触发。可在 Actions 页面手动运行。刷新、离线重建校验和单元测试全部通过后，工作流只提交 `catalog/` 的实际变动。相同输入保留原构建时间。
 
-`--check` 无需网络或缓存，会检查正文、来源摘要、清单、报告、匹配顺序、域名覆盖和地址范围。`--verify-raw` 另外无凭据逐一 GET 清单里的 main 资源，校验 HTTP 200、SHA-256 和本地字节。任何一项失败都会返回非零状态。
+`--refresh-upstream` 查询 MetaCubeX 的 meta 分支提交 SHA，以该提交下载全部 21 份 geosite，并分别获取 OpenAI 语音和 Telegram 网段。任一 geosite 下载失败时整组保留原版本，另外两源独立回退。回退使用[仓库快照](sources/snapshots/)并校验源锁中的 SHA-256。三组都无法获取、回退散列不符或构建校验失败时停止发布。快照是未经筛选的原始输入，请只订阅 [ruleset](ruleset/) 下的文件。
 
-更新输入时先审阅增删并更新源锁。国内直连的[人工排除记录](sources/direct-review.json)只保存绑定原始散列的行号，从 1 开始。更换 geolocation-cn.list 时，按域名和匹配类型重新核对广告、统计或交叉用途候选及行号。产品范围与样本在 [policy.py](scripts/policy.py) 中，网络前缀、限定通配及 SG 数量的变化必须另行审阅。
+每份规则都须非空。条数相对上次发布减少超过 30% 时，先审查变更，确认后手动勾选 `allow_shrink` 或在刷新命令加 `--allow-shrink`。该选项只放宽降幅限制。China-Direct 仍须保留 `.cn`，覆盖 3,000 至 15,000 行且不超过 250,000 字节。[人工排除记录](sources/direct-review.json)按上游原始域名行匹配，保留 `+.` 与精确主机的区别，行号变化不影响审查结果。产品范围与样本见 [policy.py](scripts/policy.py)。
+
+`--check` 从快照离线重建并逐字节核对正文、清单和报告，不写文件。`--verify-raw` 另行无凭据 GET 每个 main 资源，核验 HTTP 200、SHA-256 和本地字节。无参数运行会重新下载并校验全部锁定输入。`--offline` 只用仓库快照重建。可设置 `SOURCE_DATE_EPOCH` 指定构建时间。
 
 ## 数据来源与修改
 

@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 import hashlib
+from http.client import HTTPException
 import ipaddress
 import json
 import os
@@ -21,12 +22,16 @@ from policy import GROUPS, RULES, SAMPLES, selected
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "sources"
 OUT = ROOT / "ruleset"
-CACHE = ROOT / ".cache"
+SNAPSHOTS = SOURCES / "snapshots"
+LOCK = SOURCES / "upstream.json"
 MANIFEST = ROOT / "manifest.json"
 REPORT = ROOT / "REPORT.md"
 RAW = "https://raw.githubusercontent.com/hqy-cmd/useformyself/main/catalog/ruleset/"
 META = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/"
+META_REF = "https://api.github.com/repos/MetaCubeX/meta-rules-dat/git/ref/heads/meta"
 CN_SUFFIX = ".cn"
+DIRECT_LINES = 15_000
+DIRECT_BYTES = 250_000
 VOICE = "https://openai.com/chatgpt-voice.json"
 TELEGRAM = "https://core.telegram.org/resources/cidr.txt"
 LIMIT = 8 * 1024 * 1024
@@ -94,60 +99,109 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def fetch(url, sha):
+def fetch(url, sha=None):
     """No Git credentials, cookies or .netrc. Compare the received bytes, not parsed text."""
     for attempt in range(4):
         try:
             req = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
-            with urllib.request.build_opener(NoRedirect).open(req, timeout=30) as response:
+            with urllib.request.build_opener(NoRedirect).open(req, timeout=15) as response:
                 require(response.status == 200 and response.url == url, f"unexpected response: {url}")
                 require(response.headers.get_content_type() in
                         {"text/plain", "application/json", "application/octet-stream"},
                         f"unexpected content type: {url}")
                 data = response.read(LIMIT + 1)
-            require(0 < len(data) <= LIMIT and digest(data) == sha, f"SHA-256/size mismatch: {url}")
+            require(0 < len(data) <= LIMIT and (sha is None or digest(data) == sha),
+                    f"SHA-256/size mismatch: {url}")
             data.decode("utf-8")
             return data
-        except (OSError, ValueError) as e:
+        except (OSError, HTTPException, ValueError) as e:
             if attempt == 3:
                 raise RuntimeError(f"GET {url} failed: {e}") from e
             time.sleep(2 ** attempt)
 
 
+def geosite_url(key, revision):
+    filename = "geolocation-cn" if key == "direct" else key
+    return f"{META}{revision}/geo/geosite/{filename}.list"
+
+
 def input_specs():
-    specs = json.loads((SOURCES / "upstream.json").read_text(encoding="utf-8"))
+    specs = json.loads(LOCK.read_bytes())
     curated = json.loads((SOURCES / "curated.json").read_text(encoding="utf-8"))
     review = json.loads((SOURCES / "direct-review.json").read_text(encoding="utf-8"))
     require(set(specs) == {k for _, keys in GROUPS.values() for k in keys.split()}, "upstream keys")
     require(set(curated) == {k for keys, _ in GROUPS.values() for k in keys.split()}, "curation keys")
+    revision = specs["direct"]["url"].removeprefix(META).split("/")[0]
+    require(re.fullmatch("[0-9a-f]{40}", revision), "invalid meta revision")
+    expected = {"voice": ("voice", VOICE), "telegram": ("cidr", TELEGRAM)}
     for k, spec in specs.items():
-        expected = {
-            "direct": ("geosite", re.escape(META) + r"[0-9a-f]{40}/geo/geosite/geolocation-cn\.list"),
-            "voice": ("voice", re.escape(VOICE)),
-            "telegram": ("cidr", re.escape(TELEGRAM)),
-        }.get(k, ("geosite", re.escape(META) + r"[0-9a-f]{40}/geo/geosite/" + re.escape(k) + r"\.list"))
-        require(spec["format"] == expected[0] and re.fullmatch(expected[1], spec["url"])
+        require((spec["format"], spec["url"]) == expected.get(k, ("geosite", geosite_url(k, revision)))
                 and re.fullmatch("[0-9a-f]{64}", spec["sha256"]), f"invalid source lock: {k}")
-    require(review["sha256"] == specs["direct"]["sha256"], "renew direct row review for this snapshot")
-    require(review["omit_rows"] == sorted(set(review["omit_rows"])), "non-unique direct review rows")
-    return specs, curated, set(review["omit_rows"])
+    require(review["omit"] and review["omit"] == sorted(set(review["omit"])), "invalid direct review")
+    return specs, curated, set(review["omit"])
 
 
-def read_inputs(specs, offline):
-    def read_one(item):
-        key, spec = item
-        path = CACHE / key
-        require(not path.is_symlink(), f"invalid cache entry: {key}")
-        if offline:
-            data = path.read_bytes()
-            require(digest(data) == spec["sha256"], f"stale cache: {key}")
-        else:
-            data = fetch(spec["url"], spec["sha256"])
-            atomic_write(path, data)
-        return key, data.decode("utf-8-sig")
-    CACHE.mkdir(exist_ok=True)
+def snapshot(key):
+    path = SNAPSHOTS / (key + ".txt")
+    require(not path.is_symlink(), f"invalid snapshot path: {key}")
+    return path
+
+
+def locked_bytes(key, spec):
+    data = snapshot(key).read_bytes()
+    require(0 < len(data) <= LIMIT and digest(data) == spec["sha256"], f"bad locked snapshot: {key}")
+    return data
+
+
+def download(specs):
+    def read_one(key):
+        spec = specs[key]
+        return key, fetch(spec["url"], spec.get("sha256"))
     with ThreadPoolExecutor(max_workers=6) as pool:
-        return dict(pool.map(read_one, specs.items()))
+        return dict(pool.map(read_one, specs))
+
+
+def latest_geosites(specs):
+    ref = json.loads(fetch(META_REF))["object"]
+    require(ref["type"] == "commit" and re.fullmatch("[0-9a-f]{40}", ref["sha"]), "invalid meta ref")
+    # Fetch the entire family at one immutable revision or retain the entire old family.
+    targets = {}
+    for key, spec in specs.items():
+        if spec["format"] == "geosite":
+            url = geosite_url(key, ref["sha"])
+            # Already pinned bytes must not change under an unchanged commit.
+            targets[key] = spec if spec["url"] == url else {"url": url}
+    return {key: (targets[key]["url"], blob) for key, blob in download(targets).items()}
+
+
+def refresh_upstream(specs):
+    """Stage all changes in memory. A partial or unavailable family never advances its lock."""
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs = {"meta": pool.submit(latest_geosites, specs),
+                "voice": pool.submit(fetch, VOICE), "telegram": pool.submit(fetch, TELEGRAM)}
+        fresh = {}
+        for name, job in jobs.items():
+            try:
+                result = job.result()
+            except (OSError, RuntimeError, ValueError, KeyError, TypeError) as exc:
+                print(f"WARNING: {name} unavailable ({exc}), using locked snapshot", file=sys.stderr)
+                continue
+            if name == "meta":
+                fresh.update(result)
+            else:
+                fresh[name] = (specs[name]["url"], result)
+    require(fresh, "all upstream sources unavailable")
+    updated, data = {}, {}
+    for key, spec in specs.items():
+        if key in fresh:
+            url, blob = fresh[key]
+            updated[key] = {**spec, "url": url, "sha256": digest(blob)}
+            data[key] = blob
+        else:
+            updated[key] = spec
+            data[key] = locked_bytes(key, spec)
+    print(f"Fetched {len(fresh)}/{len(specs)} inputs, meta {updated['direct']['url'].split('/')[-4]}")
+    return updated, data
 
 
 def parents(host):
@@ -197,8 +251,8 @@ def network_list(key, data):
     else:
         values = data.splitlines()
     original = [public_net(v) for v in values]
-    if key == "voice":
-        require(all(n.version == 4 for n in original), "voice address family")
+    require({n.version for n in original} == ({4} if key == "voice" else {4, 6}),
+            f"missing or unexpected address family: {key}")
     collapsed = []
     for version in (4, 6):
         nets = [n for n in original if n.version == version]
@@ -240,12 +294,11 @@ def candidates(keys, manual, inputs, omit, counts):
             # The only reviewed TLD. Never accept arbitrary bare suffixes from upstream.
             counts["input"] += 1
             yield CN_SUFFIX
-            require(omit and min(omit) > 0 and max(omit) <= len(raw), "direct review out of bounds")
         for i, line in enumerate(raw, 1):
             counts["input"] += 1
             require(line and line == line.strip() and not any(c in line for c in ",#/:* \t"),
                     f"unexpected upstream grammar: {k}:{i}")
-            if k == "direct" and i in omit:
+            if k == "direct" and line in omit:
                 counts["review"] += 1
                 continue
             if line.startswith("+."):
@@ -327,8 +380,25 @@ def parse_rule(group, line, wildcards):
     return net
 
 
+def check_sizes(output, previous, allow_shrink=False):
+    counts = {r["file"]: r["count"] for r in previous["files"]}
+    require(len(previous["files"]) == len(counts) == len(output)
+            and set(counts) == {g + ".list" for g in output}, "incomplete shrink baseline")
+    for group, data in output.items():
+        before, after = counts[group + ".list"], len(data.splitlines())
+        require(type(before) is int and before > 0 and after > 0, f"{group}: empty rules or baseline")
+        require(allow_shrink or 10 * after >= 7 * before,
+                f"{group}: {before} -> {after}, drop exceeds 30% (review before --allow-shrink)")
+
+
+def check_direct(data):
+    require(len(data) <= DIRECT_BYTES and len(data.splitlines()) <= DIRECT_LINES,
+            f"China-Direct exceeds {DIRECT_LINES} lines or {DIRECT_BYTES} bytes")
+
+
 def validate(output, curated):
     require(len(GROUPS) == 27 and set(output) == set(GROUPS), "incomplete catalog")
+    check_direct(output["China-Direct"])
     names, networks, overlaps, owners = {}, [], Counter(), {}
     wildcards = {
         "*-aiplatform.googleapis.com", "*-aiplatform.mtls.googleapis.com",
@@ -381,7 +451,7 @@ def validate(output, curated):
         require(sorted(manual_entries(GROUPS[group][0], curated)) == sorted(output[group].decode().splitlines()),
                 f"published {group} differs from reviewed input")
     for group, size in (("Claude-DNS", 26), ("Claude-Network", 9), ("AI-Domain", 181),
-                        ("AI-Network", 5), ("AI-Voice", 853), ("Telegram-IP", 11)):
+                        ("AI-Network", 5)):
         require(len(output[group].splitlines()) == size, f"unexpected size: {group}")
     apple_baseline = {
         ".gsa.apple.com", "appleid.apple.com", "xp.apple.com", "guzzoni.apple.com",
@@ -389,8 +459,7 @@ def validate(output, curated):
     }
     require(apple_baseline <= names["iCloud"], "Apple account/cloud exceptions changed")
     direct = names["China-Direct"]
-    require(CN_SUFFIX in direct and 3000 <= len(direct) <= 6000
-            and len(output["China-Direct"]) < 100000, "unexpected direct coverage or size")
+    require(CN_SUFFIX in direct and len(direct) >= 3000, "unexpected direct coverage")
     # A shortest containing range starts before its children. Testing consecutive
     # pairs in this sorted order is sufficient to detect any overlap.
     networks.sort(key=lambda item: (item[0].version, item[0]))
@@ -398,8 +467,6 @@ def validate(output, curated):
         require(a.version != b.version or not a.overlaps(b), f"overlap: {a}, {b}")
     for group, ips in {
         "Claude-Network": "160.79.104.1 153.61.227.254 2607:6bc0::1",
-        "Telegram-IP": "149.154.160.1 91.108.12.1 2001:b28:f23c::1 2a0a:f280::1",
-        "AI-Voice": "102.37.57.54",
         None: "160.79.106.1 153.61.228.1 2607:6bc0:11::1 100.64.0.1 127.0.0.1 fd00::1",
     }.items():
         for ip in ips.split():
@@ -507,7 +574,8 @@ def manifest(output, specs, stats, built_at):
     inputs += [ROOT / "scripts" / f for f in ("build_catalog.py", "policy.py")]
     return {
         "built_at": built_at, "raw_base": RAW,
-        "input_sha256": {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in inputs},
+        "input_sha256": {str(p.relative_to(ROOT)): digest(json_bytes(specs) if p == LOCK else p.read_bytes())
+                         for p in inputs},
         "files": records,
     }
 
@@ -538,7 +606,8 @@ def report(doc, overlaps):
     lines.extend(f"| {a} | {b} | {n} |" for (a, b), n in sorted(overlaps.items()))
     lines += [
         "", "## 已通过的检查", "",
-        "- 所有正文非空，UTF-8、LF、末尾换行、无重复。仅允许规范域名、精确验证主机、五个限定通配和公开 CIDR。",
+        "- 所有正文非空，UTF-8、LF、末尾换行、无重复。仅允许规范域名、精确验证主机、五个限定通配和公开 CIDR。不含 DOMAIN-KEYWORD、REJECT 或本地域名。",
+        f"- China-Direct 上限为 {DIRECT_LINES:,} 行、{DIRECT_BYTES:,} 字节。各来源快照的 SHA-256 见 [源锁](sources/upstream.json)。",
         "- Claude 的 26 个域名同时用于路由和 DNS。与 AI 的 181 条无相同条目、父子覆盖或验证主机冲突。",
         "- iCloud 保留账户、云、Sequoia、Sandbox 全部 8 条基线，逐项检查 2 个后缀与 6 个精确主机。",
         "- IP 按地址族校验整段交集，排除私网、共享地址、回环、链路本地和保留范围。两份官方地址表合并前后地址集合相同。",
@@ -564,35 +633,62 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify files and metadata offline, without writing")
-    mode.add_argument("--offline", action="store_true", help="rebuild from a verified local download cache")
+    mode.add_argument("--offline", action="store_true", help="rebuild from verified repository snapshots")
+    mode.add_argument("--refresh-upstream", action="store_true", help="refresh locks and rebuild the catalog")
+    parser.add_argument("--allow-shrink", action="store_true", help="permit reviewed drops over 30%% on refresh")
     parser.add_argument("--verify-raw", action="store_true", help="also GET every published file on main")
     args = parser.parse_args()
     if args.verify_raw and not args.check:
         parser.error("--verify-raw requires --check")
-    for p in (ROOT, SOURCES, OUT, CACHE, MANIFEST, REPORT):
+    if args.allow_shrink and not args.refresh_upstream:
+        parser.error("--allow-shrink requires --refresh-upstream")
+    for p in (ROOT, SOURCES, OUT, SNAPSHOTS, LOCK, MANIFEST, REPORT):
         require(not p.is_symlink(), f"unexpected symbolic link: {p.name}")
     specs, curated, omit = input_specs()
+    for key in specs:
+        snapshot(key)
     expected = {g + ".list" for g in GROUPS}
     if OUT.exists():
         require(all(p.name in expected and p.is_file() and not p.is_symlink() for p in OUT.iterdir()),
                 "unexpected path in ruleset/")
-    if args.check:
-        saved = json.loads(MANIFEST.read_bytes())
-        output = {g: (OUT / (g + ".list")).read_bytes() for g in GROUPS}
-        stats = {r["file"].removesuffix(".list"): r["cleaning"] for r in saved["files"]}
-        stamp = saved["built_at"]
+    saved = json.loads(MANIFEST.read_bytes()) if MANIFEST.exists() else None
+    if args.refresh_upstream:
+        require(saved, "refresh requires the previous manifest")
+        baseline = {r["file"]: r for r in saved["files"]}
+        for filename in expected:
+            data = (OUT / filename).read_bytes()
+            require(baseline[filename]["sha256"] == digest(data)
+                    and baseline[filename]["count"] == len(data.splitlines()),
+                    f"invalid shrink baseline: {filename}")
+        specs, blobs = refresh_upstream(specs)
+    elif args.check or args.offline:
+        blobs = {k: locked_bytes(k, spec) for k, spec in specs.items()}
     else:
-        output, stats = build(read_inputs(specs, args.offline), curated, omit)
-        now = int(os.environ.get("SOURCE_DATE_EPOCH", time.time()))
-        stamp = datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        blobs = download(specs)
+    inputs = {k: blob.decode("utf-8-sig") for k, blob in blobs.items()}
+    output, stats = build(inputs, curated, omit)
     overlaps = validate(output, curated)
-    doc = manifest(output, specs, stats, stamp)
+    if saved:
+        check_sizes(output, saved, args.allow_shrink)
+    # A daily no-op must not produce a commit merely to advance built_at.
+    now = int(os.environ.get("SOURCE_DATE_EPOCH", time.time()))
+    stamp = datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    doc = manifest(output, specs, stats, saved["built_at"] if saved else stamp)
+    if not args.check and (doc != saved or "SOURCE_DATE_EPOCH" in os.environ):
+        doc["built_at"] = stamp
     summary = report(doc, overlaps)
     if args.check:
+        require(LOCK.read_bytes() == json_bytes(specs), "noncanonical upstream lock")
+        for group, data in output.items():
+            require((OUT / (group + ".list")).read_bytes() == data, f"{group}: rebuild mismatch")
         require(MANIFEST.read_bytes() == json_bytes(doc), "manifest mismatch")
         require(REPORT.read_bytes() == summary, "report mismatch")
     else:
         OUT.mkdir(exist_ok=True)
+        SNAPSHOTS.mkdir(exist_ok=True)
+        for key, data in blobs.items():
+            atomic_write(snapshot(key), data)
+        atomic_write(LOCK, json_bytes(specs))
         for group, data in output.items():
             atomic_write(OUT / (group + ".list"), data)
         atomic_write(REPORT, summary)

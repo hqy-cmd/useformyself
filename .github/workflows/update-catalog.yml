@@ -1,0 +1,69 @@
+name: Update catalog
+
+on:
+  schedule:
+    - cron: "17 21 * * *"  # 21:17 UTC = 05:17 Asia/Singapore
+  workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: "Allow a reviewed reduction of more than 30% in a ruleset"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "catalog/scripts/**"
+      - "catalog/sources/**"
+      - ".github/workflows/update-catalog.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalog-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || github.actor != 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.13"
+
+      - name: Refresh upstream snapshots
+        run: python3 catalog/scripts/build_catalog.py --refresh-upstream ${{ inputs.allow_shrink && '--allow-shrink' || '' }}
+
+      - name: Verify the offline rebuild
+        run: python3 catalog/scripts/build_catalog.py --check
+
+      - name: Test the catalog
+        run: python3 -m unittest discover -s catalog/scripts -p 'test_*.py' -v
+
+      - name: Publish catalog changes
+        run: |
+          if [[ -z "$(git status --porcelain -- catalog/)" ]]; then
+            echo "Catalog is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- catalog/
+          git commit -m "Refresh catalog rules and source locks" -- catalog/
+          tested=$(git rev-parse HEAD)
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            # A concurrent catalog edit must never publish a tree we didn't test.
+            git diff --exit-code --quiet "$tested" HEAD -- catalog/ .github/workflows/update-catalog.yml
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          exit 1
