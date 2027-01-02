@@ -1,6 +1,6 @@
 # 构建与静态验收
 
-构建于 2027-01-01T01:31:56Z。共 27 份，8,653 条。其中 23 份 DOMAIN-SET，4 份 RULE-SET。
+构建于 2027-01-02T01:58:17Z。共 27 份，8,757 条。其中 23 份 DOMAIN-SET，4 份 RULE-SET。
 
 表格按推荐调用顺序排列。文件名链接到正文，SHA-256、字节数和来源见 [manifest.json](manifest.json)。
 输入包含手选项。各列依次扣除快照审查、语法或范围限制、产品筛选、重复、优先级冲突和组内合并。
@@ -33,7 +33,7 @@
 | [Meta.list](ruleset/Meta.list) | domain-set | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 23 |
 | [Media.list](ruleset/Media.list) | domain-set | 281 | 0 | 0 | 240 | 0 | 0 | 0 | 41 |
 | [Cloudflare.list](ruleset/Cloudflare.list) | domain-set | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
-| [China-Direct.list](ruleset/China-Direct.list) | domain-set | 8633 | 411 | 23 | 381 | 0 | 82 | 1850 | 5886 |
+| [China-Direct.list](ruleset/China-Direct.list) | domain-set | 8781 | 411 | 23 | 383 | 0 | 82 | 1892 | 5990 |
 
 ## 首次匹配
 
